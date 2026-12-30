@@ -30,6 +30,7 @@ function ensureSheets() {
     shAcc.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#dbeafe");
     shAcc.appendRow(["nguyenvanan10a1", "Nguyễn Văn An", "10A1", "TRUE", "", "", ""]);
     shAcc.appendRow(["tranthibinh11a1", "Trần Thị Bình", "11A1", "TRUE", "", "", ""]);
+    shAcc.appendRow(["lehoangcuong12a1", "Lê Hoàng Cường", "12A1", "TRUE", "", "", ""]);
   }
 
   let shRes = ss.getSheetByName(SHEET_RESULTS);
@@ -305,8 +306,8 @@ function doPost(e) {
         if (portalCfg.gradeConfigs) {
           let examGrade = "11";
           const lowerId = examId.toLowerCase();
-          if (lowerId.indexOf("k10") === 0 || lowerId.indexOf("10") === 0) examGrade = "10";
-          else if (lowerId.indexOf("k12") === 0 || lowerId.indexOf("12") === 0) examGrade = "12";
+          if (/^(?:hoa|k)?10/.test(lowerId)) examGrade = "10";
+          else if (/^(?:hoa|k)?12/.test(lowerId)) examGrade = "12";
           else if (Array.isArray(portalCfg.exams)) {
             const matchedEx = portalCfg.exams.find(ex => ex && String(ex.id) === examId);
             if (matchedEx && matchedEx.grade) examGrade = String(matchedEx.grade);
