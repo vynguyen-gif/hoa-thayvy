@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng Tuần Hoàn & Tra cứu Hóa THPT — Thầy Vỹ</title>
+<style>
+    :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --primary: #0f766e;
+        --primary-soft: #ccfbf1;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.4;
+    }
+    .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #0f172a;
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 8px;
+        border-bottom: 1px solid #1e293b;
+    }
+    .tab-btn {
+        border: none;
+        background: rgba(255,255,255,0.08);
+        color: #cbd5e1;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        white-space: nowrap;
+        transition: all 0.15s;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+    .tab-btn.active { background: #14b8a6; color: #042f2e; }
+    .pane { display: none; padding: 10px; }
+    .pane.active { display: block; }
+
+    /* Thanh tìm kiếm + thẻ chi tiết nguyên tố */
+    .search-row {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    .search-input {
+        flex: 1;
+        padding: 6px 10px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-family: inherit;
+        background: var(--surface);
+        color: var(--text);
+    }
+    .search-input:focus { outline: none; border-color: var(--primary); }
+
+    .detail-card {
+        background: var(--surface);
+        border: 1.5px solid #99f6e4;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        gap: 10px;
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+    }
+    .detail-tile {
+        width: 62px;
+        height: 62px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        border: 2px solid rgba(15, 23, 42, 0.12);
+    }
+    .detail-tile .z { font-size: 11px; opacity: 0.85; line-height: 1; }
+    .detail-tile .sym { font-size: 24px; line-height: 1.1; }
+    .detail-tile .m { font-size: 10.5px; opacity: 0.9; }
+    .detail-meta h3 { margin: 0 0 2px; font-size: 14.5px; color: #0f172a; }
+    .detail-meta .sub { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .detail-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #1e293b;
+        font-weight: 600;
+    }
+    .chip strong { color: #0f766e; }
+
+    /* Lưới Bảng Tuần Hoàn 18 cột */
+    .pt-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .pt-grid {
+        display: grid;
+        grid-template-columns: repeat(18, minmax(30px, 1fr));
+        gap: 2.5px;
+        min-width: 570px;
+    }
+    .pt-hdr {
+        text-align: center;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: var(--muted);
+        padding: 2px 0;
+    }
+    .el-cell {
+        border: 1px solid rgba(15,23,42,0.12);
+        border-radius: 5px;
+        padding: 2px 1px;
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.1s, box-shadow 0.1s;
+        min-height: 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .el-cell:hover { transform: scale(1.12); z-index: 5; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+    .el-cell.selected { outline: 2.5px solid #0f172a; z-index: 6; }
+    .el-cell.dimmed { opacity: 0.22; }
+    .el-z { font-size: 8px; line-height: 1; opacity: 0.75; }
+    .el-sym { font-size: 12px; font-weight: 800; line-height: 1.15; }
+    .el-mass { font-size: 7.5px; line-height: 1; opacity: 0.8; }
+
+    /* Màu phân loại nguyên tố */
+    .cat-alkali { background: #fee2e2; color: #991b1b; }
+    .cat-alkaline { background: #ffedd5; color: #9a3412; }
+    .cat-transition { background: #fef9c3; color: #854d0e; }
+    .cat-post { background: #e0f2fe; color: #075985; }
+    .cat-metalloid { background: #ccfbf1; color: #115e59; }
+    .cat-nonmetal { background: #dcfce7; color: #166534; }
+    .cat-halogen { background: #f3e8ff; color: #6b21a8; }
+    .cat-noble { background: #dbeafe; color: #1e40af; }
+    .cat-lanth { background: #fce7f3; color: #9d174d; }
+    .cat-act { background: #fae8ff; color: #86198f; }
+
+    .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 8px;
+        font-size: 10.5px;
+    }
+    .legend span {
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-weight: 600;
+        border: 1px solid rgba(15,23,42,0.08);
+    }
+
+    /* Bảng Dãy điện hóa & Tính tan */
+    .ref-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+    }
+    .ref-card h4 { margin: 0 0 6px; font-size: 13px; color: #0f766e; }
+    .series-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 12px;
+    }
+    .series-item {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 3px 6px;
+        border-radius: 6px;
+    }
+    .series-item.h-mark { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+    .ref-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11.5px;
+    }
+    .ref-table th, .ref-table td {
+        border: 1px solid var(--border);
+        padding: 4px 5px;
+        text-align: center;
+    }
+    .ref-table th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    .sol-T { background: #dcfce7; color: #166534; font-weight: 800; }
+    .sol-K { background: #fee2e2; color: #991b1b; font-weight: 800; }
+    .sol-I { background: #fef9c3; color: #854d0e; font-weight: 800; }
+    .sol-X { background: #f1f5f9; color: #64748b; }
+    .note-list { margin: 6px 0 0; padding-left: 16px; font-size: 11.5px; color: #334155; }
+    .note-list li { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<div class="tabs">
+    <button type="button" class="tab-btn active" onclick="switchRefTab('pt', this)">🧪 Bảng Tuần Hoàn</button>
+    <button type="button" class="tab-btn" onclick="switchRefTab('echem', this)">⚡ Thế điện cực E°</button>
+    <button type="button" class="tab-btn" onclick="switchRefTab('sol', this)">💧 Bảng Tính Tan</button>
+</div>
+
+<!-- TAB 1: BẢNG TUẦN HOÀN -->
+<div class="pane active" id="pane-pt">
+    <div class="search-row">
+        <input type="text" id="el-search" class="search-input" placeholder="Tìm nhanh nguyên tố: Fe, Iron, Sắt, 26, Cu, Cl..." oninput="filterElements()">
+    </div>
+    <div class="detail-card" id="el-detail"></div>
+    <div class="pt-scroll">
+        <div class="pt-grid" id="pt-grid"></div>
+    </div>
+    <div class="legend">
+        <span class="cat-alkali">Kim loại kiềm (IA)</span>
+        <span class="cat-alkaline">Kiềm thổ (IIA)</span>
+        <span class="cat-transition">Chuyển tiếp</span>
+        <span class="cat-post">Kim loại yếu</span>
+        <span class="cat-metalloid">Á kim</span>
+        <span class="cat-nonmetal">Phi kim</span>
+        <span class="cat-halogen">Halogen (VIIA)</span>
+        <span class="cat-noble">Khí hiếm (VIIIA)</span>
+    </div>
+</div>
+
+<!-- TAB 2: DÃY HOẠT ĐỘNG & THẾ ĐIỆN CỰC CHUẨN -->
+<div class="pane" id="pane-echem">
+    <div class="ref-card">
+        <h4>⚡ Dãy hoạt động hóa học của kim loại (giảm dần tính khử)</h4>
+        <div class="series-strip">
+            <span class="series-item">K</span><span class="series-item">Na</span><span class="series-item">Ba</span><span class="series-item">Ca</span><span class="series-item">Mg</span><span class="series-item">Al</span><span class="series-item">Zn</span><span class="series-item">Fe</span><span class="series-item">Ni</span><span class="series-item">Sn</span><span class="series-item">Pb</span>
+            <span class="series-item h-mark">(H)</span>
+            <span class="series-item">Cu</span><span class="series-item">Hg</span><span class="series-item">Ag</span><span class="series-item">Pt</span><span class="series-item">Au</span>
+        </div>
+        <div style="font-size:11px; color:var(--muted); margin-top:6px;">
+            Mẹo nhớ: <em>Khi Nào Bạn Cần May Áo Záp Sắt Nhớ Sang Phố (Hỏi) Cửa Hàng Á Phi Âu</em>.
+        </div>
+    </div>
+    <div class="ref-card">
+        <h4>🔋 Bảng Thế điện cực chuẩn E° (V) ở 25°C (trọng tâm Hóa 12)</h4>
+        <table class="ref-table">
+            <thead>
+                <tr><th>Cặp oxi hóa – khử</th><th>E° (V)</th><th>Cặp oxi hóa – khử</th><th>E° (V)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Li⁺ / Li</td><td>−3,04</td><td>Ni²⁺ / Ni</td><td>−0,26</td></tr>
+                <tr><td>K⁺ / K</td><td>−2,93</td><td>Sn²⁺ / Sn</td><td>−0,14</td></tr>
+                <tr><td>Ba²⁺ / Ba</td><td>−2,91</td><td>Pb²⁺ / Pb</td><td>−0,13</td></tr>
+                <tr><td>Ca²⁺ / Ca</td><td>−2,87</td><td style="font-weight:800; color:#b91c1c;">2H⁺ / H₂</td><td style="font-weight:800; color:#b91c1c;">0,00</td></tr>
+                <tr><td>Na⁺ / Na</td><td>−2,71</td><td>Cu²⁺ / Cu</td><td>+0,34</td></tr>
+                <tr><td>Mg²⁺ / Mg</td><td>−2,36</td><td>I₂ / 2I⁻</td><td>+0,54</td></tr>
+                <tr><td>Al³⁺ / Al</td><td>−1,66</td><td>Fe³⁺ / Fe²⁺</td><td>+0,77</td></tr>
+                <tr><td>Zn²⁺ / Zn</td><td>−0,76</td><td>Ag⁺ / Ag</td><td>+0,80</td></tr>
+                <tr><td>Cr³⁺ / Cr</td><td>−0,74</td><td>Hg²⁺ / Hg</td><td>+0,85</td></tr>
+                <tr><td>Fe²⁺ / Fe</td><td>−0,44</td><td>Cl₂ / 2Cl⁻</td><td>+1,36</td></tr>
+            </tbody>
+        </table>
+        <div style="font-size:11.5px; margin-top:6px; color:#0f766e; font-weight:700;">
+            Công thức nhanh: E°<sub>pin</sub> = E°<sub>cathode (+)</sub> − E°<sub>anode (−)</sub> (cặp có E° lớn hơn là cực dương).
+        </div>
+    </div>
+</div>
+
+<!-- TAB 3: BẢNG TÍNH TAN & CHỈ THỊ -->
+<div class="pane" id="pane-sol">
+    <div class="ref-card">
+        <h4>💧 Bảng tính tan trong nước (25°C)</h4>
+        <div style="font-size:11px; margin-bottom:6px;">
+            <span class="sol-T" style="padding:1px 5px; border-radius:4px;">T</span> Tan &nbsp;
+            <span class="sol-I" style="padding:1px 5px; border-radius:4px;">I</span> Ít tan &nbsp;
+            <span class="sol-K" style="padding:1px 5px; border-radius:4px;">K</span> Không tan (kết tủa) &nbsp;
+            <span class="sol-X" style="padding:1px 5px; border-radius:4px;">—</span> Bị thủy phân / không tồn tại
+        </div>
+        <div style="overflow-x:auto;">
+            <table class="ref-table" id="sol-table"></table>
+        </div>
+    </div>
+    <div class="ref-card">
+        <h4>🎨 Màu kết tủa & Chỉ thị màu hay gặp</h4>
+        <ul class="note-list">
+            <li><strong>Kết tủa trắng:</strong> AgCl, BaSO₄, CaCO₃, BaCO₃, Mg(OH)₂, Zn(OH)₂, Al(OH)₃ (keo trắng), PbCl₂.</li>
+            <li><strong>Kết tủa màu:</strong> AgBr (vàng nhạt), AgI (vàng đậm), Cu(OH)₂ (xanh lam), Fe(OH)₂ (trắng xanh), Fe(OH)₃ (nâu đỏ), CuS / PbS / Ag₂S (đen).</li>
+            <li><strong>Quỳ tím:</strong> Acid (pH &lt; 7) → <span style="color:#dc2626; font-weight:700;">Đỏ</span> • Base (pH &gt; 7) → <span style="color:#2563eb; font-weight:700;">Xanh</span>.</li>
+            <li><strong>Phenolphthalein:</strong> Base (pH &gt; 8,3) → <span style="color:#db2777; font-weight:700;">Hồng</span> • Acid / Trung tính → Không màu.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu 56 nguyên tố trọng tâm + mở rộng đến Z=88 (cột 1..18, hàng 1..7) chuẩn IUPAC GDPT 2018
+    // [Z, sym, iupacName, viAlias, mass, roundMass, groupLabel, period, col, row, en, cat, config]
+    const ELEMENTS = [
+        [1,"H","Hydrogen","Hiđro",1.008,"1","IA",1,1,1,2.20,"nonmetal","1s¹"],
+        [2,"He","Helium","Heli",4.003,"4","VIIIA",1,18,1,null,"noble","1s²"],
+        [3,"Li","Lithium","Liti",6.94,"7","IA",2,1,2,0.98,"alkali","[He] 2s¹"],
+        [4,"Be","Beryllium","Beri",9.012,"9","IIA",2,2,2,1.57,"alkaline","[He] 2s²"],
+        [5,"B","Boron","Bo",10.81,"11","IIIA",2,13,2,2.04,"metalloid","[He] 2s² 2p¹"],
+        [6,"C","Carbon","Cacbon",12.01,"12","IVA",2,14,2,2.55,"nonmetal","[He] 2s² 2p²"],
+        [7,"N","Nitrogen","Nitơ",14.01,"14","VA",2,15,2,3.04,"nonmetal","[He] 2s² 2p³"],
+        [8,"O","Oxygen","Oxi",16.00,"16","VIA",2,16,2,3.44,"nonmetal","[He] 2s² 2p⁴"],
+        [9,"F","Fluorine","Flo",19.00,"19","VIIA",2,17,2,3.98,"halogen","[He] 2s² 2p⁵"],
+        [10,"Ne","Neon","Neon",20.18,"20","VIIIA",2,18,2,null,"noble","[He] 2s² 2p⁶"],
+        [11,"Na","Sodium","Natri",22.99,"23","IA",3,1,3,0.93,"alkali","[Ne] 3s¹"],
+        [12,"Mg","Magnesium","Magie",24.31,"24","IIA",3,2,3,1.31,"alkaline","[Ne] 3s²"],
+        [13,"Al","Aluminium","Nhôm",26.98,"27","IIIA",3,13,3,1.61,"post","[Ne] 3s² 3p¹"],
+        [14,"Si","Silicon","Silic",28.09,"28","IVA",3,14,3,1.90,"metalloid","[Ne] 3s² 3p²"],
+        [15,"P","Phosphorus","Photpho",30.97,"31","VA",3,15,3,2.19,"nonmetal","[Ne] 3s² 3p³"],
+        [16,"S","Sulfur","Lưu huỳnh",32.06,"32","VIA",3,16,3,2.58,"nonmetal","[Ne] 3s² 3p⁴"],
+        [17,"Cl","Chlorine","Clo",35.45,"35,5","VIIA",3,17,3,3.16,"halogen","[Ne] 3s² 3p⁵"],
+        [18,"Ar","Argon","Agon",39.95,"40","VIIIA",3,18,3,null,"noble","[Ne] 3s² 3p⁶"],
+        [19,"K","Potassium","Kali",39.10,"39","IA",4,1,4,0.82,"alkali","[Ar] 4s¹"],
+        [20,"Ca","Calcium","Canxi",40.08,"40","IIA",4,2,4,1.00,"alkaline","[Ar] 4s²"],
+        [21,"Sc","Scandium","Scanđi",44.96,"45","IIIB",4,3,4,1.36,"transition","[Ar] 3d¹ 4s²"],
+        [22,"Ti","Titanium","Titan",47.87,"48","IVB",4,4,4,1.54,"transition","[Ar] 3d² 4s²"],
+        [23,"V","Vanadium","Vanađi",50.94,"51","VB",4,5,4,1.63,"transition","[Ar] 3d³ 4s²"],
+        [24,"Cr","Chromium","Crom",52.00,"52","VIB",4,6,4,1.66,"transition","[Ar] 3d⁵ 4s¹"],
+        [25,"Mn","Manganese","Mangan",54.94,"55","VIIB",4,7,4,1.55,"transition","[Ar] 3d⁵ 4s²"],
+        [26,"Fe","Iron","Sắt",55.85,"56","VIIIB",4,8,4,1.83,"transition","[Ar] 3d⁶ 4s²"],
+        [27,"Co","Cobalt","Coban",58.93,"59","VIIIB",4,9,4,1.88,"transition","[Ar] 3d⁷ 4s²"],
+        [28,"Ni","Nickel","Niken",58.69,"59","VIIIB",4,10,4,1.91,"transition","[Ar] 3d⁸ 4s²"],
+        [29,"Cu","Copper","Đồng",63.55,"64","IB",4,11,4,1.90,"transition","[Ar] 3d¹⁰ 4s¹"],
+        [30,"Zn","Zinc","Kẽm",65.38,"65","IIB",4,12,4,1.65,"transition","[Ar] 3d¹⁰ 4s²"],
+        [31,"Ga","Gallium","Gali",69.72,"70","IIIA",4,13,4,1.81,"post","[Ar] 3d¹⁰ 4s² 4p¹"],
+        [32,"Ge","Germanium","Gecmani",72.63,"73","IVA",4,14,4,2.01,"metalloid","[Ar] 3d¹⁰ 4s² 4p²"],
+        [33,"As","Arsenic","Asen",74.92,"75","VA",4,15,4,2.18,"metalloid","[Ar] 3d¹⁰ 4s² 4p³"],
+        [34,"Se","Selenium","Selen",78.97,"79","VIA",4,16,4,2.55,"nonmetal","[Ar] 3d¹⁰ 4s² 4p⁴"],
+        [35,"Br","Bromine","Brom",79.90,"80","VIIA",4,17,4,2.96,"halogen","[Ar] 3d¹⁰ 4s² 4p⁵"],
+        [36,"Kr","Krypton","Kripton",83.80,"84","VIIIA",4,18,4,3.00,"noble","[Ar] 3d¹⁰ 4s² 4p⁶"],
+        [37,"Rb","Rubidium","Rubiđi",85.47,"85,5","IA",5,1,5,0.82,"alkali","[Kr] 5s¹"],
+        [38,"Sr","Strontium","Stronti",87.62,"88","IIA",5,2,5,0.95,"alkaline","[Kr] 5s²"],
+        [39,"Y","Yttrium","Ytri",88.91,"89","IIIB",5,3,5,1.22,"transition","[Kr] 4d¹ 5s²"],
+        [40,"Zr","Zirconium","Zirconi",91.22,"91","IVB",5,4,5,1.33,"transition","[Kr] 4d² 5s²"],
+        [41,"Nb","Niobium","Niobi",92.91,"93","VB",5,5,5,1.60,"transition","[Kr] 4d⁴ 5s¹"],
+        [42,"Mo","Molybdenum","Molipđen",95.95,"96","VIB",5,6,5,2.16,"transition","[Kr] 4d⁵ 5s¹"],
+        [43,"Tc","Technetium","Tecneti",98,"98","VIIB",5,7,5,1.90,"transition","[Kr] 4d⁵ 5s²"],
+        [44,"Ru","Ruthenium","Ruteni",101.07,"101","VIIIB",5,8,5,2.20,"transition","[Kr] 4d⁷ 5s¹"],
+        [45,"Rh","Rhodium","Rođi",102.91,"103","VIIIB",5,9,5,2.28,"transition","[Kr] 4d⁸ 5s¹"],
+        [46,"Pd","Palladium","Palađi",106.42,"106","VIIIB",5,10,5,2.20,"transition","[Kr] 4d¹⁰"],
+        [47,"Ag","Silver","Bạc",107.87,"108","IB",5,11,5,1.93,"transition","[Kr] 4d¹⁰ 5s¹"],
+        [48,"Cd","Cadmium","Cađimi",112.41,"112","IIB",5,12,5,1.69,"transition","[Kr] 4d¹⁰ 5s²"],
+        [49,"In","Indium","Inđi",114.82,"115","IIIA",5,13,5,1.78,"post","[Kr] 4d¹⁰ 5s² 5p¹"],
+        [50,"Sn","Tin","Thiếc",118.71,"119","IVA",5,14,5,1.96,"post","[Kr] 4d¹⁰ 5s² 5p²"],
+        [51,"Sb","Antimony","Antimon",121.76,"122","VA",5,15,5,2.05,"metalloid","[Kr] 4d¹⁰ 5s² 5p³"],
+        [52,"Te","Tellurium","Telu",127.60,"128","VIA",5,16,5,2.10,"metalloid","[Kr] 4d¹⁰ 5s² 5p⁴"],
+        [53,"I","Iodine","Iot",126.90,"127","VIIA",5,17,5,2.66,"halogen","[Kr] 4d¹⁰ 5s² 5p⁵"],
+        [54,"Xe","Xenon","Xenon",131.29,"131","VIIIA",5,18,5,2.60,"noble","[Kr] 4d¹⁰ 5s² 5p⁶"],
+        [55,"Cs","Caesium","Xesi",132.91,"133","IA",6,1,6,0.79,"alkali","[Xe] 6s¹"],
+        [56,"Ba","Barium","Bari",137.33,"137","IIA",6,2,6,0.89,"alkaline","[Xe] 6s²"],
+        [57,"La","Lanthanum","Lantan",138.91,"139","IIIB",6,3,6,1.10,"lanth","[Xe] 5d¹ 6s²"],
+        [72,"Hf","Hafnium","Hafini",178.49,"178","IVB",6,4,6,1.30,"transition","[Xe] 4f¹⁴ 5d² 6s²"],
+        [73,"Ta","Tantalum","Tantan",180.95,"181","VB",6,5,6,1.50,"transition","[Xe] 4f¹⁴ 5d³ 6s²"],
+        [74,"W","Tungsten","Vonfram",183.84,"184","VIB",6,6,6,2.36,"transition","[Xe] 4f¹⁴ 5d⁴ 6s²"],
+        [75,"Re","Rhenium","Reni",186.21,"186","VIIB",6,7,6,1.90,"transition","[Xe] 4f¹⁴ 5d⁵ 6s²"],
+        [76,"Os","Osmium","Osimi",190.23,"190","VIIIB",6,8,6,2.20,"transition","[Xe] 4f¹⁴ 5d⁶ 6s²"],
+        [77,"Ir","Iridium","Iriđi",192.22,"192","VIIIB",6,9,6,2.20,"transition","[Xe] 4f¹⁴ 5d⁷ 6s²"],
+        [78,"Pt","Platinum","Platin",195.08,"195","VIIIB",6,10,6,2.28,"transition","[Xe] 4f¹⁴ 5d⁹ 6s¹"],
+        [79,"Au","Gold","Vàng",196.97,"197","IB",6,11,6,2.54,"transition","[Xe] 4f¹⁴ 5d¹⁰ 6s¹"],
+        [80,"Hg","Mercury","Thủy ngân",200.59,"201","IIB",6,12,6,2.00,"transition","[Xe] 4f¹⁴ 5d¹⁰ 6s²"],
+        [81,"Tl","Thallium","Tali",204.38,"204","IIIA",6,13,6,1.62,"post","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹"],
+        [82,"Pb","Lead","Chì",207.2,"207","IVA",6,14,6,2.33,"post","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²"],
+        [83,"Bi","Bismuth","Bitmut",208.98,"209","VA",6,15,6,2.02,"post","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³"],
+        [84,"Po","Polonium","Poloni",209,"209","VIA",6,16,6,2.00,"metalloid","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴"],
+        [85,"At","Astatine","Atatin",210,"210","VIIA",6,17,6,2.20,"halogen","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵"],
+        [86,"Rn","Radon","Rađon",222,"222","VIIIA",6,18,6,null,"noble","[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶"],
+        [87,"Fr","Francium","Franxi",223,"223","IA",7,1,7,0.70,"alkali","[Rn] 7s¹"],
+        [88,"Ra","Radium","Rađi",226,"226","IIA",7,2,7,0.90,"alkaline","[Rn] 7s²"]
+    ];
+
+    const GROUP_HEADERS = ["IA","IIA","IIIB","IVB","VB","VIB","VIIB","VIIIB","VIIIB","VIIIB","IB","IIB","IIIA","IVA","VA","VIA","VIIA","VIIIA"];
+    let selectedZ = 26; // Mặc định hiện Iron (Fe)
+
+    function switchRefTab(id, btn) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        const p = document.getElementById("pane-" + id);
+        if (p) p.classList.add("active");
+    }
+
+    function renderDetail(z) {
+        selectedZ = z;
+        const el = ELEMENTS.find(e => e[0] === z) || ELEMENTS[0];
+        document.querySelectorAll(".el-cell").forEach(c => c.classList.toggle("selected", Number(c.dataset.z) === z));
+        const box = document.getElementById("el-detail");
+        box.innerHTML = `
+            <div class="detail-tile cat-${el[11]}">
+                <div class="z">${el[0]}</div>
+                <div class="sym">${el[1]}</div>
+                <div class="m">${el[5]}</div>
+            </div>
+            <div class="detail-meta">
+                <h3>${el[2]} (${el[3]})</h3>
+                <div class="sub">Chu kì ${el[7]} • Nhóm ${el[6]} • M chính xác: ${String(el[4]).replace(".", ",")}</div>
+                <div class="detail-chips">
+                    <span class="chip"><strong>M giải toán:</strong> ${el[5]}</span>
+                    <span class="chip"><strong>Độ âm điện:</strong> ${el[10] != null ? String(el[10]).replace(".", ",") : "—"}</span>
+                    <span class="chip"><strong>Cấu hình e:</strong> ${el[12]}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderPeriodicGrid() {
+        const grid = document.getElementById("pt-grid");
+        let html = GROUP_HEADERS.map(h => `<div class="pt-hdr">${h}</div>`).join("");
+        const map = {};
+        ELEMENTS.forEach(e => { map[e[9] + "_" + e[8]] = e; });
+        for (let r = 1; r <= 7; r++) {
+            for (let c = 1; c <= 18; c++) {
+                const e = map[r + "_" + c];
+                if (!e) {
+                    html += `<div></div>`;
+                } else {
+                    html += `<div class="el-cell cat-${e[11]}" data-z="${e[0]}" onclick="renderDetail(${e[0]})" title="${e[2]} (${e[3]}) • M = ${e[5]}">
+                        <div class="el-z">${e[0]}</div>
+                        <div class="el-sym">${e[1]}</div>
+                        <div class="el-mass">${e[5]}</div>
+                    </div>`;
+                }
+            }
+        }
+        grid.innerHTML = html;
+        renderDetail(selectedZ);
+    }
+
+    function normTxt(s) {
+        return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
+    }
+
+    function filterElements() {
+        const q = normTxt(document.getElementById("el-search").value);
+        let firstMatch = null;
+        document.querySelectorAll(".el-cell").forEach(cell => {
+            const z = Number(cell.dataset.z);
+            const e = ELEMENTS.find(x => x[0] === z);
+            if (!q) {
+                cell.classList.remove("dimmed");
+                return;
+            }
+            const hay = normTxt(`${e[0]} ${e[1]} ${e[2]} ${e[3]} ${e[5]} ${e[6]}`);
+            const hit = (String(e[0]) === q) || (normTxt(e[1]) === q) || hay.includes(q);
+            cell.classList.toggle("dimmed", !hit);
+            if (hit && !firstMatch) firstMatch = e[0];
+        });
+        if (firstMatch) renderDetail(firstMatch);
+    }
+
+    function renderSolubilityTable() {
+        const anions = ["OH⁻", "Cl⁻", "Br⁻", "NO₃⁻", "SO₄²⁻", "CO₃²⁻", "PO₄³⁻", "S²⁻"];
+        const rows = [
+            ["H⁺",    "T","T","T","T","T","T","T","T"],
+            ["Na⁺, K⁺","T","T","T","T","T","T","T","T"],
+            ["NH₄⁺",  "T","T","T","T","T","T","T","T"],
+            ["Ag⁺",   "—","K","K","T","I","K","K","K"],
+            ["Mg²⁺",  "K","T","T","T","T","K","K","—"],
+            ["Ca²⁺",  "I","T","T","T","I","K","K","I"],
+            ["Ba²⁺",  "T","T","T","T","K","K","K","T"],
+            ["Zn²⁺",  "K","T","T","T","T","K","K","K"],
+            ["Fe²⁺",  "K","T","T","T","T","K","K","K"],
+            ["Fe³⁺",  "K","T","T","T","T","—","K","—"],
+            ["Cu²⁺",  "K","T","T","T","T","—","K","K"],
+            ["Pb²⁺",  "K","I","I","T","K","K","K","K"],
+            ["Al³⁺",  "K","T","T","T","T","—","K","—"]
+        ];
+        const tbl = document.getElementById("sol-table");
+        tbl.innerHTML = `<thead><tr><th>Cation \\ Anion</th>${anions.map(a => `<th>${a}</th>`).join("")}</tr></thead>` +
+            `<tbody>${rows.map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(v => {
+                const cls = v === "T" ? "sol-T" : (v === "K" ? "sol-K" : (v === "I" ? "sol-I" : "sol-X"));
+                return `<td class="${cls}">${v}</td>`;
+            }).join("")}</tr>`).join("")}</tbody>`;
+    }
+
+    renderPeriodicGrid();
+    renderSolubilityTable();
+</script>
+</body>
+</html>

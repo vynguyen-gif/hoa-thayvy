@@ -1,0 +1,384 @@
+{
+  "id": "hoa12-de1",
+  "grade": "12",
+  "code": "ĐỀ 1",
+  "pageTitle": "ĐỀ THAM KHẢO KIỂM TRA HÓA HỌC 12 — ĐỀ 1 (THẦY VỸ)",
+  "examTitle": "Đề 1 — Hóa học 12 THPT",
+  "badge": "Năm học 2026 – 2027 • Hóa học 12 • Đề 1 (Có đồ thị minh họa)",
+  "heading": "ĐỀ THAM KHẢO KIỂM TRA HÓA HỌC 12",
+  "storageKey": "hoathpt_k12_de1_v1",
+  "durationMin": 50,
+  "hasDiagrams": true,
+  "diagramCount": 2,
+  "accent": "indigo",
+  "switchExamId": "",
+  "switchExamLabel": "",
+  "parts": [
+    {
+      "partKey": "p1",
+      "shortTitle": "Phần 1",
+      "title": "PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn (3,0 điểm)",
+      "subtitle": "Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng (0,25 điểm/câu).",
+      "maxPoints": 3,
+      "questions": [
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q1",
+          "text": "Công thức cấu tạo của ester <i>ethyl acetate</i> là:",
+          "options": [
+            "$\\ce{CH3COOC2H5}$.",
+            "$\\ce{HCOOC2H5}$.",
+            "$\\ce{CH3COOCH3}$.",
+            "$\\ce{C2H5COOCH3}$."
+          ],
+          "correct": 0,
+          "theory": "Tên gọi ester $\\text{RCOOR}'$: tên gốc $\\text{R}'$ (ethyl: $-\\text{C}_2\\text{H}_5$) + tên gốc acid $\\text{RCOO}$ đổi đuôi <i>-ate</i> (acetate: $\\text{CH}_3\\text{COO}-$).",
+          "solution": "Ethyl acetate có công thức là $\\ce{CH3COOC2H5}$.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q2",
+          "text": "Thủy phân hoàn toàn chất béo (triglyceride) trong dung dịch $\\ce{NaOH}$ đun nóng luôn thu được muối sodium của acid béo và:",
+          "options": [
+            "ethanol.",
+            "ethylene glycol.",
+            "glycerol.",
+            "methanol."
+          ],
+          "correct": 2,
+          "theory": "Chất béo là triester của glycerol ($\\ce{C3H5(OH)3}$) với các acid béo.",
+          "solution": "Phản ứng xà phòng hóa chất béo luôn tạo muối của acid béo và <b>glycerol</b>.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q3",
+          "text": "Carbohydrate nào sau đây thuộc loại monosaccharide?",
+          "options": [
+            "Saccharose.",
+            "Glucose.",
+            "Tinh bột.",
+            "Cellulose."
+          ],
+          "correct": 1,
+          "theory": "Monosaccharide gồm glucose và fructose ($\\ce{C6H12O6}$); disaccharide gồm saccharose, maltose; polysaccharide gồm tinh bột, cellulose.",
+          "solution": "<b>Glucose</b> thuộc nhóm monosaccharide (không bị thủy phân).<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q4",
+          "text": "Dung dịch chất nào sau đây tham gia phản ứng tráng bạc với thuốc thử Tollens ($\\ce{[Ag(NH3)2]OH}$)?",
+          "options": [
+            "Glucose.",
+            "Saccharose.",
+            "Tinh bột.",
+            "Cellulose."
+          ],
+          "correct": 0,
+          "theory": "Glucose có nhóm aldehyde ($-\\text{CHO}$) ở dạng mạch hở nên tham gia phản ứng tráng bạc tạo lớp Ag sáng bóng.",
+          "solution": "Chỉ có <b>glucose</b> tham gia phản ứng tráng bạc với thuốc thử Tollens.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q5",
+          "text": "Chất nào sau đây thuộc loại amine bậc hai?",
+          "options": [
+            "$\\ce{CH3NH2}$.",
+            "$\\ce{C6H5NH2}$.",
+            "$\\ce{CH3-NH-CH3}$.",
+            "$\\ce{(CH3)3N}$."
+          ],
+          "correct": 2,
+          "theory": "Bậc của amine bằng số nguyên tử H trong phân tử $\\ce{NH3}$ bị thay thế bởi gốc hydrocarbon.",
+          "solution": "$\\ce{CH3-NH-CH3}$ (dimethylamine) có 2 gốc $-\\text{CH}_3$ thay thế 2 nguyên tử H nên là amine bậc hai.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q6",
+          "text": "Dung dịch amino acid nào sau đây làm quỳ tím chuyển sang màu xanh?",
+          "options": [
+            "Glycine.",
+            "Alanine.",
+            "Glutamic acid.",
+            "Lysine."
+          ],
+          "correct": 3,
+          "theory": "Amino acid có số nhóm $-\\text{NH}_2$ lớn hơn số nhóm $-\\text{COOH}$ tạo môi trường kiềm (làm quỳ tím hóa xanh).",
+          "solution": "Lysine có $2$ nhóm $-\\text{NH}_2$ và $1$ nhóm $-\\text{COOH}$ nên làm quỳ tím chuyển sang màu xanh.<br><b>Chọn đáp án D.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q7",
+          "text": "Polymer nào sau đây được điều chế bằng phản ứng trùng hợp?",
+          "options": [
+            "Polyethylene (PE).",
+            "Nylon-6,6.",
+            "Poly(ethylene terephthalate).",
+            "Cellulose."
+          ],
+          "correct": 0,
+          "theory": "Phản ứng trùng hợp xảy ra với monomer có liên kết bội (như $\\ce{CH2=CH2}$) hoặc vòng kém bền; Nylon-6,6 và PET điều chế bằng trùng ngưng.",
+          "solution": "PE được điều chế từ phản ứng trùng hợp ethylene: $n\\ce{CH2=CH2 ->[-][t^\\circ, p, xt] (-CH2-CH2-)_n}$.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q8",
+          "text": "Số liên kết peptide có trong một phân tử tripeptide mạch hở (ví dụ $\\text{Gly}-\\text{Ala}-\\text{Val}$) là:",
+          "options": [
+            "$1$.",
+            "$2$.",
+            "$3$.",
+            "$4$."
+          ],
+          "correct": 1,
+          "theory": "Phân tử $n$-peptide mạch hở được tạo từ $n$ gốc $\\alpha$-amino acid nên chứa $(n - 1)$ liên kết peptide ($-\\text{CO}-\\text{NH}-$).",
+          "solution": "Tripeptide ($n = 3$) có $3 - 1 = 2$ liên kết peptide.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q9",
+          "diagramId": "hoa12_galvanic_cell",
+          "text": "Quan sát giản đồ thế điện cực chuẩn $E^\\circ$ của hai cặp oxi hóa – khử $\\ce{Zn^{2+}/Zn}$ và $\\ce{Cu^{2+}/Cu}$ dưới đây. Sức điện động chuẩn $E^\\circ_{\\text{pin}}$ của pin Galvani $\\text{Zn}-\\text{Cu}$ là:",
+          "options": [
+            "$0{,}42\\text{ V}$.",
+            "$0{,}76\\text{ V}$.",
+            "$1{,}10\\text{ V}$.",
+            "$1{,}44\\text{ V}$."
+          ],
+          "correct": 2,
+          "theory": "Sức điện động chuẩn của pin điện hóa: $E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$ (cực dương trừ cực âm).",
+          "solution": "Từ giản đồ: $E^\\circ_{\\ce{Cu^{2+}/Cu}} = +0{,}34\\text{ V}$ (cathode), $E^\\circ_{\\ce{Zn^{2+}/Zn}} = -0{,}76\\text{ V}$ (anode).<br>$E^\\circ_{\\text{pin}} = 0{,}34 - (-0{,}76) = 1{,}10\\text{ V}$.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q10",
+          "text": "Trong pin điện hóa $\\text{Zn}-\\text{Cu}$, tại điện cực dương (cathode) xảy ra quá trình nào sau đây?",
+          "options": [
+            "Oxi hóa kim loại $\\text{Zn}$ thành ion $\\ce{Zn^{2+}}$.",
+            "Khử ion $\\ce{Cu^{2+}}$ thành kim loại $\\text{Cu}$.",
+            "Oxi hóa kim loại $\\text{Cu}$ thành ion $\\ce{Cu^{2+}}$.",
+            "Khử ion $\\ce{Zn^{2+}}$ thành kim loại $\\text{Zn}$."
+          ],
+          "correct": 1,
+          "theory": "Trong mọi pin điện hóa: ở anode xảy ra quá trình oxi hóa; ở cathode xảy ra quá trình khử.",
+          "solution": "Tại cực dương (cathode) xảy ra quá trình khử ion $\\ce{Cu^{2+}}$: $\\ce{Cu^{2+} + 2e -> Cu}$.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q11",
+          "diagramId": "hoa12_electrolysis_curve",
+          "text": "Quan sát đồ thị biểu diễn tổng số mol khí thoát ra ở hai điện cực theo thời gian khi điện phân dung dịch $\\ce{CuSO4}$ (điện cực trơ, cường độ dòng điện không đổi). Ở giai đoạn từ $0$ đến $t_1$, đường biểu diễn có độ dốc nhỏ hơn giai đoạn sau $t_1$ vì:",
+          "options": [
+            "Giai đoạn $0 \\to t_1$ chỉ có khí $\\ce{O2}$ thoát ra ở anode, còn ở cathode ion $\\ce{Cu^{2+}}$ bị khử thành kim loại $\\text{Cu}$.",
+            "Giai đoạn $0 \\to t_1$ chỉ có khí $\\ce{H2}$ thoát ra ở cathode, chưa có khí ở anode.",
+            "Sau thời điểm $t_1$ dung dịch đã hết nước nên không còn điện phân.",
+            "Ở thời điểm $t_1$, cường độ dòng điện đột ngột tăng gấp ba lần."
+          ],
+          "correct": 0,
+          "theory": "Điện phân dung dịch $\\ce{CuSO4}$: ban đầu $\\ce{Cu^{2+}}$ khử ở cathode (không sinh khí), nước bị oxi hóa ở anode sinh $\\ce{O2}$ ($0{,}25\\text{ mol}$ khí / $1\\text{ mol }e$). Khi hết $\\ce{Cu^{2+}}$, nước bị điện phân ở cả 2 cực sinh cả $\\ce{H2}$ và $\\ce{O2}$ ($0{,}75\\text{ mol}$ khí / $1\\text{ mol }e$, độ dốc gấp 3 lần).",
+          "solution": "Trong giai đoạn $0 \\to t_1$, ở cathode chỉ có $\\ce{Cu^{2+} + 2e -> Cu}$ (chưa có $\\ce{H2}$), chỉ có $\\ce{O2}$ ở anode nên tổng mol khí tăng chậm hơn giai đoạn điện phân nước sau $t_1$.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q12",
+          "text": "Ở điều kiện thường, kim loại duy nhất tồn tại ở trạng thái lỏng là:",
+          "options": [
+            "Sodium ($\\text{Na}$).",
+            "Aluminium ($\\text{Al}$).",
+            "Copper ($\\text{Cu}$).",
+            "Mercury / Thủy ngân ($\\text{Hg}$)."
+          ],
+          "correct": 3,
+          "theory": "Thủy ngân ($\\text{Hg}$) có nhiệt độ nóng chảy $-38{,}8^\\circ\\text{C}$ nên ở điều kiện thường tồn tại ở thể lỏng.",
+          "solution": "Kim loại tồn tại ở thể lỏng ở điều kiện thường là <b>thủy ngân ($\\text{Hg}$)</b>.<br><b>Chọn đáp án D.</b>"
+        }
+      ]
+    },
+    {
+      "partKey": "p2",
+      "shortTitle": "Phần 2",
+      "title": "PHẦN 2. Câu trắc nghiệm đúng sai (2,0 điểm)",
+      "subtitle": "Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai (1,0 điểm/câu).",
+      "maxPoints": 2,
+      "questions": [
+        {
+          "type": "tf",
+          "points": 1,
+          "id": "p2q1",
+          "text": "Cho ester $\\text{X}$ có công thức cấu tạo $\\ce{CH3COOC2H5}$ (ethyl acetate, thường dùng làm dung môi sơn móng tay).",
+          "statements": [
+            {
+              "id": "a",
+              "text": "Công thức phân tử của $\\text{X}$ là $\\ce{C4H8O2}$.",
+              "correct": "T"
+            },
+            {
+              "id": "b",
+              "text": "Đun nóng $\\text{X}$ với dung dịch $\\ce{NaOH}$ thu được $\\ce{CH3COONa}$ và $\\ce{C2H5OH}$.",
+              "correct": "T"
+            },
+            {
+              "id": "c",
+              "text": "$\\text{X}$ tan vô hạn trong nước do tạo được liên kết hydrogen mạnh giữa các phân tử ester.",
+              "correct": "F"
+            },
+            {
+              "id": "d",
+              "text": "Phản ứng thủy phân $\\text{X}$ trong dung dịch acid loãng đun nóng là phản ứng thuận nghịch.",
+              "correct": "T"
+            }
+          ],
+          "theory": "Ester không tạo được liên kết hydrogen giữa các phân tử nên có nhiệt độ sôi thấp hơn acid, alcohol cùng phân tử khối và ít tan trong nước.",
+          "solution": "<b>a) Đúng:</b> Đếm số nguyên tử của $\\ce{CH3COOC2H5}$ cho $\\ce{C4H8O2}$.<br><b>b) Đúng:</b> $\\ce{CH3COOC2H5 + NaOH ->[t^\\circ] CH3COONa + C2H5OH}$.<br><b>c) Sai:</b> Ester ít tan trong nước và thường nổi lên tạo lớp riêng.<br><b>d) Đúng:</b> Thủy phân ester trong môi trường acid là phản ứng thuận nghịch."
+        },
+        {
+          "type": "tf",
+          "points": 1,
+          "id": "p2q2",
+          "text": "Xét pin Galvani tạo bởi hai cặp oxi hóa – khử $\\ce{Fe^{2+}/Fe}$ ($E^\\circ = -0{,}44\\text{ V}$) và $\\ce{Ag^{+}/Ag}$ ($E^\\circ = +0{,}80\\text{ V}$) ở điều kiện chuẩn.",
+          "statements": [
+            {
+              "id": "a",
+              "text": "Điện cực âm (anode) của pin là thanh kim loại $\\text{Fe}$.",
+              "correct": "T"
+            },
+            {
+              "id": "b",
+              "text": "Khi pin hoạt động, dòng electron di chuyển ở dây dẫn mạch ngoài từ điện cực $\\text{Ag}$ sang điện cực $\\text{Fe}$.",
+              "correct": "F"
+            },
+            {
+              "id": "c",
+              "text": "Sức điện động chuẩn của pin là $E^\\circ_{\\text{pin}} = 1{,}24\\text{ V}$.",
+              "correct": "T"
+            },
+            {
+              "id": "d",
+              "text": "Khi pin hoạt động, khối lượng thanh điện cực $\\text{Ag}$ tăng dần.",
+              "correct": "T"
+            }
+          ],
+          "theory": "Cặp có $E^\\circ$ nhỏ hơn làm anode (bị oxi hóa, phát electron); cặp có $E^\\circ$ lớn hơn làm cathode (ion kim loại nhận electron bám vào điện cực).",
+          "solution": "<b>a) Đúng:</b> $E^\\circ_{\\ce{Fe^{2+}/Fe}} = -0{,}44\\text{ V} < E^\\circ_{\\ce{Ag+/Ag}} = +0{,}80\\text{ V}$ nên $\\text{Fe}$ là anode.<br><b>b) Sai:</b> Electron luôn đi từ cực âm ($\\text{Fe}$) sang cực dương ($\\text{Ag}$) qua dây dẫn mạch ngoài.<br><b>c) Đúng:</b> $E^\\circ_{\\text{pin}} = 0{,}80 - (-0{,}44) = 1{,}24\\text{ V}$.<br><b>d) Đúng:</b> Tại cực dương có $\\ce{Ag+ + e -> Ag}$ bám lên thanh bạc nên khối lượng tăng dần."
+        }
+      ]
+    },
+    {
+      "partKey": "p3",
+      "shortTitle": "Phần 3",
+      "title": "PHẦN 3. Câu trắc nghiệm trả lời ngắn (2,0 điểm)",
+      "subtitle": "Thí sinh điền kết quả số vào ô trả lời (0,5 điểm/câu).",
+      "maxPoints": 2,
+      "questions": [
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q1",
+          "text": "Ứng với công thức phân tử $\\ce{C4H8O2}$ có bao nhiêu đồng phân cấu tạo ester?",
+          "placeholder": "Nhập số nguyên",
+          "correct": "4",
+          "acceptedAnswers": ["4"],
+          "theory": "Ester no, đơn chức, mạch hở có công thức $\\text{RCOOR}'$ với $n_{\\text{C}} = 4$, số đồng phân là $2^{n-2} = 2^2 = 4$.",
+          "solution": "Gồm $4$ ester: $\\ce{HCOOCH2CH2CH3}$, $\\ce{HCOOCH(CH3)2}$, $\\ce{CH3COOC2H5}$, $\\ce{C2H5COOCH3}$.<br><b>Đáp số: 4.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q2",
+          "text": "Tính phân tử khối ($M$, đơn vị $\\text{g/mol}$) của dipeptide $\\text{Gly}-\\text{Ala}$ (biết $M_{\\text{Gly}} = 75$; $M_{\\text{Ala}} = 89$).",
+          "placeholder": "Nhập số nguyên",
+          "correct": "146",
+          "acceptedAnswers": ["146"],
+          "theory": "Khi $2$ phân tử amino acid ngưng tụ tạo dipeptide sẽ tách ra $1$ phân tử nước ($M_{\\ce{H2O}} = 18$).",
+          "solution": "$M_{\\text{Gly-Ala}} = 75 + 89 - 18 = 146$.<br><b>Đáp số: 146.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q3",
+          "text": "Cho thế điện cực chuẩn $E^\\circ_{\\ce{Mg^{2+}/Mg}} = -2{,}36\\text{ V}$ và $E^\\circ_{\\ce{Cu^{2+}/Cu}} = +0{,}34\\text{ V}$. Tính sức điện động chuẩn $E^\\circ_{\\text{pin}}$ (đơn vị $\\text{V}$) của pin Galvani $\\text{Mg}-\\text{Cu}$.",
+          "placeholder": "Nhập kết quả (VD: 2,7)",
+          "correct": "2,7",
+          "acceptedAnswers": ["2,7", "2.7", "2,70", "2.70"],
+          "theory": "$E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$.",
+          "solution": "$E^\\circ_{\\text{pin}} = 0{,}34 - (-2{,}36) = 2{,}70\\text{ V}$.<br><b>Đáp số: 2,7.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q4",
+          "text": "Đun nóng $18\\text{ g}$ glucose ($\\ce{C6H12O6}$, $M = 180$) với lượng dư thuốc thử Tollens (hiệu suất phản ứng $100\\%$). Tính khối lượng kim loại bạc ($\\text{Ag}$, $M = 108$, đơn vị gam) thu được.",
+          "placeholder": "Nhập kết quả (VD: 21,6)",
+          "correct": "21,6",
+          "acceptedAnswers": ["21,6", "21.6"],
+          "theory": "Sơ đồ tráng bạc: $1\\text{ mol glucose} \\longrightarrow 2\\text{ mol Ag}$.",
+          "solution": "$n_{\\text{glucose}} = \\dfrac{18}{180} = 0{,}1\\text{ mol} \\Rightarrow n_{\\ce{Ag}} = 2 \\times 0{,}1 = 0{,}2\\text{ mol}$.<br>$m_{\\ce{Ag}} = 0{,}2 \\times 108 = 21{,}6\\text{ g}$.<br><b>Đáp số: 21,6.</b>"
+        }
+      ]
+    },
+    {
+      "partKey": "p4",
+      "shortTitle": "Phần 4",
+      "title": "PHẦN 4. Tự luận (quy đổi trả lời ngắn — 3,0 điểm)",
+      "subtitle": "Giải chi tiết ra nháp và nhập đáp số cuối cùng vào ô (0,75 điểm/câu).",
+      "maxPoints": 3,
+      "questions": [
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q1",
+          "text": "Đun nóng $12\\text{ g}$ acetic acid ($\\ce{CH3COOH}$, $M = 60$) với $13{,}8\\text{ g}$ ethanol ($\\ce{C2H5OH}$, $M = 46$) có $\\ce{H2SO4}$ đặc xúc tác, hiệu suất phản ứng ester hóa đạt $75\\%$. Tính khối lượng ethyl acetate ($\\ce{CH3COOC2H5}$, $M = 88$, đơn vị gam) thu được.",
+          "placeholder": "Nhập kết quả (VD: 13,2)",
+          "correct": "13,2",
+          "acceptedAnswers": ["13,2", "13.2"],
+          "theory": "$\\ce{CH3COOH + C2H5OH <=>[H2SO4 đặc, t^\\circ] CH3COOC2H5 + H2O}$. Hiệu suất tính theo chất có số mol nhỏ hơn.",
+          "solution": "$n_{\\ce{CH3COOH}} = \\dfrac{12}{60} = 0{,}2\\text{ mol}$; $n_{\\ce{C2H5OH}} = \\dfrac{13{,}8}{46} = 0{,}3\\text{ mol} \\Rightarrow$ tính theo acid.<br>$n_{\\text{ester}} = 0{,}2 \\times 75\\% = 0{,}15\\text{ mol} \\Rightarrow m_{\\text{ester}} = 0{,}15 \\times 88 = 13{,}2\\text{ g}$.<br><b>Đáp số: 13,2.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q2",
+          "text": "Cho $15\\text{ g}$ glycine ($\\ce{H2N-CH2-COOH}$, $M = 75$) tác dụng hoàn toàn với lượng dư dung dịch $\\ce{NaOH}$. Tính khối lượng muối $\\ce{H2N-CH2-COONa}$ ($M = 97$, đơn vị gam) thu được.",
+          "placeholder": "Nhập kết quả (VD: 19,4)",
+          "correct": "19,4",
+          "acceptedAnswers": ["19,4", "19.4"],
+          "theory": "Phương trình: $\\ce{H2N-CH2-COOH + NaOH -> H2N-CH2-COONa + H2O}$ (tỉ lệ $1 : 1$).",
+          "solution": "$n_{\\text{Gly}} = \\dfrac{15}{75} = 0{,}2\\text{ mol} \\Rightarrow n_{\\text{muối}} = 0{,}2\\text{ mol}$.<br>$m_{\\text{muối}} = 0{,}2 \\times 97 = 19{,}4\\text{ g}$.<br><b>Đáp số: 19,4.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q3",
+          "text": "Điện phân dung dịch $\\ce{CuSO4}$ dư với điện cực trơ, cường độ dòng điện không đổi $I = 5\\text{ A}$ trong thời gian $t = 1930\\text{ giây}$ (hiệu suất dòng điện $100\\%$, hằng số Faraday $F = 96500\\text{ C/mol}$, $M_{\\text{Cu}} = 64$). Tính khối lượng kim loại đồng ($\\text{Cu}$, đơn vị gam) bám trên cathode.",
+          "placeholder": "Nhập kết quả (VD: 3,2)",
+          "correct": "3,2",
+          "acceptedAnswers": ["3,2", "3.2"],
+          "theory": "Định luật Faraday: $n_e = \\dfrac{I \\cdot t}{F}$; tại cathode $\\ce{Cu^{2+} + 2e -> Cu}$ nên $n_{\\ce{Cu}} = \\dfrac{n_e}{2}$.",
+          "solution": "$n_e = \\dfrac{5 \\times 1930}{96500} = 0{,}1\\text{ mol} \\Rightarrow n_{\\ce{Cu}} = \\dfrac{0{,}1}{2} = 0{,}05\\text{ mol}$.<br>$m_{\\ce{Cu}} = 0{,}05 \\times 64 = 3{,}2\\text{ g}$.<br><b>Đáp số: 3,2.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q4",
+          "text": "Lên men $162\\text{ g}$ tinh bột ($\\ce{(C6H10O5)_n}$, khối lượng mol mắt xích $M = 162$) thành ethanol với hiệu suất cả quá trình đạt $80\\%$. Tính khối lượng ethanol ($\\ce{C2H5OH}$, $M = 46$, đơn vị gam) thu được.",
+          "placeholder": "Nhập kết quả (VD: 73,6)",
+          "correct": "73,6",
+          "acceptedAnswers": ["73,6", "73.6"],
+          "theory": "Sơ đồ chuyển hóa: $\\ce{(C6H10O5)_n ->[+nH2O] nC6H12O6 -> 2nC2H5OH + 2nCO2}$ (tỉ lệ $1$ mắt xích $\\to 2\\text{ mol}$ ethanol).",
+          "solution": "$n_{\\text{mắt xích}} = \\dfrac{162}{162} = 1\\text{ mol} \\Rightarrow n_{\\ce{C2H5OH}} = 2 \\times 1 \\times 80\\% = 1{,}6\\text{ mol}$.<br>$m_{\\ce{C2H5OH}} = 1{,}6 \\times 46 = 73{,}6\\text{ g}$.<br><b>Đáp số: 73,6.</b>"
+        }
+      ]
+    }
+  ]
+}

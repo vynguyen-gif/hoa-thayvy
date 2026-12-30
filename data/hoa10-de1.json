@@ -1,0 +1,384 @@
+{
+  "id": "hoa10-de1",
+  "grade": "10",
+  "code": "ĐỀ 1",
+  "pageTitle": "ĐỀ THAM KHẢO KIỂM TRA HÓA HỌC 10 — ĐỀ 1 (THẦY VỸ)",
+  "examTitle": "Đề 1 — Hóa học 10 THPT",
+  "badge": "Năm học 2026 – 2027 • Hóa học 10 • Đề 1 (Có đồ thị minh họa)",
+  "heading": "ĐỀ THAM KHẢO KIỂM TRA HÓA HỌC 10",
+  "storageKey": "hoathpt_k10_de1_v1",
+  "durationMin": 50,
+  "hasDiagrams": true,
+  "diagramCount": 2,
+  "accent": "emerald",
+  "switchExamId": "",
+  "switchExamLabel": "",
+  "parts": [
+    {
+      "partKey": "p1",
+      "shortTitle": "Phần 1",
+      "title": "PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn (3,0 điểm)",
+      "subtitle": "Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng (0,25 điểm/câu).",
+      "maxPoints": 3,
+      "questions": [
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q1",
+          "text": "Hạt cơ bản mang điện tích dương nằm trong hạt nhân nguyên tử là:",
+          "options": [
+            "Electron.",
+            "Proton.",
+            "Neutron.",
+            "Photon."
+          ],
+          "correct": 1,
+          "theory": "Hạt nhân nguyên tử gồm proton (mang điện tích $+1$) và neutron (không mang điện); lớp vỏ gồm các electron (mang điện tích $-1$).",
+          "solution": "Trong hạt nhân nguyên tử, hạt mang điện tích dương là <b>proton</b>.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q2",
+          "text": "Kí hiệu nguyên tử $^{23}_{11}\\text{Na}$ cho biết số hạt neutron trong hạt nhân nguyên tử sodium là:",
+          "options": [
+            "$11$.",
+            "$23$.",
+            "$12$.",
+            "$34$."
+          ],
+          "correct": 2,
+          "theory": "Với kí hiệu nguyên tử $^A_Z\\text{X}$: $Z$ là số proton, $A = Z + N$ là số khối, suy ra số neutron $N = A - Z$.",
+          "solution": "Số hạt neutron là $N = A - Z = 23 - 11 = 12$.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q3",
+          "text": "Cấu hình electron lớp ngoài cùng của các nguyên tố nhóm VIIA (halogen) ở trạng thái cơ bản là:",
+          "options": [
+            "$ns^2 np^5$.",
+            "$ns^2 np^4$.",
+            "$ns^2 np^6$.",
+            "$ns^2 np^3$."
+          ],
+          "correct": 0,
+          "theory": "Nguyên tố nhóm VIIA có $7$ electron hóa trị ở lớp ngoài cùng, phân bố vào phân lớp $ns$ ($2$ electron) và $np$ ($5$ electron).",
+          "solution": "Cấu hình electron lớp ngoài cùng của nguyên tố nhóm VIIA là $ns^2 np^5$.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q4",
+          "text": "Trong một chu kì của bảng tuần hoàn, theo chiều tăng dần của điện tích hạt nhân, độ âm điện của các nguyên tố nhóm A nói chung biến đổi như thế nào?",
+          "options": [
+            "Giảm dần.",
+            "Tăng dần.",
+            "Không đổi.",
+            "Tăng rồi giảm."
+          ],
+          "correct": 1,
+          "theory": "Trong một chu kì, từ trái sang phải bán kính nguyên tử giảm và lực hút của hạt nhân với electron lớp ngoài cùng tăng nên độ âm điện tăng dần.",
+          "solution": "Theo chiều tăng điện tích hạt nhân trong một chu kì, độ âm điện của các nguyên tố nhóm A nói chung <b>tăng dần</b>.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q5",
+          "text": "Phân tử chất nào sau đây có liên kết ion?",
+          "options": [
+            "$\\ce{H2O}$.",
+            "$\\ce{CO2}$.",
+            "$\\ce{NaCl}$.",
+            "$\\ce{CH4}$."
+          ],
+          "correct": 2,
+          "theory": "Liên kết ion thường hình thành giữa kim loại điển hình (như $\\text{Na, K, Ca}$) và phi kim điển hình (như $\\text{F, Cl, O}$) do lực hút tĩnh điện giữa các ion trái dấu.",
+          "solution": "$\\ce{NaCl}$ được tạo thành từ ion $\\ce{Na+}$ và ion $\\ce{Cl-}$ nên có liên kết ion. Các chất còn lại đều có liên kết cộng hóa trị.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q6",
+          "text": "Giữa các phân tử chất nào sau đây có thể hình thành liên kết hydrogen?",
+          "options": [
+            "$\\ce{H2O}$.",
+            "$\\ce{CH4}$.",
+            "$\\ce{H2}$.",
+            "$\\ce{CO2}$."
+          ],
+          "correct": 0,
+          "theory": "Liên kết hydrogen hình thành giữa nguyên tử H (đang liên kết cộng hóa trị với nguyên tử có độ âm điện lớn như $\\text{F, O, N}$) với nguyên tử $\\text{F, O, N}$ còn cặp electron chưa liên kết của phân tử khác.",
+          "solution": "Phân tử $\\ce{H2O}$ chứa liên kết $\\text{O}-\\text{H}$ phân cực mạnh và nguyên tử O còn cặp electron hóa trị riêng nên tạo được liên kết hydrogen giữa các phân tử.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q7",
+          "text": "Số oxi hóa của nguyên tố sulfur ($\\text{S}$) trong phân tử $\\ce{H2SO4}$ là:",
+          "options": [
+            "$-2$.",
+            "$+2$.",
+            "$+4$.",
+            "$+6$."
+          ],
+          "correct": 3,
+          "theory": "Tổng số oxi hóa của các nguyên tử trong phân tử trung hòa bằng $0$, với $\\text{H}$ là $+1$ và $\\text{O}$ là $-2$.",
+          "solution": "Đặt số oxi hóa của S là $x$: $2(+1) + x + 4(-2) = 0 \\Rightarrow x = +6$.<br><b>Chọn đáp án D.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q8",
+          "text": "Trong phản ứng oxi hóa – khử $\\ce{Zn + 2HCl -> ZnCl2 + H2 ^}$, chất khử là:",
+          "options": [
+            "$\\ce{Zn}$.",
+            "$\\ce{HCl}$.",
+            "$\\ce{ZnCl2}$.",
+            "$\\ce{H2}$."
+          ],
+          "correct": 0,
+          "theory": "Chất khử là chất nhường electron, có số oxi hóa tăng sau phản ứng (khử cho – o nhận).",
+          "solution": "Nguyên tử $\\text{Zn}$ nhường $2$ electron (số oxi hóa tăng từ $0$ lên $+2$) nên $\\ce{Zn}$ là chất khử.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q9",
+          "diagramId": "hoa10_enthalpy_exo",
+          "text": "Quan sát giản đồ biến thiên enthalpy chuẩn của phản ứng $\\ce{A(g) + B(g) -> C(g)}$ dưới đây. Giá trị $\\Delta_r H^\\circ_{298}$ và phân loại phản ứng là:",
+          "options": [
+            "$\\Delta_r H^\\circ_{298} = +140\\text{ kJ}$, phản ứng thu nhiệt.",
+            "$\\Delta_r H^\\circ_{298} = -140\\text{ kJ}$, phản ứng tỏa nhiệt.",
+            "$\\Delta_r H^\\circ_{298} = -360\\text{ kJ}$, phản ứng tỏa nhiệt.",
+            "$\\Delta_r H^\\circ_{298} = +110\\text{ kJ}$, phản ứng thu nhiệt."
+          ],
+          "correct": 1,
+          "theory": "Biến thiên enthalpy $\\Delta_r H^\\circ_{298} = H_{\\text{sản phẩm}} - H_{\\text{chất đầu}}$. Nếu $\\Delta_r H^\\circ_{298} < 0$ là phản ứng tỏa nhiệt.",
+          "solution": "Từ giản đồ: $H_{\\text{đầu}} = 250\\text{ kJ}$, $H_{\\text{sản phẩm}} = 110\\text{ kJ}$. Suy ra $\\Delta_r H^\\circ_{298} = 110 - 250 = -140\\text{ kJ} < 0$ (phản ứng tỏa nhiệt).<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q10",
+          "text": "Phản ứng hóa học có biến thiên enthalpy chuẩn $\\Delta_r H^\\circ_{298} > 0$ thuộc loại phản ứng nào?",
+          "options": [
+            "Phản ứng tỏa nhiệt.",
+            "Phản ứng cháy.",
+            "Phản ứng thu nhiệt.",
+            "Phản ứng trung hòa."
+          ],
+          "correct": 2,
+          "theory": "Quy ước: $\\Delta_r H^\\circ_{298} > 0$ là phản ứng thu nhiệt; $\\Delta_r H^\\circ_{298} < 0$ là phản ứng tỏa nhiệt.",
+          "solution": "Phản ứng có $\\Delta_r H^\\circ_{298} > 0$ hấp thụ nhiệt từ môi trường nên là <b>phản ứng thu nhiệt</b>.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q11",
+          "diagramId": "hoa10_rate_curve",
+          "text": "Cho cùng một lượng kim loại Mg tác dụng hoàn toàn với lượng dư dung dịch $\\ce{HCl}$ ở hai điều kiện khác nhau, thu được đồ thị thể tích khí $\\ce{H2}$ theo thời gian như hình vẽ. Nhận xét nào sau đây là <b>đúng</b>?",
+          "options": [
+            "Tốc độ phản ứng ở đường (1) lớn hơn đường (2), tổng thể tích khí $\\ce{H2}$ thu được bằng nhau.",
+            "Tốc độ phản ứng ở đường (2) lớn hơn đường (1), tổng thể tích khí $\\ce{H2}$ thu được bằng nhau.",
+            "Đường (1) tạo ra lượng khí $\\ce{H2}$ lớn hơn đường (2) khi phản ứng kết thúc.",
+            "Cả hai thí nghiệm đều kết thúc phản ứng tại cùng một thời điểm."
+          ],
+          "correct": 0,
+          "theory": "Đường biểu diễn càng dốc và đạt mức nằm ngang càng sớm thì tốc độ phản ứng càng lớn. Khi dùng cùng lượng chất phản ứng hết, tổng sản phẩm thu được như nhau.",
+          "solution": "Đường (1) dốc hơn và đạt thể tích cực đại $V_{\\max}$ sớm hơn đường (2) nên tốc độ ở (1) lớn hơn (2), còn tổng thể tích khí $\\ce{H2}$ cuối cùng đều bằng $60\\text{ mL}$.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q12",
+          "text": "Ở điều kiện thường, đơn chất halogen tồn tại ở thể lỏng, màu nâu đỏ là:",
+          "options": [
+            "$\\ce{F2}$.",
+            "$\\ce{Cl2}$.",
+            "$\\ce{Br2}$.",
+            "$\\ce{I2}$."
+          ],
+          "correct": 2,
+          "theory": "Ở điều kiện thường: $\\ce{F2}$ (khí lục nhạt), $\\ce{Cl2}$ (khí vàng lục), $\\ce{Br2}$ (lỏng nâu đỏ), $\\ce{I2}$ (rắn tím đen).",
+          "solution": "Bromine ($\\ce{Br2}$) là đơn chất halogen tồn tại ở thể lỏng màu nâu đỏ ở điều kiện thường.<br><b>Chọn đáp án C.</b>"
+        }
+      ]
+    },
+    {
+      "partKey": "p2",
+      "shortTitle": "Phần 2",
+      "title": "PHẦN 2. Câu trắc nghiệm đúng sai (2,0 điểm)",
+      "subtitle": "Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai (1,0 điểm/câu).",
+      "maxPoints": 2,
+      "questions": [
+        {
+          "type": "tf",
+          "points": 1,
+          "id": "p2q1",
+          "text": "Cho nguyên tố chlorine ($\\text{Cl}$) có số hiệu nguyên tử $Z = 17$. Xét các nhận định sau:",
+          "statements": [
+            {
+              "id": "a",
+              "text": "Cấu hình electron của nguyên tử $\\text{Cl}$ là $1s^2 2s^2 2p^6 3s^2 3p^5$.",
+              "correct": "T"
+            },
+            {
+              "id": "b",
+              "text": "Nguyên tố $\\text{Cl}$ thuộc chu kì 3, nhóm VA trong bảng tuần hoàn.",
+              "correct": "F"
+            },
+            {
+              "id": "c",
+              "text": "Oxide cao nhất của $\\text{Cl}$ có công thức là $\\ce{Cl2O7}$ và hydroxide tương ứng là $\\ce{HClO4}$ có tính acid mạnh.",
+              "correct": "T"
+            },
+            {
+              "id": "d",
+              "text": "Khi hình thành ion bền vững theo quy tắc octet, nguyên tử $\\text{Cl}$ nhường $1$ electron tạo ion $\\ce{Cl+}$.",
+              "correct": "F"
+            }
+          ],
+          "theory": "Từ $Z = 17$ viết cấu hình electron $\\Rightarrow$ xác định số lớp (chu kì), số electron lớp ngoài cùng (nhóm A), hóa trị cao nhất với oxygen và xu hướng nhận electron.",
+          "solution": "<b>a) Đúng:</b> $Z = 17 \\Rightarrow 1s^2 2s^2 2p^6 3s^2 3p^5$.<br><b>b) Sai:</b> Có $3$ lớp electron và $7$ electron lớp ngoài cùng (nguyên tố $p$) nên thuộc chu kì 3, nhóm <b>VIIA</b>.<br><b>c) Đúng:</b> Nhóm VIIA có hóa trị cao nhất với O là VII $\\Rightarrow \\ce{Cl2O7}$ và $\\ce{HClO4}$ là acid rất mạnh.<br><b>d) Sai:</b> Có $7$ electron lớp ngoài cùng nên nguyên tử $\\text{Cl}$ <b>nhận 1 electron</b> tạo anion $\\ce{Cl-}$ bền vững."
+        },
+        {
+          "type": "tf",
+          "points": 1,
+          "id": "p2q2",
+          "text": "Xét phản ứng đốt cháy khí methane (thành phần chính của khí thiên nhiên): $$\\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}\\qquad \\Delta_r H^\\circ_{298} = -890\\text{ kJ}$$",
+          "statements": [
+            {
+              "id": "a",
+              "text": "Phản ứng đốt cháy methane là phản ứng tỏa nhiệt.",
+              "correct": "T"
+            },
+            {
+              "id": "b",
+              "text": "Tổng enthalpy tạo thành chuẩn của các sản phẩm nhỏ hơn tổng enthalpy tạo thành chuẩn của các chất đầu.",
+              "correct": "T"
+            },
+            {
+              "id": "c",
+              "text": "Trong phản ứng trên, số oxi hóa của nguyên tố carbon tăng từ $-4$ lên $+4$.",
+              "correct": "T"
+            },
+            {
+              "id": "d",
+              "text": "Đốt cháy hoàn toàn $0{,}5\\text{ mol }\\ce{CH4}$ ở điều kiện chuẩn giải phóng $890\\text{ kJ}$ nhiệt lượng.",
+              "correct": "F"
+            }
+          ],
+          "theory": "$\\Delta_r H^\\circ_{298} = \\sum \\Delta_f H^\\circ_{298}(\\text{sp}) - \\sum \\Delta_f H^\\circ_{298}(\\text{cđ})$. Nhiệt lượng tỏa ra tỉ lệ thuận với số mol chất phản ứng.",
+          "solution": "<b>a) Đúng:</b> $\\Delta_r H^\\circ_{298} = -890\\text{ kJ} < 0$ là phản ứng tỏa nhiệt.<br><b>b) Đúng:</b> Do $\\Delta_r H^\\circ_{298} < 0$ nên $\\sum \\Delta_f H^\\circ_{298}(\\text{sp}) < \\sum \\Delta_f H^\\circ_{298}(\\text{cđ})$.<br><b>c) Đúng:</b> Trong $\\ce{CH4}$, C có số oxi hóa $-4$; trong $\\ce{CO2}$, C có số oxi hóa $+4$.<br><b>d) Sai:</b> Đốt $1\\text{ mol }\\ce{CH4}$ tỏa $890\\text{ kJ}$, vậy đốt $0{,}5\\text{ mol }\\ce{CH4}$ chỉ tỏa $0{,}5 \\times 890 = 445\\text{ kJ}$."
+        }
+      ]
+    },
+    {
+      "partKey": "p3",
+      "shortTitle": "Phần 3",
+      "title": "PHẦN 3. Câu trắc nghiệm trả lời ngắn (2,0 điểm)",
+      "subtitle": "Thí sinh điền kết quả số vào ô trả lời (0,5 điểm/câu).",
+      "maxPoints": 2,
+      "questions": [
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q1",
+          "text": "Trong tự nhiên, nguyên tố bromine ($\\text{Br}$) có hai đồng vị bền là $^{79}\\text{Br}$ (chiếm $54{,}5\\%$) và $^{81}\\text{Br}$ (chiếm $45{,}5\\%$). Tính nguyên tử khối trung bình của bromine (làm tròn đến hàng phần trăm).",
+          "placeholder": "Nhập kết quả (VD: 79,91)",
+          "correct": "79,91",
+          "acceptedAnswers": ["79,91", "79.91"],
+          "theory": "Công thức nguyên tử khối trung bình: $\\overline{A} = \\dfrac{A_1 \\cdot x_1 + A_2 \\cdot x_2}{100}$.",
+          "solution": "$$\\overline{A}_{\\text{Br}} = \\dfrac{79 \\times 54{,}5 + 81 \\times 45{,}5}{100} = \\dfrac{4305{,}5 + 3685{,}5}{100} = 79{,}91$$<b>Đáp số: 79,91.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q2",
+          "text": "Cân bằng phương trình phản ứng oxi hóa – khử sau với các hệ số nguyên tối giản: $$a\\ce{Cu} + b\\ce{HNO3} \\longrightarrow c\\ce{Cu(NO3)2} + d\\ce{NO ^} + e\\ce{H2O}$$ Tính tổng hệ số các chất sản phẩm $(c + d + e)$.",
+          "placeholder": "Nhập số nguyên",
+          "correct": "9",
+          "acceptedAnswers": ["9"],
+          "theory": "Quá trình oxi hóa: $\\ce{Cu -> Cu^{2+} + 2e}$ (nhân $3$). Quá trình khử: $\\ce{N^{+5} + 3e -> N^{+2}}$ (nhân $2$).",
+          "solution": "Phương trình cân bằng: $\\ce{3Cu + 8HNO3 -> 3Cu(NO3)2 + 2NO ^ + 4H2O}$.<br>Tổng hệ số các chất sản phẩm: $c + d + e = 3 + 2 + 4 = 9$.<br><b>Đáp số: 9.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q3",
+          "text": "Cho phản ứng tổng hợp ammonia: $\\ce{N2(g) + 3H2(g) -> 2NH3(g)}$. Biết năng lượng liên kết ($\\text{kJ/mol}$): $E_b(\\text{N}\\equiv\\text{N}) = 945$; $E_b(\\text{H}-\\text{H}) = 436$; $E_b(\\text{N}-\\text{H}) = 391$. Tính biến thiên enthalpy chuẩn $\\Delta_r H^\\circ_{298}$ (đơn vị $\\text{kJ}$) của phản ứng trên (nhập kèm dấu âm nếu tỏa nhiệt).",
+          "placeholder": "Nhập kết quả (VD: -93)",
+          "correct": "-93",
+          "acceptedAnswers": ["-93", "−93"],
+          "theory": "Tính theo năng lượng liên kết: $\\Delta_r H^\\circ_{298} = \\sum E_b(\\text{chất đầu}) - \\sum E_b(\\text{sản phẩm})$.",
+          "solution": "Trong $2\\text{ mol }\\ce{NH3}$ có $2 \\times 3 = 6$ liên kết $\\text{N}-\\text{H}$.<br>$$\\Delta_r H^\\circ_{298} = (945 + 3 \\times 436) - (6 \\times 391) = 2253 - 2346 = -93\\text{ kJ}$$<b>Đáp số: -93.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q4",
+          "text": "Cho phản ứng đơn giản $\\ce{2A + B -> C}$ tuân theo định luật tác dụng khối lượng $v = k \\cdot C_A^2 \\cdot C_B$. Ở nhiệt độ không đổi, khi tăng nồng độ chất $\\text{A}$ lên $2$ lần và giữ nguyên nồng độ chất $\\text{B}$ thì tốc độ phản ứng tăng lên bao nhiêu lần?",
+          "placeholder": "Nhập số nguyên",
+          "correct": "4",
+          "acceptedAnswers": ["4"],
+          "theory": "Thay $C_A' = 2C_A$ và $C_B' = C_B$ vào biểu thức tốc độ $v = k \\cdot C_A^2 \\cdot C_B$.",
+          "solution": "Ta có $v' = k (2C_A)^2 C_B = 4 k C_A^2 C_B = 4v$. Vậy tốc độ phản ứng tăng $4$ lần.<br><b>Đáp số: 4.</b>"
+        }
+      ]
+    },
+    {
+      "partKey": "p4",
+      "shortTitle": "Phần 4",
+      "title": "PHẦN 4. Tự luận (quy đổi trả lời ngắn — 3,0 điểm)",
+      "subtitle": "Giải chi tiết ra nháp và nhập đáp số cuối cùng vào ô (0,75 điểm/câu).",
+      "maxPoints": 3,
+      "questions": [
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q1",
+          "text": "Nguyên tử của nguyên tố R có tổng số hạt cơ bản (proton, neutron, electron) là $34$. Trong nguyên tử R, số hạt mang điện nhiều hơn số hạt không mang điện là $10$. Tính số khối $A$ của nguyên tử R.",
+          "placeholder": "Nhập số nguyên",
+          "correct": "23",
+          "acceptedAnswers": ["23"],
+          "theory": "Trong nguyên tử trung hòa, số proton bằng số electron ($p = e = Z$), tổng số hạt là $2Z + N$, số hạt mang điện là $2Z$.",
+          "solution": "Ta có hệ phương trình: $\\begin{cases} 2Z + N = 34 \\\\ 2Z - N = 10 \\end{cases} \\Rightarrow \\begin{cases} Z = 11 \\\\ N = 12 \\end{cases}$.<br>Số khối của R: $A = Z + N = 11 + 12 = 23$ (nguyên tố $\\text{Na}$).<br><b>Đáp số: 23.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q2",
+          "text": "Cho $5{,}6\\text{ g}$ kim loại iron ($\\ce{Fe}$, $M = 56$) tác dụng hoàn toàn với lượng dư dung dịch $\\ce{HCl}$. Tính thể tích khí $\\ce{H2}$ (đơn vị lít, làm tròn đến hàng phần trăm) thu được ở điều kiện chuẩn ($25^\\circ\\text{C},\\ 1\\text{ bar}$, biết $1\\text{ mol}$ khí chiếm $24{,}79\\text{ lít}$).",
+          "placeholder": "Nhập kết quả (VD: 2,48)",
+          "correct": "2,48",
+          "acceptedAnswers": ["2,48", "2.48", "2,479", "2.479"],
+          "theory": "Phương trình: $\\ce{Fe + 2HCl -> FeCl2 + H2 ^}$. Ở điều kiện chuẩn: $V = n \\times 24{,}79$ (lít).",
+          "solution": "$n_{\\ce{Fe}} = \\dfrac{5{,}6}{56} = 0{,}1\\text{ mol} \\Rightarrow n_{\\ce{H2}} = n_{\\ce{Fe}} = 0{,}1\\text{ mol}$.<br>$V_{\\ce{H2}} = 0{,}1 \\times 24{,}79 = 2{,}479 \\approx 2{,}48\\text{ lít}$.<br><b>Đáp số: 2,48.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q3",
+          "text": "Biết enthalpy tạo thành chuẩn $\\Delta_f H^\\circ_{298}$ ($\\text{kJ/mol}$) của $\\ce{CO2(g)} = -393{,}5$; $\\ce{H2O(l)} = -285{,}8$; $\\ce{C2H5OH(l)} = -277{,}6$. Tính nhiệt lượng tỏa ra (giá trị dương, đơn vị $\\text{kJ}$, làm tròn đến hàng phần mười) khi đốt cháy hoàn toàn $1\\text{ mol}$ ethanol lỏng theo phản ứng: $$\\ce{C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)}$$",
+          "placeholder": "Nhập kết quả (VD: 1366,8)",
+          "correct": "1366,8",
+          "acceptedAnswers": ["1366,8", "1366.8"],
+          "theory": "Đơn chất bền $\\ce{O2(g)}$ có $\\Delta_f H^\\circ_{298} = 0$. Áp dụng $\\Delta_r H^\\circ_{298} = \\sum \\Delta_f H^\\circ_{298}(\\text{sp}) - \\sum \\Delta_f H^\\circ_{298}(\\text{cđ})$.",
+          "solution": "$$\\Delta_r H^\\circ_{298} = 2(-393{,}5) + 3(-285{,}8) - (-277{,}6 + 0) = -787{,}0 - 857{,}4 + 277{,}6 = -1366{,}8\\text{ kJ}$$Vậy đốt cháy $1\\text{ mol}$ ethanol tỏa ra $1366{,}8\\text{ kJ}$ nhiệt lượng.<br><b>Đáp số: 1366,8.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q4",
+          "text": "Một phản ứng hóa học có hệ số nhiệt độ Van't Hoff $\\gamma = 2$ (khi tăng nhiệt độ thêm $10^\\circ\\text{C}$, tốc độ phản ứng tăng lên $2$ lần). Hỏi khi tăng nhiệt độ từ $20^\\circ\\text{C}$ lên $50^\\circ\\text{C}$ thì tốc độ phản ứng tăng lên bao nhiêu lần?",
+          "placeholder": "Nhập số nguyên",
+          "correct": "8",
+          "acceptedAnswers": ["8"],
+          "theory": "Quy tắc Van't Hoff: $\\dfrac{v_{T_2}}{v_{T_1}} = \\gamma^{\\frac{T_2 - T_1}{10}}$.",
+          "solution": "$$\\dfrac{v_{50}}{v_{20}} = 2^{\\frac{50 - 20}{10}} = 2^3 = 8$$Tốc độ phản ứng tăng lên $8$ lần.<br><b>Đáp số: 8.</b>"
+        }
+      ]
+    }
+  ]
+}

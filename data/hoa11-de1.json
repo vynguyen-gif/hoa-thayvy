@@ -1,0 +1,384 @@
+{
+  "id": "hoa11-de1",
+  "grade": "11",
+  "code": "ĐỀ 1",
+  "pageTitle": "ĐỀ THAM KHẢO KIỂM TRA HÓA HỌC 11 — ĐỀ 1 (THẦY VỸ)",
+  "examTitle": "Đề 1 — Hóa học 11 THPT",
+  "badge": "Năm học 2026 – 2027 • Hóa học 11 • Đề 1 (Có đồ thị minh họa)",
+  "heading": "ĐỀ THAM KHẢO KIỂM TRA HÓA HỌC 11",
+  "storageKey": "hoathpt_k11_de1_v1",
+  "durationMin": 50,
+  "hasDiagrams": true,
+  "diagramCount": 2,
+  "accent": "blue",
+  "switchExamId": "",
+  "switchExamLabel": "",
+  "parts": [
+    {
+      "partKey": "p1",
+      "shortTitle": "Phần 1",
+      "title": "PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn (3,0 điểm)",
+      "subtitle": "Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng (0,25 điểm/câu).",
+      "maxPoints": 3,
+      "questions": [
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q1",
+          "text": "Chất nào sau đây là chất điện li mạnh trong dung dịch nước?",
+          "options": [
+            "$\\ce{HCl}$.",
+            "$\\ce{CH3COOH}$.",
+            "$\\ce{C2H5OH}$.",
+            "$\\ce{HF}$."
+          ],
+          "correct": 0,
+          "theory": "Các acid mạnh ($\\ce{HCl, HNO3, H2SO4, HClO4}$), base mạnh ($\\ce{NaOH, KOH, Ba(OH)2}$) và hầu hết các muối tan là chất điện li mạnh.",
+          "solution": "$\\ce{HCl}$ phân li hoàn toàn trong nước thành $\\ce{H+}$ và $\\ce{Cl-}$ nên là chất điện li mạnh.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q2",
+          "text": "Theo thuyết Brønsted – Lowry về acid – base, base là chất:",
+          "options": [
+            "cho proton ($\\ce{H+}$).",
+            "nhận proton ($\\ce{H+}$).",
+            "nhường electron.",
+            "nhận electron."
+          ],
+          "correct": 1,
+          "theory": "Theo Brønsted – Lowry: acid là chất cho proton ($\\ce{H+}$), base là chất nhận proton ($\\ce{H+}$).",
+          "solution": "Theo thuyết Brønsted – Lowry, base là chất <b>nhận proton ($\\ce{H+}$)</b>.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q3",
+          "text": "Ở $25^\\circ\\text{C}$, dung dịch nào sau đây có giá trị $\\text{pH} > 7$?",
+          "options": [
+            "$\\ce{HCl}$.",
+            "$\\ce{NaCl}$.",
+            "$\\ce{NaOH}$.",
+            "$\\ce{H2SO4}$."
+          ],
+          "correct": 2,
+          "theory": "Dung dịch môi trường kiềm (base) có $\\text{pH} > 7$; môi trường trung tính có $\\text{pH} = 7$; môi trường acid có $\\text{pH} < 7$.",
+          "solution": "$\\ce{NaOH}$ là base mạnh nên dung dịch có môi trường kiềm ($\\text{pH} > 7$).<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q4",
+          "diagramId": "hoa11_equilibrium_curve",
+          "text": "Quan sát đồ thị biểu diễn sự biến thiên nồng độ các chất theo thời gian của hệ phản ứng $\\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$. Hệ bắt đầu đạt trạng thái cân bằng hóa học tại thời điểm nào?",
+          "options": [
+            "$t = 2\\text{ phút}$.",
+            "$t = 4\\text{ phút}$.",
+            "$t = 1\\text{ phút}$.",
+            "$t = 0\\text{ phút}$."
+          ],
+          "correct": 1,
+          "theory": "Ở trạng thái cân bằng hóa học, tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch nên nồng độ các chất không đổi theo thời gian (đường biểu diễn nằm ngang).",
+          "solution": "Từ đồ thị, kể từ $t = 4\\text{ phút}$ trở đi cả ba đường nồng độ $\\ce{H2}$, $\\ce{N2}$, $\\ce{NH3}$ đều nằm ngang (không đổi). Vậy hệ đạt cân bằng tại $t = 4\\text{ phút}$.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q5",
+          "text": "Cho cân bằng hóa học: $\\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$. Khi tăng áp suất chung của hệ (nhiệt độ không đổi), cân bằng chuyển dịch theo chiều nào?",
+          "options": [
+            "Chiều thuận (làm giảm số mol khí).",
+            "Chiều nghịch (làm tăng số mol khí).",
+            "Không chuyển dịch.",
+            "Ban đầu theo chiều nghịch rồi sang chiều thuận."
+          ],
+          "correct": 0,
+          "theory": "Theo nguyên lí chuyển dịch cân bằng Le Chatelier, khi tăng áp suất chung, cân bằng chuyển dịch theo chiều làm giảm số phân tử khí.",
+          "solution": "Vế trái có $1 + 3 = 4\\text{ mol}$ khí, vế phải có $2\\text{ mol}$ khí. Tăng áp suất làm cân bằng chuyển dịch theo <b>chiều thuận</b>.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q6",
+          "text": "Chất khí nào sau đây khi hòa tan trong nước tạo dung dịch làm quỳ tím hóa xanh?",
+          "options": [
+            "$\\ce{SO2}$.",
+            "$\\ce{CO2}$.",
+            "$\\ce{HCl}$.",
+            "$\\ce{NH3}$."
+          ],
+          "correct": 3,
+          "theory": "Ammonia ($\\ce{NH3}$) tan nhiều trong nước và tác dụng một phần với nước tạo $\\ce{NH4+}$ và $\\ce{OH-}$ nên có tính base yếu.",
+          "solution": "$\\ce{NH3 + H2O <=> NH4+ + OH-}$, dung dịch có môi trường base nên làm quỳ tím ẩm hóa xanh.<br><b>Chọn đáp án D.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q7",
+          "text": "Hiện tượng mưa acid chủ yếu do sự phát thải của nhóm khí nào sau đây vào khí quyển?",
+          "options": [
+            "$\\ce{O2}$ và $\\ce{N2}$.",
+            "$\\ce{SO2}$ và $\\ce{NO_x}$.",
+            "$\\ce{CH4}$ và $\\ce{H2}$.",
+            "$\\ce{He}$ và $\\ce{Ar}$."
+          ],
+          "correct": 1,
+          "theory": "$\\ce{SO2}$ và các oxide của nitrogen ($\\ce{NO_x}$) bị oxi hóa trong khí quyển rồi hòa tan vào nước mưa tạo $\\ce{H2SO4}$ và $\\ce{HNO3}$ gây mưa acid ($\\text{pH} < 5{,}6$).",
+          "solution": "Nguyên nhân chính gây mưa acid là khí thải $\\ce{SO2}$ và $\\ce{NO_x}$.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q8",
+          "text": "Công thức phân tử chung của dãy đồng đẳng alkane mạch hở là:",
+          "options": [
+            "$\\ce{C_n H_{2n+2}}\\ (n \\ge 1)$.",
+            "$\\ce{C_n H_{2n}}\\ (n \\ge 2)$.",
+            "$\\ce{C_n H_{2n-2}}\\ (n \\ge 2)$.",
+            "$\\ce{C_n H_{2n-6}}\\ (n \\ge 6)$."
+          ],
+          "correct": 0,
+          "theory": "Alkane là hydrocarbon no, mạch hở, trong phân tử chỉ chứa liên kết đơn $\\text{C}-\\text{C}$ và $\\text{C}-\\text{H}$.",
+          "solution": "Công thức chung của alkane là $\\ce{C_n H_{2n+2}}\\ (n \\ge 1)$.<br><b>Chọn đáp án A.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q9",
+          "text": "Tên thay thế theo danh pháp IUPAC của alkane có công thức cấu tạo $\\ce{CH3-CH(CH3)-CH2-CH3}$ là:",
+          "options": [
+            "pentane.",
+            "3-methylbutane.",
+            "2-methylbutane.",
+            "2,2-dimethylpropane."
+          ],
+          "correct": 2,
+          "theory": "Chọn mạch chính dài nhất (4 carbon: butane), đánh số từ phía gần nhánh methyl hơn (vị trí số 2).",
+          "solution": "Mạch chính có 4 C (butane), nhánh $-\\text{CH}_3$ ở C số 2 $\\Rightarrow$ <b>2-methylbutane</b>.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q10",
+          "text": "Hydrocarbon nào sau đây làm mất màu dung dịch nước bromine ($\\ce{Br2}$) ở điều kiện thường?",
+          "options": [
+            "$\\ce{CH4}$ (methane).",
+            "$\\ce{CH2=CH2}$ (ethylene).",
+            "$\\ce{C2H6}$ (ethane).",
+            "$\\ce{C6H6}$ (benzene)."
+          ],
+          "correct": 1,
+          "theory": "Alkene và alkyne có liên kết $\\pi$ kém bền nên tham gia phản ứng cộng bromine ngay ở điều kiện thường làm mất màu nước bromine.",
+          "solution": "$\\ce{CH2=CH2 + Br2 -> CH2Br-CH2Br}$ làm mất màu nước bromine.<br><b>Chọn đáp án B.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q11",
+          "diagramId": "hoa11_titration_curve",
+          "text": "Quan sát đường cong chuẩn độ $20\\text{ mL}$ dung dịch $\\ce{HCl}$ bằng dung dịch chuẩn $\\ce{NaOH}\\ 0{,}1\\text{ M}$ dưới đây. Thể tích dung dịch $\\ce{NaOH}$ đã dùng tại điểm tương đương ($\\text{pH} = 7$) là:",
+          "options": [
+            "$10\\text{ mL}$.",
+            "$15\\text{ mL}$.",
+            "$20\\text{ mL}$.",
+            "$30\\text{ mL}$."
+          ],
+          "correct": 2,
+          "theory": "Điểm tương đương của phép chuẩn độ acid mạnh ($\\ce{HCl}$) bằng base mạnh ($\\ce{NaOH}$) nằm ở bước nhảy pH thẳng đứng với $\\text{pH} = 7$.",
+          "solution": "Gióng từ điểm $\\text{pH} = 7$ trên đoạn bước nhảy thẳng đứng xuống trục hoành ta đọc được $V_{\\ce{NaOH}} = 20\\text{ mL}$.<br><b>Chọn đáp án C.</b>"
+        },
+        {
+          "type": "mcq",
+          "points": 0.25,
+          "id": "p1q12",
+          "text": "Trên phổ hồng ngoại (IR), nhóm chức $-\\text{OH}$ của alcohol thường cho tín hiệu hấp thụ mạnh, tù (rộng) đặc trưng ở vùng số sóng khoảng:",
+          "options": [
+            "$3200 - 3600\\text{ cm}^{-1}$.",
+            "$1700 - 1750\\text{ cm}^{-1}$.",
+            "$1600 - 1680\\text{ cm}^{-1}$.",
+            "$2100 - 2260\\text{ cm}^{-1}$."
+          ],
+          "correct": 0,
+          "theory": "Vùng đặc trưng phổ IR: $-\\text{OH}$ (alcohol) ở $3200 - 3600\\text{ cm}^{-1}$ (tù); $\\text{C}=\\text{O}$ ở $1700 - 1750\\text{ cm}^{-1}$ (nhọn, mạnh).",
+          "solution": "Nhóm $-\\text{OH}$ của alcohol cho dải hấp thụ rộng, mạnh ở vùng $3200 - 3600\\text{ cm}^{-1}$.<br><b>Chọn đáp án A.</b>"
+        }
+      ]
+    },
+    {
+      "partKey": "p2",
+      "shortTitle": "Phần 2",
+      "title": "PHẦN 2. Câu trắc nghiệm đúng sai (2,0 điểm)",
+      "subtitle": "Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai (1,0 điểm/câu).",
+      "maxPoints": 2,
+      "questions": [
+        {
+          "type": "tf",
+          "points": 1,
+          "id": "p2q1",
+          "text": "Trong công nghiệp, ammonia được tổng hợp theo quá trình Haber – Bosch theo cân bằng: $$\\ce{N2(g) + 3H2(g) <=> 2NH3(g)}\\qquad \\Delta_r H^\\circ_{298} = -92\\text{ kJ}$$",
+          "statements": [
+            {
+              "id": "a",
+              "text": "Biểu thức hằng số cân bằng nồng độ là $K_C = \\dfrac{[\\ce{NH3}]^2}{[\\ce{N2}][\\ce{H2}]^3}$.",
+              "correct": "T"
+            },
+            {
+              "id": "b",
+              "text": "Khi tăng nhiệt độ của hệ, cân bằng chuyển dịch theo chiều thuận.",
+              "correct": "F"
+            },
+            {
+              "id": "c",
+              "text": "Thêm chất xúc tác bột iron ($\\text{Fe}$) làm cân bằng chuyển dịch sang chiều thuận để tăng hiệu suất.",
+              "correct": "F"
+            },
+            {
+              "id": "d",
+              "text": "Khi tăng áp suất chung của hệ, cân bằng chuyển dịch theo chiều tạo thêm $\\ce{NH3}$.",
+              "correct": "T"
+            }
+          ],
+          "theory": "Áp dụng nguyên lí Le Chatelier: tăng nhiệt độ dịch chuyển theo chiều thu nhiệt; tăng áp suất dịch chuyển theo chiều giảm số mol khí; xúc tác không làm dịch chuyển cân bằng.",
+          "solution": "<b>a) Đúng:</b> Theo định nghĩa $K_C$ cho phản ứng thuận nghịch đồng thể khí.<br><b>b) Sai:</b> Chiều thuận tỏa nhiệt ($\\Delta_r H < 0$) nên tăng nhiệt độ cân bằng chuyển dịch theo chiều <b>nghịch</b>.<br><b>c) Sai:</b> Chất xúc tác làm tăng đồng thời cả tốc độ thuận và nghịch như nhau nên <b>không</b> làm chuyển dịch cân bằng.<br><b>d) Đúng:</b> Chiều thuận giảm từ $4\\text{ mol}$ khí xuống $2\\text{ mol}$ khí."
+        },
+        {
+          "type": "tf",
+          "points": 1,
+          "id": "p2q2",
+          "text": "Xét hai hydrocarbon mạch hở: $\\text{X}$ là propene ($\\ce{CH2=CH-CH3}$) và $\\text{Y}$ là acetylene ($\\ce{CH#CH}$).",
+          "statements": [
+            {
+              "id": "a",
+              "text": "Cả $\\text{X}$ và $\\text{Y}$ đều là hydrocarbon không no, mạch hở.",
+              "correct": "T"
+            },
+            {
+              "id": "b",
+              "text": "Phân tử $\\text{X}$ có đồng phân hình học <i>cis – trans</i>.",
+              "correct": "F"
+            },
+            {
+              "id": "c",
+              "text": "Sục khí $\\text{Y}$ vào dung dịch $\\ce{AgNO3}$ trong $\\ce{NH3}$ xuất hiện kết tủa màu vàng nhạt.",
+              "correct": "T"
+            },
+            {
+              "id": "d",
+              "text": "Phản ứng cộng $\\ce{HBr}$ vào $\\text{X}$ tạo sản phẩm chính là 1-bromopropane.",
+              "correct": "F"
+            }
+          ],
+          "theory": "Điều kiện đồng phân hình học: $ab\\text{C}=\\text{C}cd$ với $a \\neq b$ và $c \\neq d$. Quy tắc Markovnikov: H cộng vào C mang nối đôi có nhiều H hơn.",
+          "solution": "<b>a) Đúng:</b> X là alkene (1 nối đôi), Y là alkyne (1 nối ba).<br><b>b) Sai:</b> Carbon nối đôi đầu mạch của $\\ce{CH2=CH-CH3}$ gắn với 2 nguyên tử H giống nhau nên không có đồng phân hình học.<br><b>c) Đúng:</b> $\\ce{CH#CH + 2AgNO3 + 2NH3 -> Ag-C#C-Ag v + 2NH4NO3}$ (kết tủa vàng nhạt).<br><b>d) Sai:</b> Theo quy tắc Markovnikov, sản phẩm chính là <b>2-bromopropane</b> ($\\ce{CH3-CHBr-CH3}$)."
+        }
+      ]
+    },
+    {
+      "partKey": "p3",
+      "shortTitle": "Phần 3",
+      "title": "PHẦN 3. Câu trắc nghiệm trả lời ngắn (2,0 điểm)",
+      "subtitle": "Thí sinh điền kết quả số vào ô trả lời (0,5 điểm/câu).",
+      "maxPoints": 2,
+      "questions": [
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q1",
+          "text": "Tính giá trị $\\text{pH}$ của dung dịch $\\ce{HCl}$ nồng độ $0{,}01\\text{ M}$ ở $25^\\circ\\text{C}$.",
+          "placeholder": "Nhập số nguyên",
+          "correct": "2",
+          "acceptedAnswers": ["2", "2,0", "2.0"],
+          "theory": "$\\ce{HCl}$ là acid mạnh phân li hoàn toàn: $[\\ce{H+}] = C_{\\ce{HCl}}$ và $\\text{pH} = -\\lg[\\ce{H+}]$.",
+          "solution": "$[\\ce{H+}] = 0{,}01 = 10^{-2}\\text{ M} \\Rightarrow \\text{pH} = -\\lg(10^{-2}) = 2$.<br><b>Đáp số: 2.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q2",
+          "text": "Cho phản ứng thuận nghịch $\\ce{H2(g) + I2(g) <=> 2HI(g)}$. Ở trạng thái cân bằng tại nhiệt độ $T$, nồng độ các chất lần lượt là $[\\ce{H2}] = 0{,}2\\text{ M}$; $[\\ce{I2}] = 0{,}2\\text{ M}$; $[\\ce{HI}] = 1{,}6\\text{ M}$. Tính hằng số cân bằng $K_C$ ở nhiệt độ $T$.",
+          "placeholder": "Nhập số nguyên",
+          "correct": "64",
+          "acceptedAnswers": ["64"],
+          "theory": "$K_C = \\dfrac{[\\ce{HI}]^2}{[\\ce{H2}][\\ce{I2}]}$.",
+          "solution": "$$K_C = \\dfrac{1{,}6^2}{0{,}2 \\times 0{,}2} = \\dfrac{2{,}56}{0{,}04} = 64$$<b>Đáp số: 64.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q3",
+          "text": "Ứng với công thức phân tử $\\ce{C4H8}$ có bao nhiêu đồng phân cấu tạo alkene mạch hở (không tính đồng phân hình học)?",
+          "placeholder": "Nhập số nguyên",
+          "correct": "3",
+          "acceptedAnswers": ["3"],
+          "theory": "Viết mạch carbon thẳng (4C) rồi di chuyển vị trí nối đôi, sau đó viết mạch nhánh (3C + 1 nhánh methyl).",
+          "solution": "Gồm $3$ đồng phân cấu tạo alkene: (1) $\\ce{CH2=CH-CH2-CH3}$ (but-1-ene); (2) $\\ce{CH3-CH=CH-CH3}$ (but-2-ene); (3) $\\ce{CH2=C(CH3)2}$ (2-methylpropene).<br><b>Đáp số: 3.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.5,
+          "id": "p3q4",
+          "text": "Đốt cháy hoàn toàn $0{,}2\\text{ mol}$ một alkane $\\text{X}$ thu được $0{,}6\\text{ mol }\\ce{CO2}$. Tìm số nguyên tử carbon có trong một phân tử $\\text{X}$.",
+          "placeholder": "Nhập số nguyên",
+          "correct": "3",
+          "acceptedAnswers": ["3"],
+          "theory": "Số nguyên tử carbon trung bình của hydrocarbon: $n_C = \\dfrac{n_{\\ce{CO2}}}{n_{\\text{X}}}$.",
+          "solution": "Số nguyên tử carbon là $n = \\dfrac{0{,}6}{0{,}2} = 3$ (propane $\\ce{C3H8}$).<br><b>Đáp số: 3.</b>"
+        }
+      ]
+    },
+    {
+      "partKey": "p4",
+      "shortTitle": "Phần 4",
+      "title": "PHẦN 4. Tự luận (quy đổi trả lời ngắn — 3,0 điểm)",
+      "subtitle": "Giải chi tiết ra nháp và nhập đáp số cuối cùng vào ô (0,75 điểm/câu).",
+      "maxPoints": 3,
+      "questions": [
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q1",
+          "text": "Chuẩn độ $25{,}0\\text{ mL}$ dung dịch $\\ce{HCl}$ chưa rõ nồng độ cần dùng vừa đúng $20{,}0\\text{ mL}$ dung dịch chuẩn $\\ce{NaOH}\\ 0{,}15\\text{ M}$ (dùng chỉ thị phenolphthalein). Tính nồng độ mol (đơn vị $\\text{M}$) của dung dịch $\\ce{HCl}$ ban đầu.",
+          "placeholder": "Nhập kết quả (VD: 0,12)",
+          "correct": "0,12",
+          "acceptedAnswers": ["0,12", "0.12"],
+          "theory": "Tại điểm tương đương của phản ứng $\\ce{HCl + NaOH -> NaCl + H2O}$: $C_{\\ce{HCl}} \\cdot V_{\\ce{HCl}} = C_{\\ce{NaOH}} \\cdot V_{\\ce{NaOH}}$.",
+          "solution": "$$C_{\\ce{HCl}} = \\dfrac{0{,}15 \\times 20{,}0}{25{,}0} = 0{,}12\\text{ M}$$<b>Đáp số: 0,12.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q2",
+          "text": "Trộn $100\\text{ mL}$ dung dịch $\\ce{NaOH}\\ 0{,}03\\text{ M}$ với $100\\text{ mL}$ dung dịch $\\ce{HCl}\\ 0{,}01\\text{ M}$ thu được $200\\text{ mL}$ dung dịch $\\text{X}$. Tính giá trị $\\text{pH}$ của dung dịch $\\text{X}$ ở $25^\\circ\\text{C}$.",
+          "placeholder": "Nhập số nguyên",
+          "correct": "12",
+          "acceptedAnswers": ["12", "12,0", "12.0"],
+          "theory": "Tính $n_{\\ce{OH-}}$ và $n_{\\ce{H+}}$, xác định ion dư, suy ra nồng độ $[\\ce{OH-}]_{\\text{dư}}$ trong tổng thể tích $0{,}2\\text{ L}$, rồi tính $\\text{pH} = 14 + \\lg[\\ce{OH-}]$.",
+          "solution": "$n_{\\ce{OH-}} = 0{,}1 \\times 0{,}03 = 0{,}003\\text{ mol}$; $n_{\\ce{H+}} = 0{,}1 \\times 0{,}01 = 0{,}001\\text{ mol}$.<br>Sau phản ứng trung hòa: $n_{\\ce{OH-}\\text{ dư}} = 0{,}002\\text{ mol} \\Rightarrow [\\ce{OH-}] = \\dfrac{0{,}002}{0{,}2} = 0{,}01 = 10^{-2}\\text{ M}$.<br>$\\text{pOH} = 2 \\Rightarrow \\text{pH} = 14 - 2 = 12$.<br><b>Đáp số: 12.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q3",
+          "text": "Thực hiện phản ứng tổng hợp ammonia từ hỗn hợp gồm $2\\text{ mol }\\ce{N2}$ và $8\\text{ mol }\\ce{H2}$ với hiệu suất phản ứng đạt $25\\%$. Tính số mol khí $\\ce{NH3}$ thu được.",
+          "placeholder": "Nhập kết quả (VD: 1)",
+          "correct": "1",
+          "acceptedAnswers": ["1", "1,0", "1.0"],
+          "theory": "Phương trình: $\\ce{N2 + 3H2 <=> 2NH3}$. So sánh tỉ lệ $\\dfrac{n_{\\ce{N2}}}{1}$ và $\\dfrac{n_{\\ce{H2}}}{3}$ để xác định chất tính hiệu suất.",
+          "solution": "Vì $\\dfrac{2}{1} < \\dfrac{8}{3}$ nên hiệu suất tính theo $\\ce{N2}$.<br>$n_{\\ce{N2}\\text{ pư}} = 2 \\times 25\\% = 0{,}5\\text{ mol} \\Rightarrow n_{\\ce{NH3}} = 2 \\times 0{,}5 = 1\\text{ mol}$.<br><b>Đáp số: 1.</b>"
+        },
+        {
+          "type": "short",
+          "points": 0.75,
+          "id": "p4q4",
+          "text": "Đốt cháy hoàn toàn một hydrocarbon mạch hở $\\text{X}$ thu được $0{,}4\\text{ mol }\\ce{CO2}$ và $0{,}5\\text{ mol }\\ce{H2O}$. Tính phân tử khối ($M$, đơn vị $\\text{g/mol}$) của $\\text{X}$.",
+          "placeholder": "Nhập số nguyên",
+          "correct": "58",
+          "acceptedAnswers": ["58"],
+          "theory": "Đốt hydrocarbon thu được $n_{\\ce{H2O}} > n_{\\ce{CO2}}$ thì $\\text{X}$ là alkane và $n_{\\text{X}} = n_{\\ce{H2O}} - n_{\\ce{CO2}}$.",
+          "solution": "Vì $n_{\\ce{H2O}} = 0{,}5 > n_{\\ce{CO2}} = 0{,}4$ nên $\\text{X}$ là alkane, $n_{\\text{X}} = 0{,}5 - 0{,}4 = 0{,}1\\text{ mol}$.<br>Số C $= \\dfrac{0{,}4}{0{,}1} = 4 \\Rightarrow \\ce{C4H10} \\Rightarrow M = 4 \\times 12 + 10 = 58$.<br><b>Đáp số: 58.</b>"
+        }
+      ]
+    }
+  ]
+}

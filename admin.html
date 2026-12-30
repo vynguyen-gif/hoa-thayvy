@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Giáo Viên — Hóa THPT (Thầy Vỹ)</title>
+    <script src="shared-config.js"></script>
+    <script>
+        window.MathJax = {
+            loader: { load: ['[tex]/mhchem'] },
+            tex: {
+                packages: { '[+]': ['mhchem'] },
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                macros: { dfrac: ["\\frac{#1}{#2}", 2] }
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #ccfbf1;
+            --accent: #0f766e;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --border-soft: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --danger-bg: #fee2e2;
+            --danger-text: #991b1b;
+            --warn-bg: #fef3c7;
+            --warn-text: #92400e;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --radius: 12px;
+        }
+        [data-theme="dark"] {
+            --primary: #60a5fa;
+            --primary-dark: #3b82f6;
+            --primary-light: #1e3a5f;
+            --accent: #2dd4bf;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-soft: #263449;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --border-soft: #293548;
+            --success-bg: #143625;
+            --success-text: #bbf7d0;
+            --danger-bg: #3f181c;
+            --danger-text: #fecaca;
+            --warn-bg: #3b2a0a;
+            --warn-text: #fde68a;
+            --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+        }
+        .login-card {
+            background: var(--surface);
+            color: var(--text);
+            width: 100%;
+            max-width: 410px;
+            border-radius: 18px;
+            padding: 32px 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+        .login-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1d4ed8, #0f766e);
+            color: #ffffff;
+            font-size: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .login-card h1 { margin: 0 0 6px; font-size: 21px; }
+        .login-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--text-muted); }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-textarea { min-height: 112px; resize: vertical; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); background: var(--surface); }
+        .login-err { color: #dc2626; font-size: 13px; font-weight: 600; min-height: 20px; margin: 8px 0; }
+        .login-hint { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); background: var(--surface-soft); padding: 8px 10px; border-radius: 8px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            border-radius: 9px;
+            padding: 8px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .btn:hover { border-color: var(--primary); color: var(--primary); }
+        .btn:disabled { opacity: 0.6; cursor: wait; }
+        .btn-primary { background: linear-gradient(135deg, #1d4ed8, #2563eb); border-color: transparent; color: #ffffff; }
+        .btn-primary:hover { filter: brightness(1.08); color: #ffffff; }
+        .btn-success { background: #16a34a; border-color: transparent; color: #ffffff; }
+        .btn-success:hover { filter: brightness(1.08); color: #ffffff; }
+        .btn-danger { background: var(--danger-bg); border-color: transparent; color: var(--danger-text); }
+        .btn-danger:hover { background: #dc2626; color: #ffffff; }
+        .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 7px; }
+
+        #admin-app { display: none; }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 10px 20px;
+        }
+        .topbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1e3a8a, #0f766e);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 17px;
+        }
+        .brand strong { display: block; font-size: 15.5px; line-height: 1.2; }
+        .brand span { font-size: 12px; color: var(--text-muted); }
+
+        .conn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .conn-online { background: var(--success-bg); color: var(--success-text); }
+        .conn-offline { background: var(--warn-bg); color: var(--warn-text); }
+
+        .container { max-width: 1240px; margin: 22px auto 60px; padding: 0 20px; }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-soft);
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            background: var(--surface);
+            border: 1.5px solid var(--border-soft);
+            color: var(--text-muted);
+            border-radius: 10px;
+            padding: 9px 15px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .tab-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+        .card h2 { margin: 0 0 14px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .kpi-card { background: var(--surface); border: 1px solid var(--border-soft); border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+        .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+        .kpi-value { font-size: 26px; font-weight: 900; color: var(--text); margin-top: 4px; }
+
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        .field-help { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 9px;
+            background: var(--surface-soft);
+            margin-bottom: 10px;
+        }
+        .switch-row strong { display: block; font-size: 13.5px; }
+        .switch-row span { font-size: 12px; color: var(--text-muted); }
+        .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+        table.compact-table { min-width: 0; }
+        table.compact-table th, table.compact-table td { padding: 8px 8px; }
+        th, td { padding: 9px 11px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: middle; }
+        th { background: var(--surface-soft); font-size: 11.5px; text-transform: uppercase; color: var(--text-muted); font-weight: 800; }
+
+        .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .pill-on { background: var(--success-bg); color: var(--success-text); }
+        .pill-off { background: var(--danger-bg); color: var(--danger-text); }
+        .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+        .pill-score { background: var(--primary-light); color: var(--primary-dark); font-size: 13px; font-weight: 800; }
+        [data-theme="dark"] .pill-score { color: #bfdbfe; }
+
+        .preset-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+        .preset-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+        .grade-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .grade-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .grade-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .grade-tab-btn:hover { border-color: var(--primary); }
+        .grade-tab-btn.active-10 { background: #047857; border-color: #047857; color: #ffffff; }
+        .grade-tab-btn.active-11 { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+        .grade-tab-btn.active-12 { background: #4338ca; border-color: #4338ca; color: #ffffff; }
+        .grade-tab-mini {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.08);
+        }
+        .grade-tab-btn.active-10 .grade-tab-mini,
+        .grade-tab-btn.active-11 .grade-tab-mini,
+        .grade-tab-btn.active-12 .grade-tab-mini {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+        .pill-k10 { background: #d1fae5; color: #065f46; }
+        .pill-k11 { background: #dbeafe; color: #1e40af; }
+        .pill-k12 { background: #e0e7ff; color: #3730a3; }
+        [data-theme="dark"] .pill-k10 { background: #064e3b; color: #a7f3d0; }
+        [data-theme="dark"] .pill-k11 { background: #1e3a5f; color: #bfdbfe; }
+        [data-theme="dark"] .pill-k12 { background: #312e81; color: #c7d2fe; }
+
+        .proctor-subgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+            transition: opacity 0.2s;
+        }
+        .proctor-subgrid.disabled-area { opacity: 0.52; }
+
+        /* ITEM ANALYSIS */
+        .top-wrong-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .wrong-card {
+            background: var(--surface-soft);
+            border: 1px solid var(--border-soft);
+            border-left: 4px solid var(--danger);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .wrong-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .wrong-card-topic {
+            font-size: 12.5px;
+            color: var(--text);
+            line-height: 1.45;
+            margin-bottom: 8px;
+        }
+        .rate-bar {
+            height: 8px;
+            background: var(--border-soft);
+            border-radius: 999px;
+            overflow: hidden;
+            min-width: 72px;
+        }
+        .rate-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+        .rate-fill-good { background: var(--success); }
+        .rate-fill-mid { background: var(--warn); }
+        .rate-fill-bad { background: var(--danger); }
+
+        /* DETAIL MODAL */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 920px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-soft);
+            background: var(--surface-soft);
+        }
+        .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+        .modal-body {
+            padding: 18px 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .log-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+        .log-item.severe { background: var(--danger-bg); color: var(--danger-text); }
+        .stu-link-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: var(--primary);
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: inherit;
+            text-align: left;
+            text-decoration: underline dotted;
+        }
+        .stu-link-btn:hover { color: var(--primary-dark); }
+
+        .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+        .filter-group { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 240px; }
+
+        .ans-part-title { margin: 18px 0 8px; font-size: 14px; font-weight: 800; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid var(--primary-light); padding-bottom: 4px; }
+
+        .guide-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border-soft);
+            border-left: 4px solid var(--accent);
+            border-radius: 9px;
+            padding: 13px 15px;
+            font-size: 13px;
+            line-height: 1.65;
+            margin-top: 12px;
+        }
+        .guide-box ol { margin: 6px 0 0; padding-left: 20px; }
+
+        /* PRINT CARDS CHO PHIẾU TÀI KHOẢN HỌC SINH */
+        #print-cards-area { display: none; }
+        @media print {
+            body.printing-cards #admin-app, body.printing-cards .toast { display: none !important; }
+            body.printing-cards #print-cards-area {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                padding: 10px;
+            }
+            .slip-card {
+                border: 1.5px dashed #334155;
+                border-radius: 8px;
+                padding: 10px 12px;
+                font-size: 11.5pt;
+                break-inside: avoid;
+                color: #000;
+                background: #fff;
+            }
+            .slip-card h4 { margin: 0 0 6px; font-size: 11pt; text-transform: uppercase; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+            .slip-row { margin: 3px 0; }
+
+            body:not(.printing-cards) .topbar,
+            body:not(.printing-cards) .tabs,
+            body:not(.printing-cards) .no-print,
+            body:not(.printing-cards) .toast { display: none !important; }
+            body { background: #ffffff !important; color: #000000 !important; }
+            .card { box-shadow: none; border: 1px solid #aaa; }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s;
+            z-index: 400;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 900px) {
+            .grid-2, .proctor-subgrid { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ĐĂNG NHẬP GIÁO VIÊN ===== -->
+<section class="login-screen" id="login-screen">
+    <div class="login-card">
+        <div class="login-icon">🔐</div>
+        <h1>Quản Trị Giáo Viên</h1>
+        <p>Quản lý tài khoản học sinh • Phòng thi • Bảng điểm Hóa học 10 • 11 • 12</p>
+        <div id="login-conn-pill" class="conn-pill conn-offline" style="margin-bottom:14px;">🟡 Chế độ nội bộ (Offline)</div>
+        <form onsubmit="handleLogin(event)">
+            <input type="password" id="admin-pass-input" class="form-input" placeholder="Nhập mật khẩu quản trị..." autocomplete="current-password" required>
+            <div class="login-err" id="login-err"></div>
+            <button type="submit" id="btn-admin-login" class="btn btn-primary" style="width:100%; padding:11px;">Đăng nhập</button>
+        </form>
+        <div class="login-hint">
+            Mật khẩu mặc định lần đầu: <strong>admin123</strong><br>
+            (Đổi được ngay trong tab <em>Google Sheets & Bảo mật</em>)
+        </div>
+        <div style="margin-top:16px;">
+            <a href="index.html" class="btn" style="width:100%;">← Quay về trang Học sinh</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== KHU VỰC IN PHIẾU TÀI KHOẢN HỌC SINH ===== -->
+<div id="print-cards-area"></div>
+
+<!-- ===== GIAO DIỆN QUẢN TRỊ ===== -->
+<div id="admin-app">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-badge">GV</span>
+                <div>
+                    <strong id="admin-header-title">Quản Trị Hóa THPT — Thầy Vỹ</strong>
+                    <span id="admin-conn-text">Cấu hình phòng thi • Quản lý học sinh • Thống kê điểm</span>
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span id="top-conn-pill" class="conn-pill conn-offline">🟡 Nội bộ</span>
+                <a href="index.html" class="btn">🎓 Trang Học sinh</a>
+                <button type="button" class="btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+                <button type="button" class="btn btn-danger" onclick="logout()">Đăng xuất</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="tabs">
+            <button type="button" class="tab-btn active" onclick="switchTab('settings', this)">⚙️ Cài đặt & Đề thi</button>
+            <button type="button" class="tab-btn" onclick="switchTab('students', this)">👥 Tài khoản Học sinh (<span id="stu-count-badge">0</span>)</button>
+            <button type="button" class="tab-btn" onclick="switchTab('results', this)">📊 Kết quả học sinh (<span id="sub-count-badge">0</span>)</button>
+            <button type="button" class="tab-btn" onclick="switchTab('answers', this)">🔑 Bảng Đáp án nhanh</button>
+            <button type="button" class="tab-btn" onclick="switchTab('security', this)">☁️ Google Sheets & Bảo mật</button>
+        </nav>
+
+        <!-- ===== TAB 1: CÀI ĐẶT & ĐỀ THI ===== -->
+        <section id="tab-settings" class="tab-panel active">
+            <div class="grade-bar">
+                <div class="grade-tabs" id="settings-grade-tabs">
+                    <span style="font-size:13px; font-weight:800; color:var(--text-muted);">🎓 Chọn Khối cấu hình:</span>
+                    <button type="button" class="grade-tab-btn" id="gtab-10" onclick="selectSettingsGrade('10')">Khối 10 <span class="grade-tab-mini" id="gmini-10">🔒</span></button>
+                    <button type="button" class="grade-tab-btn active-11" id="gtab-11" onclick="selectSettingsGrade('11')">Khối 11 <span class="grade-tab-mini" id="gmini-11">🔒</span></button>
+                    <button type="button" class="grade-tab-btn" id="gtab-12" onclick="selectSettingsGrade('12')">Khối 12 <span class="grade-tab-mini" id="gmini-12">🔒</span></button>
+                </div>
+                <button type="button" class="btn btn-sm" onclick="applyActiveGradeToAll()" title="Sao chép chế độ phòng thi, giám sát và lịch mở đề của khối đang chọn sang cả 3 khối">📋 Áp dụng cho cả 3 khối</button>
+            </div>
+
+            <div class="preset-bar">
+                <div>
+                    <strong style="font-size:14px;">⚡ Chuyển nhanh (<span id="preset-grade-label">Khối 11</span>):</strong>
+                    <span id="live-mode-badge" class="pill pill-warn" style="margin-left:6px;">🔒 Kiểm tra (Ẩn Gợi ý)</span>
+                    <span id="live-sched-badge" class="pill" style="margin-left:4px; background:var(--surface-soft); color:var(--text-muted);">⏰ Mở tự do</span>
+                </div>
+                <div class="preset-actions">
+                    <button type="button" class="btn btn-sm" onclick="applyModePreset('exam')">🔒 Kiểm tra</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="applyModePreset('strict')">🛡️ Thi giám sát chặt (1-click)</button>
+                    <button type="button" class="btn btn-sm" onclick="applyModePreset('practice')">💡 Ôn tập (Mở Gợi ý)</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btn-quick-publish-ans" onclick="quickTogglePublishAnswers()">🔒 Đáp án sau nộp: Đang ẩn (Bấm để công bố)</button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h2>🎛 Cấu hình phòng thi & Giao diện</h2>
+                    <div class="field">
+                        <label>Tiêu đề Cổng học sinh (index.html)</label>
+                        <input type="text" id="cfg-portalTitle" class="form-input">
+                    </div>
+                    <div class="grid-2" style="gap:10px;">
+                        <div class="field">
+                            <label>Tên giáo viên hiển thị</label>
+                            <input type="text" id="cfg-teacherName" class="form-input">
+                        </div>
+                        <div class="field">
+                            <label>Thời gian làm bài (phút)</label>
+                            <input type="number" id="cfg-durationMin" class="form-input" min="5" max="240">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Năm học / Đợt kiểm tra</label>
+                        <input type="text" id="cfg-academicYear" class="form-input">
+                    </div>
+                    <div class="grid-2" style="gap:10px;">
+                        <div class="field">
+                            <label>Chế độ phòng thi</label>
+                            <select id="cfg-examMode" class="form-select" onchange="syncHintToggleFromExamMode()">
+                                <option value="exam">🔒 Kiểm tra nghiêm túc (Ẩn Gợi ý & Kiểm tra)</option>
+                                <option value="practice">💡 Ôn tập tự do (Hiện Gợi ý & Kiểm tra từng câu)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Thang điểm Phần 2 mặc định</label>
+                            <select id="cfg-defaultTfMode" class="form-select">
+                                <option value="moet">Chuẩn Bộ GD (0,1 - 0,25 - 0,5 - 1,0)</option>
+                                <option value="linear">Đều mỗi ý (0,25đ / ý)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Hiển thị câu hỏi mặc định</label>
+                        <select id="cfg-defaultViewMode" class="form-select">
+                            <option value="single">📑 Tập trung từng câu (1 câu/màn hình)</option>
+                            <option value="all">📄 Hiển thị tất cả 22 câu</option>
+                        </select>
+                    </div>
+                    <div class="switch-row" style="border-left: 3px solid var(--warn);">
+                        <div>
+                            <strong>💡 Cho phép hiện nút "Gợi ý" & "Kiểm tra" khi làm bài</strong>
+                            <span>Mặc định TẮT (ẩn hoàn toàn lúc thi). Chỉ bật khi thầy muốn cho học sinh tự ôn tập ở nhà</span>
+                        </div>
+                        <input type="checkbox" id="cfg-allowHintsAndCheck" onchange="syncExamModeFromHintToggle()">
+                    </div>
+                    <div class="switch-row" style="border-left: 3px solid var(--primary);">
+                        <div>
+                            <strong>🙈 Ẩn đáp án & lời giải chi tiết sau khi nộp bài</strong>
+                            <span>Mặc định BẬT để tránh lộ đề. Khi thi xong thầy bấm nút <em>Công bố đáp án</em> ở thanh trên để mở cho cả lớp</span>
+                        </div>
+                        <input type="checkbox" id="cfg-proctor-hideAns">
+                    </div>
+                    <div class="switch-row">
+                        <div>
+                            <strong>🔒 Ẩn luôn điểm số sau khi nộp bài</strong>
+                            <span>Học sinh chỉ thấy thông báo "Đã nộp bài thành công" cho đến khi thầy công bố</span>
+                        </div>
+                        <input type="checkbox" id="cfg-proctor-hideScore">
+                    </div>
+                    <div class="switch-row">
+                        <div>
+                            <strong>🔒 Yêu cầu đăng nhập tài khoản học sinh khi vào Đề</strong>
+                            <span>Ngăn mở trực tiếp link đề nếu chưa đăng nhập bằng mã do thầy cấp</span>
+                        </div>
+                        <input type="checkbox" id="cfg-requireStudentLogin">
+                    </div>
+                    <div class="switch-row">
+                        <div>
+                            <strong>🧮 Cho phép sử dụng Casio fx-580VN X</strong>
+                            <span>Hiện nút mở máy tính nổi trên trang chủ và trong bài làm</span>
+                        </div>
+                        <input type="checkbox" id="cfg-allowCasio">
+                    </div>
+                    <div class="switch-row" style="border-left: 3px solid var(--primary);">
+                        <div>
+                            <strong>🧪 Cho phép mở Bảng Tuần Hoàn & Tính tan nổi</strong>
+                            <span>Hiện nút tra nhanh nguyên tử khối M, cấu hình e, thế điện cực E° và bảng tính tan</span>
+                        </div>
+                        <input type="checkbox" id="cfg-allowPeriodicTable">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="saveSettings()" style="width:100%; padding:10px;">💾 Lưu toàn bộ cấu hình & Đồng bộ</button>
+                </div>
+
+                <div>
+                    <div class="card" style="border-top: 3px solid var(--danger);">
+                        <h2>🛡️ Chế độ Giám sát chặt chẽ (Chống gian lận)</h2>
+                        <div class="switch-row" style="background:var(--danger-bg); border-color:transparent;">
+                            <div>
+                                <strong style="color:var(--danger-text);">🛡️ Bật Chế độ Giám sát chặt chẽ</strong>
+                                <span style="color:var(--danger-text); opacity:0.88;">Kích hoạt các quy tắc chống chuyển tab, chống copy, watermark và giới hạn lượt thi bên dưới</span>
+                            </div>
+                            <input type="checkbox" id="cfg-proctor-enabled" onchange="updateProctorSubUI()">
+                        </div>
+
+                        <div id="proctor-sub-area">
+                            <div class="switch-row">
+                                <div>
+                                    <strong>👁 Phát hiện chuyển tab, lớp phủ AI (Gemini), cửa sổ nổi & chia đôi màn hình</strong>
+                                    <span>Tự che mờ đề khi mất tiêu điểm, đếm số lần & tổng giây rời, ghi nhật ký về bảng điểm</span>
+                                </div>
+                                <input type="checkbox" id="cfg-proctor-tab">
+                            </div>
+                            <div class="proctor-subgrid">
+                                <div class="field">
+                                    <label>Tự thu bài khi rời quá (lần)</label>
+                                    <input type="number" id="cfg-proctor-maxLeaves" class="form-input" min="0" max="20" value="3">
+                                    <div class="field-help">Nhập <code>0</code> nếu chỉ ghi nhận, không tự thu</div>
+                                </div>
+                                <div class="field">
+                                    <label>Giới hạn số lượt làm mỗi đề</label>
+                                    <input type="number" id="cfg-proctor-maxAttempts" class="form-input" min="0" max="10" value="1">
+                                    <div class="field-help"><code>1</code> = thi 1 lần (<code>0</code> = làm tự do)</div>
+                                </div>
+                            </div>
+                            <div class="switch-row">
+                                <div>
+                                    <strong>🖥️ Bắt buộc Toàn màn hình (Fullscreen)</strong>
+                                    <span>Áp dụng máy tính & Android; tự động bỏ qua iPhone Safari</span>
+                                </div>
+                                <input type="checkbox" id="cfg-proctor-fullscreen">
+                            </div>
+                            <div class="switch-row">
+                                <div>
+                                    <strong>🚫 Chặn copy đề, chuột phải & phím tắt (Ctrl+C, F12)</strong>
+                                    <span>Vẫn cho phép gõ đáp án bình thường vào ô Trả lời ngắn</span>
+                                </div>
+                                <input type="checkbox" id="cfg-proctor-copy">
+                            </div>
+                            <div class="switch-row">
+                                <div>
+                                    <strong>🔖 Phủ Watermark mờ chống chụp ảnh đề</strong>
+                                    <span>In mờ Tên + Mã HS + Mã thiết bị chéo trên nền bài làm</span>
+                                </div>
+                                <input type="checkbox" id="cfg-proctor-watermark">
+                            </div>
+                            <div class="switch-row">
+                                <div>
+                                    <strong>⏱ Khóa nút Tạm dừng đồng hồ (⏸)</strong>
+                                    <span>Đồng hồ chạy liên tục không cho học sinh dừng giờ</span>
+                                </div>
+                                <input type="checkbox" id="cfg-proctor-lockPause">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="saveSettings()" style="width:100%; padding:10px; margin-top:4px;">💾 Lưu cấu hình Giám sát</button>
+                    </div>
+
+                    <div class="card" style="border-top: 3px solid var(--accent);">
+                        <h2>⏰ Hẹn giờ Mở đề & Đóng đề tự động</h2>
+                        <div class="switch-row">
+                            <div>
+                                <strong>📅 Bật khung giờ thi theo lịch</strong>
+                                <span>Ngoài khung giờ, học sinh vào sẽ thấy đồng hồ đếm ngược chờ mở đề hoặc báo đã đóng</span>
+                            </div>
+                            <input type="checkbox" id="cfg-sched-enabled" onchange="updateSchedulePreview()">
+                        </div>
+                        <div class="grid-2" style="gap:10px;">
+                            <div class="field">
+                                <label>Thời điểm mở đề</label>
+                                <input type="datetime-local" id="cfg-sched-start" class="form-input" onchange="updateSchedulePreview()">
+                            </div>
+                            <div class="field">
+                                <label>Thời điểm đóng đề</label>
+                                <input type="datetime-local" id="cfg-sched-end" class="form-input" onchange="updateSchedulePreview()">
+                            </div>
+                        </div>
+                        <div class="switch-row">
+                            <div>
+                                <strong>⚡ Tự động thu bài khi đến giờ đóng đề</strong>
+                                <span>Học sinh đang làm dở sẽ tự nộp ngay khi chạm giờ đóng</span>
+                            </div>
+                            <input type="checkbox" id="cfg-sched-autoEnd">
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                            <button type="button" class="btn btn-sm" onclick="setQuickSchedule(45)">⏱ Mở ngay 45 phút</button>
+                            <button type="button" class="btn btn-sm" onclick="setQuickSchedule(90)">⏱ Mở ngay 90 phút</button>
+                            <button type="button" class="btn btn-sm" onclick="clearSchedule()">✕ Tắt lịch</button>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="saveSettings()" style="width:100%; padding:9px;">💾 Lưu lịch mở/đóng đề</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="toolbar-row" style="margin-bottom:8px;">
+                        <h2 style="margin:0;">📚 Danh sách đề thi (<span id="exam-list-grade-lbl">Khối 11</span>)</h2>
+                        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-sm" id="btn-pull-sheets-cfg" onclick="pullConfigFromSheets(false)" title="Tải lại trạng thái mở/khóa thật từ Google Sheets">🔄 Đồng bộ Sheets</button>
+                            <button type="button" class="btn btn-sm" id="btn-restore-default-exams" onclick="restoreDefaultExams()" style="display:none;" title="Khôi phục lại các đề mẫu bị xóa (không ảnh hưởng đề thầy tự thêm)">↺ Khôi phục đề mẫu</button>
+                            <select id="exam-list-grade-filter" class="form-select" style="width:auto; min-width:140px; padding:5px 9px; font-size:12.5px;" onchange="renderExamList()">
+                                <option value="active">Chỉ khối đang chọn</option>
+                                <option value="all">Tất cả 3 khối</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="exam-cloud-sync-bar" style="display:none; margin-bottom:10px; padding:8px 12px; border-radius:8px; font-size:12.5px; font-weight:600; line-height:1.45;"></div>
+                    <div class="table-wrap" id="exam-list-table"></div>
+                </div>
+
+                <div class="card">
+                    <h2>➕ Thêm đề mới vào cổng Học sinh</h2>
+                    <p style="font-size:13px; color:var(--text-muted); margin-top:-6px;">
+                        Khai báo đề mới (VD: <code>exam.html?id=hoa10-de2</code>) và chọn đúng Khối để tự động hiển thị cho học sinh khối đó.
+                    </p>
+                    <div class="grid-2" style="gap:10px;">
+                        <div class="field">
+                            <label>Thuộc Khối</label>
+                            <select id="new-grade" class="form-select">
+                                <option value="10">Khối 10</option>
+                                <option value="11" selected>Khối 11</option>
+                                <option value="12">Khối 12</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Mã đề (hiện trên tab)</label>
+                            <input type="text" id="new-code" class="form-input" placeholder="VD: Đề 2">
+                        </div>
+                    </div>
+                    <div class="grid-2" style="gap:10px;">
+                        <div class="field">
+                            <label>Số câu hỏi</label>
+                            <input type="number" id="new-count" class="form-input" value="22" min="1">
+                        </div>
+                        <div class="field">
+                            <label>Đường dẫn mở đề</label>
+                            <input type="text" id="new-file" class="form-input" placeholder="VD: exam.html?id=hoa10-de2">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Tiêu đề đề thi</label>
+                        <input type="text" id="new-title" class="form-input" placeholder="VD: Đề 2 — Hóa học 10 Giữa HK I">
+                    </div>
+                    <div class="field">
+                        <label>Mô tả ngắn</label>
+                        <input type="text" id="new-desc" class="form-input" placeholder="Nội dung trọng tâm của đề...">
+                    </div>
+                    <div class="switch-row">
+                        <div>
+                            <strong>📈 Đề có hình vẽ JSXGraph</strong>
+                            <span>Gắn nhãn hình vẽ trực quan trên thẻ đề</span>
+                        </div>
+                        <input type="checkbox" id="new-diagrams">
+                    </div>
+                    <button type="button" class="btn btn-success" onclick="addExamItem()" style="width:100%; padding:10px;">➕ Thêm đề vào cổng học sinh</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TAB 2: TÀI KHOẢN HỌC SINH ===== -->
+        <section id="tab-students" class="tab-panel">
+            <div class="grid-2">
+                <div class="card">
+                    <h2>👤 Thêm 1 học sinh (Họ tên + Lớp)</h2>
+                    <p style="font-size:12.5px; color:var(--text-muted); margin-top:-6px;">
+                        Học sinh chỉ cần nhập <strong>Họ tên + Lớp</strong> (có dấu hay không dấu đều vào được). Hệ thống tự khóa cố định với thiết bị đầu tiên.
+                    </p>
+                    <div class="grid-2" style="gap:10px;">
+                        <div class="field">
+                            <label>Họ và tên học sinh</label>
+                            <input type="text" id="stu-name" class="form-input" placeholder="VD: Lê Hoàng Nam" oninput="autoFillSingleUsername()">
+                        </div>
+                        <div class="field">
+                            <label>Lớp (VD: 10A1, 11A1, 12A2) <span id="stu-grade-preview" class="pill pill-k11" style="margin-left:4px; display:none;"></span></label>
+                            <input type="text" id="stu-class" class="form-input" placeholder="VD: 10A1" oninput="autoFillSingleUsername()">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Tên đăng nhập (tự tạo từ Họ tên + Lớp, có thể sửa)</label>
+                        <input type="text" id="stu-username" class="form-input" placeholder="VD: lehoangnam10a1" oninput="onManualStuUsernameInput()">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="addSingleStudent()" style="width:100%;">➕ Thêm tài khoản học sinh</button>
+                </div>
+
+                <div class="card">
+                    <h2>⚡ Tạo hàng loạt từ danh sách lớp (Excel / Word)</h2>
+                    <div class="field">
+                        <label>Kiểu tạo tên đăng nhập</label>
+                        <select id="bulk-mode" class="form-select" onchange="updateBulkModeUI()">
+                            <option value="name_class" selected>✨ Họ tên không dấu + Lớp (Khuyên dùng — VD: nguyenminhanh10a1)</option>
+                            <option value="prefix_seq">🔢 Tiền tố + Số thứ tự (VD: 10A1_01, 10A1_02)</option>
+                        </select>
+                    </div>
+                    <div class="grid-2" style="gap:10px;">
+                        <div class="field" id="bulk-prefix-wrap" style="display:none;">
+                            <label>Tiền tố tên đăng nhập</label>
+                            <input type="text" id="bulk-prefix" class="form-input" value="10A1_" placeholder="VD: 10A1_, 11A1_, 12A1_" oninput="updateBulkGradePreview()">
+                        </div>
+                        <div class="field" id="bulk-class-wrap" style="grid-column: 1 / -1;">
+                            <label>Lớp mặc định <span id="bulk-grade-preview" class="pill pill-k10" style="margin-left:4px;">→ Tự vào Khối 10</span></label>
+                            <input type="text" id="bulk-class" class="form-input" value="10A1" placeholder="VD: 10A1, 11A1, 12A1" oninput="updateBulkGradePreview()">
+                        </div>
+                    </div>
+                    <div id="bulk-mode-preview" class="field-help" style="margin:-4px 0 10px; font-weight:600; color:var(--primary);">
+                        VD: "Nguyễn Minh Anh" + lớp "10A1" → mã: <code>nguyenminhanh10a1</code> (HS gõ có dấu hay không dấu đều vào được)
+                    </div>
+                    <div class="field">
+                        <label>Dán danh sách học sinh (mỗi dòng 1 em: <code>Họ và tên</code> hoặc <code>Họ và tên, Lớp</code>)</label>
+                        <textarea id="bulk-list" class="form-textarea" placeholder="Nguyễn Thu Hà&#10;Phạm Đức Anh&#10;Lê Ngọc Mai, 10A2"></textarea>
+                    </div>
+                    <button type="button" class="btn btn-success" onclick="generateBulkStudents()" style="width:100%;">⚡ Sinh tài khoản hàng loạt</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="toolbar-row">
+                    <div class="filter-group">
+                        <select id="filter-stu-grade" class="form-select" style="max-width:155px;" onchange="renderStudentsTable()">
+                            <option value="all">Tất cả 3 khối</option>
+                            <option value="10">Khối 10</option>
+                            <option value="11">Khối 11</option>
+                            <option value="12">Khối 12</option>
+                        </select>
+                        <input type="text" id="search-stu-acc" class="form-input" style="max-width:250px;" placeholder="🔍 Tìm mã HS, họ tên, lớp, thiết bị..." oninput="renderStudentsTable()">
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-sm" onclick="addSampleGradeAccounts()" title="Thêm nhanh 2 tài khoản mẫu: Lê Hoàng Nam (10A1) và Phạm Thảo Vy (12A1)">➕ Mẫu K10 & K12</button>
+                        <button type="button" class="btn btn-sm" onclick="unbindAllDevices()">🔓 Gỡ khóa tất cả thiết bị</button>
+                        <button type="button" class="btn btn-sm" onclick="printStudentCards()">🖨 In phiếu phát lớp</button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="exportStudentsCsv()">📥 Xuất Excel (CSV)</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-sync-stu-cloud" onclick="syncStudentsToCloud()" style="display:none;">☁️ Lưu lên Google Sheets</button>
+                    </div>
+                </div>
+                <div class="table-wrap" id="students-table"></div>
+            </div>
+        </section>
+
+        <!-- ===== TAB 3: KẾT QUẢ HỌC SINH & PHÂN TÍCH ===== -->
+        <section id="tab-results" class="tab-panel">
+            <div class="kpi-grid" id="kpi-grid"></div>
+
+            <div class="card">
+                <div class="toolbar-row">
+                    <div class="filter-group">
+                        <select id="filter-grade" class="form-select" style="max-width:145px;" onchange="onResultGradeFilterChange()">
+                            <option value="all">Tất cả 3 khối</option>
+                            <option value="10">Khối 10</option>
+                            <option value="11">Khối 11</option>
+                            <option value="12">Khối 12</option>
+                        </select>
+                        <input type="text" id="search-student" class="form-input" style="max-width:210px;" placeholder="🔍 Tìm mã HS, tên hoặc lớp..." oninput="renderResults()">
+                        <select id="filter-exam" class="form-select" style="max-width:210px;" onchange="renderResults()">
+                            <option value="all">Tất cả các đề</option>
+                        </select>
+                        <select id="filter-proctor" class="form-select" style="max-width:190px;" onchange="renderResults()">
+                            <option value="all">Mọi trạng thái giám sát</option>
+                            <option value="clean">✅ Hợp lệ (0 vi phạm)</option>
+                            <option value="warn">⚠️ Có rời màn hình</option>
+                            <option value="auto_submitted">🚨 Tự thu bài</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-refresh-cloud-res" onclick="pullFromCloud()" style="display:none;">🔄 Tải từ Google Sheets</button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="exportCsv()">📥 Xuất Excel (CSV)</button>
+                        <button type="button" class="btn btn-sm" onclick="exportSubmissionsJson()">📤 Xuất JSON</button>
+                        <label class="btn btn-sm" style="margin:0;">
+                            📂 Nhập JSON
+                            <input type="file" accept=".json" style="display:none;" onchange="importSubmissionsJson(event)">
+                        </label>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">🗑 Xóa tất cả</button>
+                    </div>
+                </div>
+                <div class="table-wrap" id="results-table"></div>
+            </div>
+
+            <div class="card" id="item-analysis-card">
+                <div class="toolbar-row">
+                    <h2 style="margin:0;">📈 Phân tích tỉ lệ đúng/sai theo từng câu (Chữa bài nhanh)</h2>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <strong style="font-size:13px;">Chọn đề phân tích:</strong>
+                        <select id="analysis-exam-select" class="form-select" style="width:auto; min-width:170px;" onchange="renderItemAnalysis()">
+                            <option value="de1">Đề 1 (22 câu)</option>
+                            <option value="de2">Đề 2 (22 câu + JSXGraph)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="item-analysis-body"></div>
+            </div>
+        </section>
+
+        <!-- ===== TAB 4: BẢNG ĐÁP ÁN NHANH ===== -->
+        <section id="tab-answers" class="tab-panel">
+            <div class="card">
+                <div class="toolbar-row no-print">
+                    <div id="ans-exam-buttons" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <strong>Chọn đề xem đáp án:</strong>
+                    </div>
+                    <button type="button" class="btn btn-sm" onclick="window.print()">🖨 In bảng đáp án</button>
+                </div>
+                <div id="answer-key-view"></div>
+            </div>
+        </section>
+
+        <!-- ===== TAB 5: GOOGLE SHEETS & BẢO MẬT ===== -->
+        <section id="tab-security" class="tab-panel">
+            <div class="card">
+                <h2>☁️ Kết nối Trực tuyến với Google Sheets (Miễn phí)</h2>
+                <div class="field">
+                    <label>Link Google Apps Script Web App (kết thúc bằng <code>/exec</code>)</label>
+                    <input type="url" id="online-api-url" class="form-input" placeholder="https://script.google.com/macros/s/...../exec">
+                    <div class="field-help">Để trống nếu muốn chạy ở Chế độ Nội bộ (Offline). Khi gắn link hợp lệ, học sinh đăng nhập và nộp điểm trực tiếp về Google Sheets của thầy.</div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                    <button type="button" class="btn btn-primary" onclick="testAndSaveOnlineUrl()">🔌 Kiểm tra & Kết nối</button>
+                    <button type="button" class="btn btn-success" onclick="pushAllToCloud()">☁️ Đẩy Tài khoản & Cấu hình lên Sheets</button>
+                    <button type="button" class="btn" onclick="downloadSharedConfigJs()">⬇ Tải file shared-config.js (phát cho cả lớp)</button>
+                    <button type="button" class="btn btn-danger" onclick="disconnectOnline()">Ngắt kết nối (Về Offline)</button>
+                </div>
+                <div class="guide-box">
+                    <strong>Hướng dẫn 4 bước cài Google Sheets (xem chi tiết tại <code>HUONG_DAN_GOOGLE_SHEETS.md</code>):</strong>
+                    <ol>
+                        <li>Tạo Google Sheet mới (<code>sheets.new</code>) → chọn <strong>Tiện ích mở rộng → Apps Script</strong>.</li>
+                        <li>Copy toàn bộ nội dung file <strong><code>google-apps-script.gs</code></strong> dán vào <code>Code.gs</code> rồi lưu.</li>
+                        <li>Bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi: <em>Tôi</em> • Quyền truy cập: <em>Bất kỳ ai</em>) → copy URL <code>.../exec</code>.</li>
+                        <li>Dán URL vào ô trên → bấm <strong>Kiểm tra & Kết nối</strong> → bấm <strong>⬇ Tải file shared-config.js</strong> chép đè vào thư mục là toàn bộ học sinh tự đồng bộ Online!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h2>🔑 Đổi mật khẩu Quản trị</h2>
+                    <div class="field">
+                        <label>Mật khẩu hiện tại</label>
+                        <input type="password" id="old-pass" class="form-input">
+                    </div>
+                    <div class="field">
+                        <label>Mật khẩu mới (ít nhất 4 ký tự)</label>
+                        <input type="password" id="new-pass" class="form-input">
+                    </div>
+                    <div class="field">
+                        <label>Xác nhận mật khẩu mới</label>
+                        <input type="password" id="confirm-pass" class="form-input">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="changeAdminPass()">Cập nhật mật khẩu</button>
+                </div>
+
+                <div class="card">
+                    <h2>💾 Sao lưu & Khôi phục cấu hình cục bộ</h2>
+                    <p style="font-size:13.5px; color:var(--text-muted);">
+                        Xuất hoặc nạp lại toàn bộ cấu hình phòng thi, danh sách đề và tài khoản học sinh bằng file JSON.
+                    </p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+                        <button type="button" class="btn btn-primary" onclick="exportBackupJson()">📤 Tải bản sao lưu</button>
+                        <label class="btn" style="margin:0;">
+                            📂 Nạp bản sao lưu
+                            <input type="file" accept=".json" style="display:none;" onchange="importBackupJson(event)">
+                        </label>
+                        <button type="button" class="btn btn-danger" onclick="resetDefaultConfig()">↺ Khôi phục mặc định</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ===== MODAL XEM CHI TIẾT BÀI LÀM HỌC SINH ===== -->
+<div class="modal-backdrop" id="detail-modal" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+        <div class="modal-head">
+            <h3 id="detail-modal-title">Chi tiết bài làm</h3>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-sm" onclick="closeDetailModal()">✕ Đóng</button>
+            </div>
+        </div>
+        <div class="modal-body" id="detail-modal-body"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const CONFIG_KEY = "hoathpt_portal_config_v1";
+    const STUDENTS_KEY = "hoathpt_student_accounts_v1";
+    const SUBMISSIONS_KEY = "hoathpt_exam_submissions_v1";
+    const ONLINE_URL_KEY = "hoathpt_online_api_url_v1";
+    const PASS_KEY = "hoathpt_admin_pass_v1";
+    const SESSION_KEY = "hoathpt_admin_auth_session";
+    const SESSION_PASS_KEY = "hoathpt_admin_pass_session";
+    const THEME_KEY = "hoathpt_portal_theme_v1";
+
+    const DEFAULT_STUDENTS = [
+        { username: "nguyenvanan10a1", name: "Nguyễn Văn An", className: "10A1", active: true, boundDeviceId: "", boundDeviceInfo: "", boundAt: "" },
+        { username: "tranthibinh11a1", name: "Trần Thị Bình", className: "11A1", active: true, boundDeviceId: "", boundDeviceInfo: "", boundAt: "" },
+        { username: "lehoangcuong12a1", name: "Lê Hoàng Cường", className: "12A1", active: true, boundDeviceId: "", boundDeviceInfo: "", boundAt: "" }
+    ];
+
+    const GRADES = ["10", "11", "12"];
+    let activeSettingsGrade = "10";
+    const EXAM_JSON_CACHE = {};
+
+    function inferGradeFromClass(className, username) {
+        const s = String(className || "").trim();
+        const mCls = s.match(/(?:^|\D)(10|11|12)(?:\D|$)/);
+        if (mCls) return mCls[1];
+        const u = String(username || "").trim();
+        const mUser = u.match(/(?:^|\D)(10|11|12)(?:[a-z]\d*|\b|_|$)/i);
+        if (mUser) return mUser[1];
+        return "11";
+    }
+
+    function inferExamGrade(ex) {
+        if (ex && (ex.grade === "10" || ex.grade === "11" || ex.grade === "12")) return ex.grade;
+        const id = String((ex && ex.id) || "").toLowerCase();
+        if (/^(?:hoa|k)?10/.test(id)) return "10";
+        if (/^(?:hoa|k)?12/.test(id)) return "12";
+        return "11";
+    }
+
+    function makeDefaultGradeConfig() {
+        return {
+            examMode: "exam",
+            allowHintsAndCheck: false,
+            allowCasio: true,
+            allowPeriodicTable: true,
+            defaultTfMode: "moet",
+            defaultViewMode: "single",
+            durationMin: 50,
+            proctoring: {
+                enabled: false,
+                detectTabSwitch: true,
+                maxTabLeaves: 3,
+                requireFullscreen: false,
+                blockCopyAndShortcuts: true,
+                watermark: true,
+                lockTimerPause: true,
+                maxAttempts: 1,
+                hideAnswersAfterSubmit: true,
+                hideScoreAfterSubmit: false
+            },
+            schedule: {
+                enabled: false,
+                startAt: "",
+                endAt: "",
+                autoSubmitAtEnd: true
+            }
+        };
+    }
+
+    const DEFAULT_CONFIG = {
+        portalTitle: "CỔNG KIỂM TRA HÓA HỌC THPT — THẦY VỸ",
+        teacherName: "Thầy Vỹ",
+        academicYear: "Năm học 2026 – 2027 • Giữa học kỳ I",
+        examMode: "exam",
+        allowHintsAndCheck: false,
+        allowCasio: true,
+        allowPeriodicTable: true,
+        requireStudentLogin: true,
+        defaultTfMode: "moet",
+        defaultViewMode: "single",
+        durationMin: 50,
+        proctoring: makeDefaultGradeConfig().proctoring,
+        schedule: makeDefaultGradeConfig().schedule,
+        gradeConfigs: {
+            "10": makeDefaultGradeConfig(),
+            "11": makeDefaultGradeConfig(),
+            "12": makeDefaultGradeConfig()
+        },
+        retryGrants: {},
+        exams: [
+            {
+                id: "hoa10-de1", grade: "10", code: "ĐỀ 1",
+                title: "Đề tham khảo kiểm tra Hóa học 10 (Đề 1)",
+                description: "Cấu tạo nguyên tử, Bảng tuần hoàn, Liên kết hóa học, Phản ứng oxi hóa – khử, Enthalpy và Tốc độ phản ứng (2 đồ thị JSXGraph).",
+                file: "exam.html?id=hoa10-de1", storageKey: "hoathpt_k10_de1_v1",
+                questionsCount: 22, hasDiagrams: true, enabled: true, accent: "emerald"
+            },
+            {
+                id: "hoa11-de1", grade: "11", code: "ĐỀ 1",
+                title: "Đề tham khảo kiểm tra Hóa học 11 (Đề 1)",
+                description: "Cân bằng hóa học, pH – Chuẩn độ acid–base, Nitrogen–Sulfur, Đại cương hóa hữu cơ & Hydrocarbon (2 đồ thị JSXGraph).",
+                file: "exam.html?id=hoa11-de1", storageKey: "hoathpt_k11_de1_v1",
+                questionsCount: 22, hasDiagrams: true, enabled: true, accent: "blue"
+            },
+            {
+                id: "hoa12-de1", grade: "12", code: "ĐỀ 1",
+                title: "Đề tham khảo kiểm tra Hóa học 12 (Đề 1)",
+                description: "Ester – Lipid, Carbohydrate, Amine – Amino acid – Peptide, Polymer, Pin điện hóa & Điện phân (2 đồ thị JSXGraph).",
+                file: "exam.html?id=hoa12-de1", storageKey: "hoathpt_k12_de1_v1",
+                questionsCount: 22, hasDiagrams: true, enabled: true, accent: "indigo"
+            }
+        ]
+    };
+
+    const ANSWER_KEYS = {};
+
+    let showPasswords = false;
+
+    function getApiUrl() {
+        const fromFile = (typeof window.PORTAL_ONLINE_API_URL === "string") ? window.PORTAL_ONLINE_API_URL.trim() : "";
+        if (fromFile) return fromFile;
+        return (localStorage.getItem(ONLINE_URL_KEY) || "").trim();
+    }
+
+    function getSessionAdminPass() {
+        return sessionStorage.getItem(SESSION_PASS_KEY) || localStorage.getItem(PASS_KEY) || "admin123";
+    }
+
+    async function callGasPost(payload, customUrl) {
+        const url = customUrl || getApiUrl();
+        if (!url) throw new Error("Chưa có link Google Apps Script");
+        const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        });
+        return await resp.json();
+    }
+
+    function getLocalAdminPass() { return localStorage.getItem(PASS_KEY) || "admin123"; }
+
+    function normalizeGradeBlock(rawBlock, fallbackBase) {
+        const def = makeDefaultGradeConfig();
+        const src = rawBlock || fallbackBase || {};
+        const out = Object.assign({}, def, {
+            durationMin: src.durationMin != null ? Number(src.durationMin) || 50 : def.durationMin,
+            defaultTfMode: src.defaultTfMode || def.defaultTfMode,
+            defaultViewMode: src.defaultViewMode || def.defaultViewMode,
+            allowCasio: src.allowCasio !== false,
+            allowPeriodicTable: src.allowPeriodicTable !== false
+        });
+        if (typeof src.allowHintsAndCheck === "boolean") out.allowHintsAndCheck = src.allowHintsAndCheck;
+        else out.allowHintsAndCheck = (src.examMode === "practice");
+        out.examMode = out.allowHintsAndCheck ? "practice" : "exam";
+        out.proctoring = Object.assign({}, def.proctoring, src.proctoring || {});
+        out.schedule = Object.assign({}, def.schedule, src.schedule || {});
+        return out;
+    }
+
+    function getConfig() {
+        const base = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        try {
+            const raw = localStorage.getItem(CONFIG_KEY);
+            if (!raw) return base;
+            const parsed = JSON.parse(raw);
+            const merged = Object.assign(base, parsed);
+            const legacyFallback = normalizeGradeBlock(parsed, base);
+            merged.gradeConfigs = {};
+            GRADES.forEach(g => {
+                const rawG = parsed.gradeConfigs && parsed.gradeConfigs[g];
+                merged.gradeConfigs[g] = normalizeGradeBlock(rawG, rawG ? null : (g === "11" ? legacyFallback : makeDefaultGradeConfig()));
+            });
+            const activeG = merged.gradeConfigs[activeSettingsGrade] || merged.gradeConfigs["11"];
+            merged.allowHintsAndCheck = activeG.allowHintsAndCheck;
+            merged.examMode = activeG.examMode;
+            merged.proctoring = Object.assign({}, activeG.proctoring);
+            merged.schedule = Object.assign({}, activeG.schedule);
+            merged.retryGrants = Object.assign({}, parsed.retryGrants || {});
+            if (Array.isArray(merged.exams)) {
+                merged.exams.forEach(ex => {
+                    if (ex.file === "de-tham-khao-toan-11-de-1.html") ex.file = "exam.html?id=de1";
+                    if (ex.file === "de-tham-khao-toan-11-de-2.html") ex.file = "exam.html?id=de2";
+                    ex.grade = inferExamGrade(ex);
+                });
+            }
+            return merged;
+        } catch (e) { return base; }
+    }
+
+    function getGradeCfg(cfg, grade) {
+        const g = (grade === "10" || grade === "12") ? grade : "11";
+        if (!cfg.gradeConfigs) cfg.gradeConfigs = {};
+        if (!cfg.gradeConfigs[g]) cfg.gradeConfigs[g] = makeDefaultGradeConfig();
+        return cfg.gradeConfigs[g];
+    }
+
+    function syncTopLevelCompat(cfg) {
+        const g11 = getGradeCfg(cfg, "11");
+        cfg.allowHintsAndCheck = g11.allowHintsAndCheck;
+        cfg.examMode = g11.examMode;
+        cfg.allowCasio = g11.allowCasio;
+        cfg.allowPeriodicTable = g11.allowPeriodicTable;
+        cfg.durationMin = g11.durationMin;
+        cfg.defaultTfMode = g11.defaultTfMode;
+        cfg.defaultViewMode = g11.defaultViewMode;
+        cfg.schedule = Object.assign({}, g11.schedule);
+
+        // Giữ tương thích ngược với GAS bản cũ: chỉ đặt top-level maxAttempts > 0 khi mọi khối đều bật giới hạn lượt
+        const allStrictLimited = GRADES.every(g => {
+            const p = getGradeCfg(cfg, g).proctoring;
+            return !!(p && p.enabled && Number(p.maxAttempts) > 0);
+        });
+        const topProc = Object.assign({}, g11.proctoring);
+        if (!allStrictLimited) {
+            topProc.enabled = false;
+            topProc.maxAttempts = 0;
+        } else {
+            topProc.maxAttempts = Math.min(...GRADES.map(g => Number(getGradeCfg(cfg, g).proctoring.maxAttempts) || 1));
+        }
+        cfg.proctoring = topProc;
+        return cfg;
+    }
+    function saveConfigLocal(cfg) { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); }
+
+    function getStudents() {
+        try {
+            const raw = localStorage.getItem(STUDENTS_KEY);
+            if (!raw) {
+                localStorage.setItem(STUDENTS_KEY, JSON.stringify(DEFAULT_STUDENTS));
+                return JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+            }
+            const arr = JSON.parse(raw);
+            return Array.isArray(arr) ? arr : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+        } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_STUDENTS)); }
+    }
+    function saveStudentsLocal(arr) { localStorage.setItem(STUDENTS_KEY, JSON.stringify(arr)); }
+
+    function getSubmissions() {
+        try {
+            const arr = JSON.parse(localStorage.getItem(SUBMISSIONS_KEY) || "[]");
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+    }
+
+    function escapeHtml(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function formatScore(n) { return (Math.round(Number(n || 0) * 100) / 100).toString().replace(".", ","); }
+
+    function updateConnUI() {
+        const url = getApiUrl();
+        const isOnline = !!url;
+        const p1 = document.getElementById("login-conn-pill");
+        const p2 = document.getElementById("top-conn-pill");
+        const txt = document.getElementById("admin-conn-text");
+        if (p1) { p1.className = "conn-pill " + (isOnline ? "conn-online" : "conn-offline"); p1.textContent = isOnline ? "🟢 Trực tuyến (Google Sheets)" : "🟡 Chế độ nội bộ (Offline)"; }
+        if (p2) { p2.className = "conn-pill " + (isOnline ? "conn-online" : "conn-offline"); p2.textContent = isOnline ? "🟢 Google Sheets" : "🟡 Nội bộ"; }
+        if (txt) txt.textContent = isOnline ? "Đang đồng bộ trực tuyến qua Google Sheets" : "Đang chạy chế độ Nội bộ (Offline — chưa nối Google Sheets)";
+
+        const b1 = document.getElementById("btn-sync-stu-cloud");
+        const b2 = document.getElementById("btn-refresh-cloud-res");
+        if (b1) b1.style.display = isOnline ? "inline-flex" : "none";
+        if (b2) b2.style.display = isOnline ? "inline-flex" : "none";
+
+        const urlInput = document.getElementById("online-api-url");
+        if (urlInput) urlInput.value = url;
+    }
+
+    /* ===== LOGIN / LOGOUT ===== */
+    async function handleLogin(e) {
+        e.preventDefault();
+        const pass = document.getElementById("admin-pass-input").value;
+        const errEl = document.getElementById("login-err");
+        const btn = document.getElementById("btn-admin-login");
+        errEl.textContent = "";
+
+        const url = getApiUrl();
+        if (url) {
+            btn.disabled = true; btn.textContent = "Đang xác thực với Google Sheets...";
+            try {
+                const res = await callGasPost({ action: "adminVerify", adminPass: pass });
+                if (!res || !res.ok) {
+                    errEl.textContent = (res && res.error) || "Mật khẩu quản trị không đúng!";
+                    return;
+                }
+                if (res.config) saveConfigLocal(res.config);
+                else localStorage.removeItem(CONFIG_KEY);
+                if (Array.isArray(res.students)) saveStudentsLocal(res.students);
+                if (Array.isArray(res.submissions)) localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(res.submissions));
+                sessionStorage.setItem(SESSION_KEY, "1");
+                sessionStorage.setItem(SESSION_PASS_KEY, pass);
+                enterAdmin();
+                showToast("Đã đăng nhập & đồng bộ dữ liệu từ Google Sheets!");
+            } catch (err) {
+                if (pass === getLocalAdminPass()) {
+                    sessionStorage.setItem(SESSION_KEY, "1");
+                    sessionStorage.setItem(SESSION_PASS_KEY, pass);
+                    enterAdmin();
+                    showToast("Không kết nối được Sheets — đang mở bằng dữ liệu cục bộ.");
+                } else {
+                    errEl.textContent = "Lỗi kết nối Google Sheets hoặc sai mật khẩu!";
+                }
+            } finally {
+                btn.disabled = false; btn.textContent = "Đăng nhập";
+            }
+            return;
+        }
+
+        if (pass === getLocalAdminPass()) {
+            sessionStorage.setItem(SESSION_KEY, "1");
+            sessionStorage.setItem(SESSION_PASS_KEY, pass);
+            enterAdmin();
+        } else {
+            errEl.textContent = "Mật khẩu chưa chính xác. Vui lòng thử lại!";
+        }
+    }
+
+    function enterAdmin() {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("admin-app").style.display = "block";
+        updateConnUI();
+        loadSettingsForm();
+        renderExamList();
+        renderStudentsTable();
+        renderResults();
+        renderAnswerKeyButtons();
+        showAnswerKey("hoa10-de1");
+    }
+
+    function logout() {
+        sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_PASS_KEY);
+        document.getElementById("admin-app").style.display = "none";
+        document.getElementById("login-screen").style.display = "flex";
+        document.getElementById("admin-pass-input").value = "";
+    }
+
+    function switchTab(tabId, btn) {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.getElementById("tab-" + tabId).classList.add("active");
+        if (btn) btn.classList.add("active");
+        if (tabId === "results") renderResults();
+        if (tabId === "students") renderStudentsTable();
+    }
+
+    /* ===== TAB 1: SETTINGS, PROCTORING & SCHEDULE ===== */
+    function toLocalDatetimeInput(ms) {
+        const d = new Date(ms);
+        const pad = n => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function updateProctorSubUI() {
+        const on = document.getElementById("cfg-proctor-enabled").checked;
+        const area = document.getElementById("proctor-sub-area");
+        if (area) area.classList.toggle("disabled-area", !on);
+    }
+
+    function updateSchedulePreview() {
+        const badge = document.getElementById("live-sched-badge");
+        if (!badge) return;
+        const on = document.getElementById("cfg-sched-enabled").checked;
+        const sVal = document.getElementById("cfg-sched-start").value;
+        const eVal = document.getElementById("cfg-sched-end").value;
+        if (!on || (!sVal && !eVal)) {
+            badge.className = "pill";
+            badge.style.background = "var(--surface-soft)";
+            badge.style.color = "var(--text-muted)";
+            badge.textContent = "⏰ Mở tự do";
+            return;
+        }
+        const now = Date.now();
+        const sMs = sVal ? new Date(sVal).getTime() : 0;
+        const eMs = eVal ? new Date(eVal).getTime() : Infinity;
+        badge.style.background = "";
+        badge.style.color = "";
+        if (sMs && now < sMs) {
+            badge.className = "pill pill-warn";
+            badge.textContent = "⏳ Chưa tới giờ mở đề";
+        } else if (eMs < Infinity && now > eMs) {
+            badge.className = "pill pill-off";
+            badge.textContent = "🔒 Đã quá giờ đóng đề";
+        } else {
+            badge.className = "pill pill-on";
+            badge.textContent = "🟢 Đang trong khung giờ thi";
+        }
+    }
+
+    function syncExamModeFromHintToggle() {
+        const allow = !!document.getElementById("cfg-allowHintsAndCheck").checked;
+        document.getElementById("cfg-examMode").value = allow ? "practice" : "exam";
+    }
+
+    function syncHintToggleFromExamMode() {
+        const mode = document.getElementById("cfg-examMode").value;
+        document.getElementById("cfg-allowHintsAndCheck").checked = (mode === "practice");
+    }
+
+    function selectSettingsGrade(grade) {
+        if (!GRADES.includes(grade)) return;
+        activeSettingsGrade = grade;
+        const newGradeSel = document.getElementById("new-grade");
+        if (newGradeSel) newGradeSel.value = grade;
+        loadSettingsForm();
+        renderExamList();
+    }
+
+    function updateGradeTabsUI(cfg) {
+        GRADES.forEach(g => {
+            const btn = document.getElementById("gtab-" + g);
+            const mini = document.getElementById("gmini-" + g);
+            const gCfg = getGradeCfg(cfg, g);
+            const p = gCfg.proctoring || {};
+            if (btn) {
+                btn.className = "grade-tab-btn" + (activeSettingsGrade === g ? (" active-" + g) : "");
+            }
+            if (mini) {
+                const modeIcon = p.enabled ? "🛡️" : (gCfg.allowHintsAndCheck ? "💡" : "🔒");
+                const ansIcon = p.hideAnswersAfterSubmit ? "🙈" : "📢";
+                mini.textContent = modeIcon + " " + ansIcon;
+            }
+        });
+        const lbl1 = document.getElementById("preset-grade-label");
+        if (lbl1) lbl1.textContent = "Khối " + activeSettingsGrade;
+        const lbl2 = document.getElementById("exam-list-grade-lbl");
+        if (lbl2) {
+            const fEl = document.getElementById("exam-list-grade-filter");
+            lbl2.textContent = (fEl && fEl.value === "all") ? "Tất cả 3 khối" : ("Khối " + activeSettingsGrade);
+        }
+    }
+
+    async function applyActiveGradeToAll() {
+        const cfg = getConfig();
+        const src = JSON.parse(JSON.stringify(getGradeCfg(cfg, activeSettingsGrade)));
+        if (!confirm(`Áp dụng toàn bộ cấu hình (chế độ thi, Gợi ý/Kiểm tra, giám sát, công bố đáp án, lịch mở đề) của Khối ${activeSettingsGrade} cho CẢ 3 KHỐI (10, 11, 12)?`)) return;
+        GRADES.forEach(g => { cfg.gradeConfigs[g] = JSON.parse(JSON.stringify(src)); });
+        syncTopLevelCompat(cfg);
+        saveConfigLocal(cfg);
+        loadSettingsForm();
+        await saveConfigEverywhere(cfg);
+        showToast(`📋 Đã áp dụng cấu hình Khối ${activeSettingsGrade} cho cả 3 khối (10 • 11 • 12)!`);
+    }
+
+    function updatePresetBarBadges(cfg) {
+        updateGradeTabsUI(cfg);
+        const gCfg = getGradeCfg(cfg, activeSettingsGrade);
+        const p = gCfg.proctoring || makeDefaultGradeConfig().proctoring;
+        const allowHC = !!gCfg.allowHintsAndCheck;
+        const modeBadge = document.getElementById("live-mode-badge");
+        if (modeBadge) {
+            if (p.enabled) {
+                modeBadge.className = "pill pill-off";
+                modeBadge.textContent = `🛡️ Giám sát chặt (tối đa ${p.maxTabLeaves || "∞"} lần rời)`;
+            } else if (!allowHC) {
+                modeBadge.className = "pill pill-warn";
+                modeBadge.textContent = "🔒 Kiểm tra (Ẩn Gợi ý & Kiểm tra)";
+            } else {
+                modeBadge.className = "pill pill-on";
+                modeBadge.textContent = "💡 Ôn tập (Mở Gợi ý & Kiểm tra)";
+            }
+        }
+        const pubBtn = document.getElementById("btn-quick-publish-ans");
+        if (pubBtn) {
+            const hidden = !!p.hideAnswersAfterSubmit;
+            pubBtn.className = "btn btn-sm " + (hidden ? "btn-danger" : "btn-success");
+            pubBtn.textContent = hidden
+                ? `🔒 Đáp án K${activeSettingsGrade}: Đang ẩn (Bấm công bố)`
+                : `📢 Đáp án K${activeSettingsGrade}: Đang công bố`;
+        }
+    }
+
+    function loadSettingsForm() {
+        const cfg = getConfig();
+        const gCfg = getGradeCfg(cfg, activeSettingsGrade);
+        const p = gCfg.proctoring || makeDefaultGradeConfig().proctoring;
+        const sc = gCfg.schedule || makeDefaultGradeConfig().schedule;
+        const allowHC = !!gCfg.allowHintsAndCheck;
+
+        document.getElementById("admin-header-title").textContent = "Quản Trị Hóa THPT — " + (cfg.teacherName || "Thầy Vỹ");
+        document.getElementById("cfg-portalTitle").value = cfg.portalTitle || "";
+        document.getElementById("cfg-teacherName").value = cfg.teacherName || "";
+        document.getElementById("cfg-academicYear").value = cfg.academicYear || "";
+        document.getElementById("cfg-durationMin").value = gCfg.durationMin || 90;
+        document.getElementById("cfg-examMode").value = allowHC ? "practice" : "exam";
+        document.getElementById("cfg-allowHintsAndCheck").checked = allowHC;
+        document.getElementById("cfg-defaultTfMode").value = gCfg.defaultTfMode || "moet";
+        document.getElementById("cfg-defaultViewMode").value = gCfg.defaultViewMode || "single";
+        document.getElementById("cfg-requireStudentLogin").checked = cfg.requireStudentLogin !== false;
+        document.getElementById("cfg-allowCasio").checked = gCfg.allowCasio !== false;
+        const ptCb = document.getElementById("cfg-allowPeriodicTable"); if (ptCb) ptCb.checked = gCfg.allowPeriodicTable !== false;
+
+        document.getElementById("cfg-proctor-enabled").checked = !!p.enabled;
+        document.getElementById("cfg-proctor-tab").checked = p.detectTabSwitch !== false;
+        document.getElementById("cfg-proctor-maxLeaves").value = p.maxTabLeaves != null ? p.maxTabLeaves : 3;
+        document.getElementById("cfg-proctor-maxAttempts").value = p.maxAttempts != null ? p.maxAttempts : 1;
+        document.getElementById("cfg-proctor-fullscreen").checked = !!p.requireFullscreen;
+        document.getElementById("cfg-proctor-copy").checked = p.blockCopyAndShortcuts !== false;
+        document.getElementById("cfg-proctor-watermark").checked = p.watermark !== false;
+        document.getElementById("cfg-proctor-lockPause").checked = p.lockTimerPause !== false;
+        document.getElementById("cfg-proctor-hideAns").checked = !!p.hideAnswersAfterSubmit;
+        document.getElementById("cfg-proctor-hideScore").checked = !!p.hideScoreAfterSubmit;
+
+        document.getElementById("cfg-sched-enabled").checked = !!sc.enabled;
+        document.getElementById("cfg-sched-start").value = sc.startAt || "";
+        document.getElementById("cfg-sched-end").value = sc.endAt || "";
+        document.getElementById("cfg-sched-autoEnd").checked = sc.autoSubmitAtEnd !== false;
+
+        updateProctorSubUI();
+        updateSchedulePreview();
+        updatePresetBarBadges(cfg);
+    }
+
+    let _cfgSaveRunning = false;
+    let _cfgSavePending = false;
+    let _cfgSaveLastMsg = "";
+
+    function setCloudSyncBanner(state, text) {
+        const bar = document.getElementById("exam-cloud-sync-bar");
+        if (!bar) return;
+        if (!state || !text) {
+            bar.style.display = "none";
+            return;
+        }
+        bar.style.display = "block";
+        if (state === "saving") {
+            bar.style.background = "#eff6ff";
+            bar.style.border = "1px solid #93c5fd";
+            bar.style.color = "#1e40af";
+        } else if (state === "ok") {
+            bar.style.background = "#ecfdf5";
+            bar.style.border = "1px solid #86efac";
+            bar.style.color = "#166534";
+        } else {
+            bar.style.background = "#fef2f2";
+            bar.style.border = "1px solid #fca5a5";
+            bar.style.color = "#991b1b";
+        }
+        bar.textContent = text;
+    }
+
+    async function pullConfigFromSheets(silent) {
+        const url = getApiUrl();
+        if (!url) return false;
+        const btn = document.getElementById("btn-pull-sheets-cfg");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Đang tải..."; }
+        try {
+            const resp = await fetch(url + "?action=getPublicConfig&_t=" + Date.now(), { cache: "no-store" });
+            const data = await resp.json();
+            if (data && data.ok && data.config) {
+                saveConfigLocal(data.config);
+                loadSettingsForm();
+                renderExamList();
+                const nowStr = new Date().toLocaleTimeString("vi-VN");
+                if (!silent) {
+                    setCloudSyncBanner("ok", `☁️ Đã tải trạng thái thật từ Google Sheets lúc ${nowStr}.`);
+                    showToast("🔄 Đã đồng bộ trạng thái đề thi thật từ Google Sheets!");
+                }
+                return true;
+            }
+        } catch (e) {
+            if (!silent) {
+                setCloudSyncBanner("error", "⚠️ Không tải được trạng thái từ Google Sheets — vui lòng kiểm tra kết nối mạng!");
+            }
+        } finally {
+            if (btn) { btn.disabled = false; btn.textContent = "🔄 Đồng bộ Sheets"; }
+        }
+        return false;
+    }
+
+    async function saveConfigEverywhere(cfg, customSuccessMsg) {
+        syncTopLevelCompat(cfg);
+        saveConfigLocal(cfg);
+        _cfgSaveLastMsg = customSuccessMsg || "";
+        if (!getApiUrl()) {
+            showToast(_cfgSaveLastMsg || `Đã lưu cấu hình phòng thi (Khối ${activeSettingsGrade})!`);
+            return true;
+        }
+        if (_cfgSaveRunning) {
+            _cfgSavePending = true;
+            return true;
+        }
+        _cfgSaveRunning = true;
+        let lastOk = false;
+        setCloudSyncBanner("saving", "⏳ Đang lưu thay đổi lên Google Sheets...");
+        try {
+            do {
+                _cfgSavePending = false;
+                const msgToShow = _cfgSaveLastMsg;
+                const latestCfg = syncTopLevelCompat(getConfig());
+                saveConfigLocal(latestCfg);
+                const res = await callGasPost({ action: "adminSaveConfig", adminPass: getSessionAdminPass(), config: latestCfg });
+                if (res && res.ok) {
+                    lastOk = true;
+                    const nowStr = new Date().toLocaleTimeString("vi-VN");
+                    if (!_cfgSavePending) {
+                        setCloudSyncBanner("ok", `☁️ Đã lưu thành công lên Google Sheets lúc ${nowStr}. Học sinh tải lại trang sẽ nhận ngay!`);
+                        showToast(msgToShow || `Đã lưu & đồng bộ cấu hình (Khối ${activeSettingsGrade}) lên Google Sheets!`);
+                    }
+                } else {
+                    lastOk = false;
+                    const errMsg = (res && res.error) || "lỗi không rõ";
+                    setCloudSyncBanner("error", `⚠️ CHƯA lưu được lên Google Sheets (${errMsg}). Nếu báo sai mật khẩu, hãy bấm "Đăng xuất" ở góc trên rồi đăng nhập lại!`);
+                    showToast("⚠️ Chưa lưu được lên Sheets: " + errMsg);
+                }
+            } while (_cfgSavePending);
+        } catch (e) {
+            lastOk = false;
+            setCloudSyncBanner("error", "⚠️ Lỗi mạng — CHƯA lưu được lên Google Sheets! Trạng thái học sinh thấy vẫn là bản cũ trên Sheets.");
+            showToast("⚠️ Chưa gửi được lên Sheets — kiểm tra mạng rồi thử lại!");
+        } finally {
+            _cfgSaveRunning = false;
+        }
+        return lastOk;
+    }
+
+    async function saveSettings() {
+        const cfg = getConfig();
+        const gCfg = getGradeCfg(cfg, activeSettingsGrade);
+        cfg.portalTitle = document.getElementById("cfg-portalTitle").value.trim() || DEFAULT_CONFIG.portalTitle;
+        cfg.teacherName = document.getElementById("cfg-teacherName").value.trim() || "Thầy Vỹ";
+        cfg.academicYear = document.getElementById("cfg-academicYear").value.trim() || DEFAULT_CONFIG.academicYear;
+        cfg.requireStudentLogin = document.getElementById("cfg-requireStudentLogin").checked;
+
+        gCfg.durationMin = Math.max(5, Math.min(240, parseInt(document.getElementById("cfg-durationMin").value, 10) || 90));
+        gCfg.allowHintsAndCheck = !!document.getElementById("cfg-allowHintsAndCheck").checked;
+        gCfg.examMode = gCfg.allowHintsAndCheck ? "practice" : "exam";
+        gCfg.defaultTfMode = document.getElementById("cfg-defaultTfMode").value;
+        gCfg.defaultViewMode = document.getElementById("cfg-defaultViewMode").value;
+        gCfg.allowCasio = document.getElementById("cfg-allowCasio").checked;
+        const ptCbSave = document.getElementById("cfg-allowPeriodicTable"); gCfg.allowPeriodicTable = ptCbSave ? ptCbSave.checked : true;
+
+        gCfg.proctoring = {
+            enabled: document.getElementById("cfg-proctor-enabled").checked,
+            detectTabSwitch: document.getElementById("cfg-proctor-tab").checked,
+            maxTabLeaves: Math.max(0, Math.min(20, parseInt(document.getElementById("cfg-proctor-maxLeaves").value, 10) || 0)),
+            maxAttempts: Math.max(0, Math.min(10, parseInt(document.getElementById("cfg-proctor-maxAttempts").value, 10) || 0)),
+            requireFullscreen: document.getElementById("cfg-proctor-fullscreen").checked,
+            blockCopyAndShortcuts: document.getElementById("cfg-proctor-copy").checked,
+            watermark: document.getElementById("cfg-proctor-watermark").checked,
+            lockTimerPause: document.getElementById("cfg-proctor-lockPause").checked,
+            hideAnswersAfterSubmit: document.getElementById("cfg-proctor-hideAns").checked,
+            hideScoreAfterSubmit: document.getElementById("cfg-proctor-hideScore").checked
+        };
+
+        const sVal = document.getElementById("cfg-sched-start").value;
+        const eVal = document.getElementById("cfg-sched-end").value;
+        if (document.getElementById("cfg-sched-enabled").checked && sVal && eVal && new Date(eVal).getTime() <= new Date(sVal).getTime()) {
+            showToast("⚠️ Thời điểm đóng đề phải sau thời điểm mở đề!");
+            return;
+        }
+        gCfg.schedule = {
+            enabled: document.getElementById("cfg-sched-enabled").checked,
+            startAt: sVal,
+            endAt: eVal,
+            autoSubmitAtEnd: document.getElementById("cfg-sched-autoEnd").checked
+        };
+
+        syncTopLevelCompat(cfg);
+        saveConfigLocal(cfg);
+        loadSettingsForm();
+        await saveConfigEverywhere(cfg);
+    }
+
+    async function applyModePreset(kind) {
+        const cfg = getConfig();
+        const gCfg = getGradeCfg(cfg, activeSettingsGrade);
+        let msg = "";
+        if (kind === "strict") {
+            gCfg.allowHintsAndCheck = false;
+            gCfg.examMode = "exam";
+            gCfg.proctoring = Object.assign({}, gCfg.proctoring, {
+                enabled: true,
+                detectTabSwitch: true,
+                maxTabLeaves: 3,
+                requireFullscreen: false,
+                blockCopyAndShortcuts: true,
+                watermark: true,
+                lockTimerPause: true,
+                maxAttempts: 1,
+                hideAnswersAfterSubmit: true,
+                hideScoreAfterSubmit: false
+            });
+            msg = `🛡️ Khối ${activeSettingsGrade}: Đã bật Thi giám sát chặt (ẩn Gợi ý/Kiểm tra, ẩn đáp án sau nộp, tối đa 3 lần rời, thi 1 lượt)!`;
+        } else if (kind === "exam") {
+            gCfg.allowHintsAndCheck = false;
+            gCfg.examMode = "exam";
+            gCfg.proctoring = Object.assign({}, gCfg.proctoring, {
+                enabled: false,
+                hideAnswersAfterSubmit: true,
+                hideScoreAfterSubmit: false
+            });
+            msg = `🔒 Khối ${activeSettingsGrade}: Đã chuyển sang chế độ Kiểm tra (ẩn Gợi ý & Kiểm tra khi làm bài, ẩn đáp án sau nộp)!`;
+        } else {
+            gCfg.allowHintsAndCheck = true;
+            gCfg.examMode = "practice";
+            gCfg.proctoring = Object.assign({}, gCfg.proctoring, {
+                enabled: false,
+                hideAnswersAfterSubmit: false,
+                hideScoreAfterSubmit: false
+            });
+            msg = `💡 Khối ${activeSettingsGrade}: Đã mở chế độ Ôn tập tự do (hiện nút Gợi ý, Kiểm tra từng câu & lời giải ngay)!`;
+        }
+        syncTopLevelCompat(cfg);
+        saveConfigLocal(cfg);
+        loadSettingsForm();
+        await saveConfigEverywhere(cfg);
+        if (msg) showToast(msg);
+    }
+
+    async function quickTogglePublishAnswers() {
+        const cfg = getConfig();
+        const gCfg = getGradeCfg(cfg, activeSettingsGrade);
+        if (!gCfg.proctoring) gCfg.proctoring = makeDefaultGradeConfig().proctoring;
+        const currentlyHidden = !!gCfg.proctoring.hideAnswersAfterSubmit;
+        if (currentlyHidden) {
+            gCfg.proctoring.hideAnswersAfterSubmit = false;
+            gCfg.proctoring.hideScoreAfterSubmit = false;
+            syncTopLevelCompat(cfg);
+            saveConfigLocal(cfg);
+            loadSettingsForm();
+            await saveConfigEverywhere(cfg);
+            showToast(`📢 Khối ${activeSettingsGrade}: Đã CÔNG BỐ đáp án & lời giải chi tiết!`);
+        } else {
+            gCfg.proctoring.hideAnswersAfterSubmit = true;
+            syncTopLevelCompat(cfg);
+            saveConfigLocal(cfg);
+            loadSettingsForm();
+            await saveConfigEverywhere(cfg);
+            showToast(`🔒 Khối ${activeSettingsGrade}: Đã ẨN đáp án & lời giải sau khi nộp bài!`);
+        }
+    }
+
+    async function setQuickSchedule(minutes) {
+        const now = Date.now();
+        document.getElementById("cfg-sched-enabled").checked = true;
+        document.getElementById("cfg-sched-start").value = toLocalDatetimeInput(now);
+        document.getElementById("cfg-sched-end").value = toLocalDatetimeInput(now + minutes * 60 * 1000);
+        document.getElementById("cfg-sched-autoEnd").checked = true;
+        updateSchedulePreview();
+        await saveSettings();
+        showToast(`⏰ Đã đặt lịch mở đề ngay trong ${minutes} phút!`);
+    }
+
+    async function clearSchedule() {
+        document.getElementById("cfg-sched-enabled").checked = false;
+        document.getElementById("cfg-sched-start").value = "";
+        document.getElementById("cfg-sched-end").value = "";
+        updateSchedulePreview();
+        await saveSettings();
+        showToast("Đã tắt lịch hẹn giờ mở/đóng đề.");
+    }
+
+    function renderExamList() {
+        const cfg = getConfig();
+        const box = document.getElementById("exam-list-table");
+        const filterModeEl = document.getElementById("exam-list-grade-filter");
+        const showAll = filterModeEl && filterModeEl.value === "all";
+        updateGradeTabsUI(cfg);
+
+        // Cập nhật dropdown chọn đề ở Tab 3 (lọc kết quả + phân tích câu hay sai)
+        const gradeResFilterEl = document.getElementById("filter-grade");
+        const resGrade = gradeResFilterEl ? gradeResFilterEl.value : "all";
+        const filterSel = document.getElementById("filter-exam");
+        if (filterSel) {
+            const oldVal = filterSel.value;
+            const visibleForFilter = cfg.exams.filter(e => resGrade === "all" || inferExamGrade(e) === resGrade);
+            filterSel.innerHTML = `<option value="all">Tất cả các đề</option>` +
+                visibleForFilter.map(e => `<option value="${escapeHtml(e.id)}">[K${inferExamGrade(e)}] ${escapeHtml(e.code)} — ${escapeHtml(e.title)}</option>`).join("");
+            filterSel.value = visibleForFilter.some(e => e.id === oldVal) ? oldVal : "all";
+        }
+
+        const analysisSel = document.getElementById("analysis-exam-select");
+        if (analysisSel) {
+            const oldAn = analysisSel.value;
+            analysisSel.innerHTML = cfg.exams.map(e =>
+                `<option value="${escapeHtml(e.id)}">[Khối ${inferExamGrade(e)}] ${escapeHtml(e.code)} — ${escapeHtml(e.title)}</option>`
+            ).join("");
+            analysisSel.value = cfg.exams.some(e => e.id === oldAn) ? oldAn : (cfg.exams[0] ? cfg.exams[0].id : "hoa10-de1");
+        }
+
+        const rows = cfg.exams.map((ex, idx) => ({ ex, idx }))
+            .filter(({ ex }) => showAll || inferExamGrade(ex) === activeSettingsGrade)
+            .map(({ ex, idx }) => {
+                const g = inferExamGrade(ex);
+                const isJsonExam = /exam\.html\?id=/i.test(ex.file || "") || !!ANSWER_KEYS[ex.id];
+                return `
+                    <tr>
+                        <td style="white-space:nowrap;">
+                            <span class="pill pill-k${g}">K${g}</span>
+                            <div style="font-weight:800; font-size:12.5px; margin-top:3px;">${escapeHtml(ex.code)}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight:700; line-height:1.35;">${escapeHtml(ex.title)}</div>
+                            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${escapeHtml(ex.file)} • ${ex.questionsCount || 22} câu</div>
+                        </td>
+                        <td style="white-space:nowrap;"><span class="pill ${ex.enabled !== false ? "pill-on" : "pill-off"}">${ex.enabled !== false ? "Đang mở" : "Đã khóa"}</span></td>
+                        <td>
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-sm" data-toggle-exam="${escapeHtml(ex.id)}" onclick="toggleExamEnabled('${escapeHtml(ex.id)}')">${ex.enabled !== false ? "🔒 Khóa" : "🔓 Mở"}</button>
+                                <a href="${escapeHtml(ex.file)}" target="_blank" class="btn btn-sm">👁 Xem</a>
+                                ${isJsonExam ? `<button type="button" class="btn btn-sm" onclick="jumpToAnswerKey('${escapeHtml(ex.id)}')">🔑 Đáp án</button>` : ""}
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteExamItem('${escapeHtml(ex.id)}')" title="Xóa đề khỏi danh sách cổng học sinh">🗑 Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+        const hasMissingDefault = DEFAULT_CONFIG.exams.some(defEx => !cfg.exams.some(e => e.id === defEx.id));
+        const restoreBtn = document.getElementById("btn-restore-default-exams");
+        if (restoreBtn) restoreBtn.style.display = hasMissingDefault ? "inline-flex" : "none";
+
+        box.innerHTML = rows
+            ? `<table class="compact-table"><thead><tr><th>Khối / Mã</th><th>Thông tin đề</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${rows}</tbody></table>`
+            : `<div style="text-align:center; padding:22px; color:var(--text-muted);">Chưa có đề nào cho Khối ${activeSettingsGrade}. Thầy/thầy có thể thêm đề ở khung bên cạnh${hasMissingDefault ? ' hoặc bấm <strong>↺ Khôi phục đề mẫu</strong> ở trên' : ''}.</div>`;
+
+        renderAnswerKeyButtons();
+    }
+
+    async function toggleExamEnabled(examIdOrIdx) {
+        const cfg = getConfig();
+        const ex = (typeof examIdOrIdx === "number")
+            ? cfg.exams[examIdOrIdx]
+            : cfg.exams.find(e => e.id === examIdOrIdx);
+        if (!ex) return;
+        const nextEnabled = ex.enabled === false;
+        ex.enabled = nextEnabled;
+        saveConfigLocal(cfg);
+        renderExamList();
+        const toggleBtn = document.querySelector(`button[data-toggle-exam="${ex.id}"]`);
+        if (toggleBtn) { toggleBtn.disabled = true; toggleBtn.textContent = "⏳ Đang lưu..."; }
+        const g = inferExamGrade(ex);
+        const msg = nextEnabled
+            ? `🔓 Đã MỞ ${ex.code} (Khối ${g}) & đồng bộ lên Google Sheets!`
+            : `🔒 Đã KHÓA ${ex.code} (Khối ${g}) & đồng bộ lên Google Sheets!`;
+        const ok = await saveConfigEverywhere(cfg, msg);
+        if (!ok) {
+            // Hoàn nguyên về đúng trạng thái thật trên Google Sheets để không hiển thị sai
+            await pullConfigFromSheets(true);
+        } else {
+            renderExamList();
+        }
+    }
+
+    async function addExamItem() {
+        const gradeSel = document.getElementById("new-grade");
+        const grade = gradeSel ? gradeSel.value : activeSettingsGrade;
+        const code = document.getElementById("new-code").value.trim();
+        const title = document.getElementById("new-title").value.trim();
+        const file = document.getElementById("new-file").value.trim();
+        const desc = document.getElementById("new-desc").value.trim();
+        const count = parseInt(document.getElementById("new-count").value, 10) || 22;
+        const hasDiagrams = document.getElementById("new-diagrams").checked;
+        if (!code || !title || !file) { showToast("Vui lòng nhập đủ Mã đề, Tiêu đề và Đường dẫn mở đề!"); return; }
+        const cfg = getConfig();
+        const idMatch = file.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        let id = idMatch ? idMatch[1] : ("k" + grade + "_exam_" + Date.now());
+        if (cfg.exams.some(e => e.id === id)) id = id + "_" + Date.now();
+        const accent = grade === "10" ? "emerald" : (grade === "12" ? "indigo" : (cfg.exams.length % 2 === 1 ? "teal" : "blue"));
+        cfg.exams.push({ id, grade, code, title, description: desc, file, storageKey: `toan${grade}_custom_${id}`, questionsCount: count, hasDiagrams, enabled: true, accent });
+        ["new-code", "new-title", "new-file", "new-desc"].forEach(i => document.getElementById(i).value = "");
+        saveConfigLocal(cfg);
+        renderExamList();
+        const ok = await saveConfigEverywhere(cfg, `✅ Đã thêm ${code} (Khối ${grade}) & đồng bộ lên Google Sheets!`);
+        if (!ok) await pullConfigFromSheets(true);
+    }
+
+    async function deleteExamItem(examIdOrIdx) {
+        const cfg = getConfig();
+        const idx = (typeof examIdOrIdx === "number")
+            ? examIdOrIdx
+            : cfg.exams.findIndex(e => e.id === examIdOrIdx);
+        const ex = cfg.exams[idx];
+        if (!ex) return;
+        const g = inferExamGrade(ex);
+        if (!confirm(`Xóa "[Khối ${g}] ${ex.code} — ${ex.title}" khỏi danh sách cổng học sinh?\n\n(Điểm học sinh đã nộp trước đó vẫn được giữ nguyên; với các đề mẫu, thầy có thể bấm "↺ Khôi phục đề mẫu" nếu cần lấy lại.)`)) return;
+        cfg.exams.splice(idx, 1);
+        saveConfigLocal(cfg);
+        renderExamList();
+        const ok = await saveConfigEverywhere(cfg, `🗑 Đã xóa ${ex.code} (Khối ${g}) & đồng bộ lên Google Sheets!`);
+        if (!ok) await pullConfigFromSheets(true);
+    }
+
+    async function restoreDefaultExams() {
+        const cfg = getConfig();
+        let restored = 0;
+        DEFAULT_CONFIG.exams.forEach(defEx => {
+            if (!cfg.exams.some(e => e.id === defEx.id)) {
+                cfg.exams.push(JSON.parse(JSON.stringify(defEx)));
+                restored++;
+            }
+        });
+        if (restored === 0) {
+            showToast("Tất cả đề mẫu đã có sẵn trong danh sách!");
+            return;
+        }
+        saveConfigLocal(cfg);
+        renderExamList();
+        await saveConfigEverywhere(cfg);
+        showToast(`↺ Đã khôi phục ${restored} đề mẫu bị xóa!`);
+    }
+
+    /* ===== TAB 2: STUDENT ACCOUNTS ===== */
+    async function saveStudentsEverywhere(list, silentToast) {
+        saveStudentsLocal(list);
+        renderStudentsTable();
+        if (getApiUrl()) {
+            try {
+                const res = await callGasPost({ action: "adminSaveStudents", adminPass: getSessionAdminPass(), students: list });
+                if (res && res.ok && !silentToast) showToast("Đã lưu & đồng bộ danh sách tài khoản lên Google Sheets!");
+            } catch (e) { if (!silentToast) showToast("Đã lưu cục bộ (chưa gửi được lên Sheets)."); }
+        }
+    }
+
+    function normalizeLoginUsername(raw) {
+        return String(raw || "")
+            .trim()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase()
+            .replace(/\blop\s+(?=(?:10|11|12)(?:\b|[a-z0-9]))/g, "")
+            .replace(/[^a-z0-9_]/g, "");
+    }
+
+    let stuUsernameManuallyEdited = false;
+
+    function autoFillSingleUsername() {
+        const name = (document.getElementById("stu-name").value || "").trim();
+        const cls = (document.getElementById("stu-class").value || "").trim();
+        const uEl = document.getElementById("stu-username");
+        if (uEl && !stuUsernameManuallyEdited) {
+            uEl.value = normalizeLoginUsername(`${name} ${cls}`);
+        }
+        updateStuClassGradePreview();
+    }
+
+    function onManualStuUsernameInput() {
+        const uEl = document.getElementById("stu-username");
+        stuUsernameManuallyEdited = !!(uEl && uEl.value.trim());
+        updateStuClassGradePreview();
+    }
+
+    function updateStuClassGradePreview() {
+        const clsEl = document.getElementById("stu-class");
+        const uEl = document.getElementById("stu-username");
+        const p = document.getElementById("stu-grade-preview");
+        if (!p) return;
+        const cls = (clsEl && clsEl.value || "").trim();
+        const u = (uEl && uEl.value || "").trim();
+        if (!cls && !u) { p.style.display = "none"; return; }
+        const g = inferGradeFromClass(cls, u);
+        p.style.display = "inline-block";
+        p.className = "pill pill-k" + g;
+        p.textContent = "→ Tự vào Khối " + g;
+    }
+
+    function updateBulkModeUI() {
+        const modeEl = document.getElementById("bulk-mode");
+        const mode = modeEl ? modeEl.value : "name_class";
+        const preWrap = document.getElementById("bulk-prefix-wrap");
+        const clsWrap = document.getElementById("bulk-class-wrap");
+        if (preWrap) preWrap.style.display = mode === "prefix_seq" ? "block" : "none";
+        if (clsWrap) clsWrap.style.gridColumn = mode === "prefix_seq" ? "" : "1 / -1";
+        updateBulkGradePreview();
+    }
+
+    function updateBulkGradePreview() {
+        const clsEl = document.getElementById("bulk-class");
+        const preEl = document.getElementById("bulk-prefix");
+        const modeEl = document.getElementById("bulk-mode");
+        const p = document.getElementById("bulk-grade-preview");
+        const ex = document.getElementById("bulk-mode-preview");
+        const cls = (clsEl && clsEl.value || "").trim();
+        const pre = (preEl && preEl.value || "").trim();
+        const mode = modeEl ? modeEl.value : "name_class";
+        if (p) {
+            const g = inferGradeFromClass(cls, pre);
+            p.className = "pill pill-k" + g;
+            p.textContent = "→ Tự vào Khối " + g;
+        }
+        if (ex) {
+            if (mode === "name_class") {
+                const sampleCode = normalizeLoginUsername(`Nguyễn Minh Anh ${cls || "10A1"}`);
+                ex.innerHTML = `VD: "Nguyễn Minh Anh" + lớp "${escapeHtml(cls || "10A1")}" → mã: <code>${escapeHtml(sampleCode)}</code> (HS gõ có dấu hay không dấu đều vào được)`;
+            } else {
+                ex.innerHTML = `VD: Sinh mã theo thứ tự <code>${escapeHtml((pre || "10A1_") + "01")}</code>, <code>${escapeHtml((pre || "10A1_") + "02")}</code>...`;
+            }
+        }
+    }
+
+    async function addSingleStudent() {
+        const name = document.getElementById("stu-name").value.trim();
+        const className = document.getElementById("stu-class").value.trim();
+        const rawUsername = document.getElementById("stu-username").value.trim() || `${name} ${className}`;
+        const username = normalizeLoginUsername(rawUsername);
+        if (!username || !name) {
+            showToast("Vui lòng nhập Họ tên học sinh và Lớp (hoặc Tên đăng nhập)!");
+            return;
+        }
+        const list = getStudents();
+        if (list.some(s => normalizeLoginUsername(s.username) === username)) {
+            showToast(`Tên đăng nhập "${username}" đã tồn tại!`);
+            return;
+        }
+        list.push({ username, name, className, active: true, boundDeviceId: "", boundDeviceInfo: "", boundAt: "" });
+        ["stu-username", "stu-name", "stu-class"].forEach(id => document.getElementById(id).value = "");
+        stuUsernameManuallyEdited = false;
+        updateStuClassGradePreview();
+        await saveStudentsEverywhere(list, true);
+        const g = inferGradeFromClass(className, username);
+        showToast(`Đã tạo tài khoản ${username} cho ${name} (→ Khối ${g})!`);
+    }
+
+    async function generateBulkStudents() {
+        const raw = document.getElementById("bulk-list").value.trim();
+        const modeEl = document.getElementById("bulk-mode");
+        const mode = modeEl ? modeEl.value : "name_class";
+        const prefix = document.getElementById("bulk-prefix").value.trim() || "hs";
+        const defClass = document.getElementById("bulk-class").value.trim();
+
+        if (!raw) { showToast("Vui lòng dán danh sách tên học sinh!"); return; }
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const list = getStudents();
+        const existing = new Set(list.map(s => normalizeLoginUsername(s.username)));
+
+        let seq = 1;
+        let added = 0;
+        let dupRenamed = 0;
+        lines.forEach(line => {
+            const parts = line.split(/[\t,|;]/).map(x => x.trim()).filter(Boolean);
+            const name = parts[0];
+            if (!name) return;
+            const className = parts[1] || defClass;
+            let uname = "";
+            if (mode === "name_class") {
+                const base = normalizeLoginUsername(`${name} ${className}`) || ("hs" + seq);
+                uname = base;
+                if (existing.has(uname)) {
+                    let k = 2;
+                    while (existing.has(`${base}_${k}`)) k++;
+                    uname = `${base}_${k}`;
+                    dupRenamed++;
+                }
+            } else {
+                do {
+                    uname = normalizeLoginUsername(prefix) + String(seq).padStart(2, "0");
+                    seq++;
+                } while (existing.has(uname));
+            }
+            existing.add(uname);
+            list.push({ username: uname, name, className, active: true, boundDeviceId: "", boundDeviceInfo: "", boundAt: "" });
+            added++;
+        });
+
+        document.getElementById("bulk-list").value = "";
+        await saveStudentsEverywhere(list, true);
+        showToast(`Đã tạo thành công ${added} tài khoản học sinh${dupRenamed > 0 ? ` (${dupRenamed} em trùng tên được thêm _2)` : ""}!`);
+    }
+
+    async function addSampleGradeAccounts() {
+        const list = getStudents();
+        const samples = [
+            { username: "lehoangnam10a1", name: "Lê Hoàng Nam", className: "10A1", active: true, boundDeviceId: "", boundDeviceInfo: "", boundAt: "" },
+            { username: "phamthaovy12a1", name: "Phạm Thảo Vy", className: "12A1", active: true, boundDeviceId: "", boundDeviceInfo: "", boundAt: "" }
+        ];
+        let added = 0;
+        samples.forEach(sp => {
+            if (!list.some(s => normalizeLoginUsername(s.username) === sp.username)) {
+                list.push(sp);
+                added++;
+            }
+        });
+        if (added === 0) {
+            showToast("Các tài khoản mẫu lehoangnam10a1 (10A1) và phamthaovy12a1 (12A1) đã có sẵn!");
+            return;
+        }
+        await saveStudentsEverywhere(list, true);
+        showToast(`Đã thêm ${added} tài khoản mẫu (Lê Hoàng Nam 10A1 & Phạm Thảo Vy 12A1)!`);
+    }
+
+    function renderStudentsTable() {
+        const list = getStudents();
+        document.getElementById("stu-count-badge").textContent = list.length;
+        const gSel = document.getElementById("filter-stu-grade");
+        const gFilter = gSel ? gSel.value : "all";
+        const q = (document.getElementById("search-stu-acc").value || "").trim().toLowerCase();
+        const filtered = list.filter(s => {
+            if (gFilter !== "all" && inferGradeFromClass(s.className, s.username) !== gFilter) return false;
+            if (!q) return true;
+            return `${s.username} ${s.name} ${s.className} ${s.boundDeviceId || ""} ${s.boundDeviceInfo || ""}`.toLowerCase().includes(q);
+        });
+
+        const box = document.getElementById("students-table");
+        if (filtered.length === 0) {
+            box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted);">Chưa có tài khoản học sinh nào khớp bộ lọc.</div>`;
+            return;
+        }
+
+        const rows = filtered.map((s, idx) => {
+            const realIdx = list.findIndex(x => x.username === s.username);
+            const g = inferGradeFromClass(s.className, s.username);
+            const hasDev = !!(s.boundDeviceId && String(s.boundDeviceId).trim());
+            const devCell = hasDev
+                ? `<div style="font-size:12.5px; font-weight:700; color:var(--accent);">📱 ${escapeHtml(s.boundDeviceInfo || "Đã gắn")}</div><div style="font-size:11px; color:var(--text-muted);"><code>${escapeHtml(s.boundDeviceId)}</code>${s.boundAt ? " • " + escapeHtml(s.boundAt) : ""}</div>`
+                : `<span style="font-size:12px; color:var(--text-muted);">Chưa kích hoạt</span>`;
+
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><code><strong>${escapeHtml(s.username)}</strong></code></td>
+                    <td><strong>${escapeHtml(s.name)}</strong></td>
+                    <td><span class="pill pill-k${g}" style="margin-right:5px;">K${g}</span>${escapeHtml(s.className || "—")}</td>
+                    <td>${devCell}</td>
+                    <td><span class="pill ${s.active !== false ? "pill-on" : "pill-off"}">${s.active !== false ? "Đang mở" : "Đã khóa"}</span></td>
+                    <td>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                            ${hasDev ? `<button type="button" class="btn btn-sm" onclick="unbindStudentDevice(${realIdx})" title="Cho phép học sinh đăng nhập lại trên thiết bị mới">🔓 Gỡ thiết bị</button>` : ""}
+                            <button type="button" class="btn btn-sm" onclick="toggleStudentActive(${realIdx})">${s.active !== false ? "🔒 Khóa" : "🔓 Mở"}</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent(${realIdx})">✕</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        box.innerHTML = `
+            <table>
+                <thead><tr><th>#</th><th>Tên đăng nhập</th><th>Họ và tên</th><th>Khối / Lớp</th><th>Thiết bị đã gắn (tối đa 1)</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    async function toggleStudentActive(idx) {
+        const list = getStudents();
+        if (!list[idx]) return;
+        list[idx].active = list[idx].active === false;
+        await saveStudentsEverywhere(list, true);
+        showToast(list[idx].active ? `Đã mở khóa ${list[idx].username}` : `Đã khóa tài khoản ${list[idx].username}`);
+    }
+
+    async function unbindStudentDevice(idx) {
+        const list = getStudents();
+        if (!list[idx]) return;
+        if (!confirm(`Gỡ khóa thiết bị cho ${list[idx].name} (${list[idx].username}) để em có thể đăng nhập trên thiết bị mới?`)) return;
+        list[idx].boundDeviceId = "";
+        list[idx].boundDeviceInfo = "";
+        list[idx].boundAt = "";
+        await saveStudentsEverywhere(list, true);
+        showToast(`🔓 Đã gỡ khóa thiết bị cho ${list[idx].username}!`);
+    }
+
+    async function unbindAllDevices() {
+        if (!confirm("Gỡ khóa thiết bị của TẤT CẢ học sinh? (Các em sẽ được tự động gắn lại vào thiết bị đăng nhập tiếp theo)")) return;
+        const list = getStudents();
+        list.forEach(s => { s.boundDeviceId = ""; s.boundDeviceInfo = ""; s.boundAt = ""; });
+        await saveStudentsEverywhere(list, true);
+        showToast("🔓 Đã gỡ khóa thiết bị cho toàn bộ danh sách!");
+    }
+
+    async function deleteStudent(idx) {
+        const list = getStudents();
+        if (!list[idx]) return;
+        if (!confirm(`Xóa tài khoản ${list[idx].username} (${list[idx].name})?`)) return;
+        list.splice(idx, 1);
+        await saveStudentsEverywhere(list, true);
+        showToast("Đã xóa tài khoản học sinh.");
+    }
+
+    async function syncStudentsToCloud() {
+        await saveStudentsEverywhere(getStudents(), false);
+    }
+
+    function exportStudentsCsv() {
+        const gSel = document.getElementById("filter-stu-grade");
+        const gFilter = gSel ? gSel.value : "all";
+        const list = getStudents().filter(s => gFilter === "all" || inferGradeFromClass(s.className, s.username) === gFilter);
+        if (!list.length) { showToast("Chưa có tài khoản để xuất!"); return; }
+        const lines = ["STT,Khối,Tên đăng nhập,Họ và tên,Lớp,Thiết bị đã gắn,Mã thiết bị,Thời điểm gắn,Trạng thái"];
+        list.forEach((s, i) => {
+            lines.push([
+                i + 1, `"Khối ${inferGradeFromClass(s.className, s.username)}"`, `"${s.username}"`,
+                `"${(s.name || "").replace(/"/g, '""')}"`,
+                `"${(s.className || "").replace(/"/g, '""')}"`,
+                `"${(s.boundDeviceInfo || "Chưa kích hoạt").replace(/"/g, '""')}"`,
+                `"${s.boundDeviceId || ""}"`,
+                `"${s.boundAt || ""}"`,
+                s.active !== false ? "Đang mở" : "Đã khóa"
+            ].join(","));
+        });
+        downloadFile("\uFEFF" + lines.join("\n"), `tai-khoan-toan-${gFilter === "all" ? "thpt" : "khoi" + gFilter}.csv`, "text/csv;charset=utf-8;");
+        showToast("Đã xuất danh sách tài khoản ra Excel CSV!");
+    }
+
+    function printStudentCards() {
+        const gSel = document.getElementById("filter-stu-grade");
+        const gFilter = gSel ? gSel.value : "all";
+        const list = getStudents().filter(s => s.active !== false && (gFilter === "all" || inferGradeFromClass(s.className, s.username) === gFilter));
+        if (!list.length) { showToast("Không có tài khoản đang mở để in!"); return; }
+        const cfg = getConfig();
+        const area = document.getElementById("print-cards-area");
+        area.innerHTML = list.map(s => `
+            <div class="slip-card">
+                <h4>${escapeHtml(cfg.teacherName || "Thầy Vỹ")} • Toán ${inferGradeFromClass(s.className, s.username)}</h4>
+                <div class="slip-row"><strong>Họ tên:</strong> ${escapeHtml(s.name)}</div>
+                <div class="slip-row"><strong>Lớp:</strong> ${escapeHtml(s.className || "—")}</div>
+                <div class="slip-row"><strong>Tên đăng nhập:</strong> <code>${escapeHtml(s.username)}</code></div>
+                <div class="slip-row" style="font-size:9.5pt; color:#475569; margin-top:4px;">* Không cần mật khẩu • Chỉ dùng trên 1 thiết bị</div>
+            </div>
+        `).join("");
+        document.body.classList.add("printing-cards");
+        window.print();
+        setTimeout(() => document.body.classList.remove("printing-cards"), 400);
+    }
+
+    /* ===== TAB 3: RESULTS ===== */
+    async function pullFromCloud() {
+        if (!getApiUrl()) return;
+        try {
+            const res = await callGasPost({ action: "adminVerify", adminPass: getSessionAdminPass() });
+            if (res && res.ok) {
+                if (res.config) saveConfigLocal(res.config);
+                else localStorage.removeItem(CONFIG_KEY);
+                if (Array.isArray(res.students)) saveStudentsLocal(res.students);
+                if (Array.isArray(res.submissions)) localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(res.submissions));
+                loadSettingsForm(); renderExamList(); renderStudentsTable(); renderResults();
+                showToast("Đã tải dữ liệu mới nhất từ Google Sheets!");
+            }
+        } catch (e) { showToast("Không kết nối được Google Sheets!"); }
+    }
+
+    function getProctorStatusInfo(sub) {
+        const pr = sub.proctor || {};
+        const leaves = Number(pr.leaves) || 0;
+        const sec = Number(pr.totalLeaveSec) || 0;
+        const status = pr.status || (pr.autoSubmitted ? "auto_submitted" : (leaves > 0 ? "warn" : "clean"));
+        if (status === "auto_submitted") {
+            return { key: "auto_submitted", cls: "pill-off", text: `🚨 Tự thu (${leaves} lần • ${sec}s)` };
+        }
+        if (status === "warn" || leaves > 0) {
+            return { key: "warn", cls: "pill-warn", text: `⚠️ ${leaves} lần (${sec}s)` };
+        }
+        return { key: "clean", cls: "pill-on", text: "✅ Sạch" };
+    }
+
+    async function loadExamJsonCached(examId) {
+        if (!examId) return null;
+        if (EXAM_JSON_CACHE[examId]) return EXAM_JSON_CACHE[examId];
+        try {
+            const resp = await fetch("data/" + encodeURIComponent(examId) + ".json?v=1");
+            if (!resp.ok) return null;
+            const data = await resp.json();
+            if (data && Array.isArray(data.parts)) {
+                EXAM_JSON_CACHE[examId] = data;
+                return data;
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function stripHtmlShort(html, maxLen) {
+        const txt = String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        return (maxLen && txt.length > maxLen) ? (txt.slice(0, maxLen) + "…") : txt;
+    }
+
+    function buildAnswerKeyFromExamJson(examJson) {
+        if (!examJson || !Array.isArray(examJson.parts)) return null;
+        return {
+            title: "BẢNG ĐÁP ÁN CHUẨN — " + (examJson.examTitle || examJson.heading || examJson.id).toUpperCase(),
+            parts: examJson.parts.map(part => ({
+                name: part.title || part.shortTitle,
+                items: (part.questions || []).map((q, qIdx) => {
+                    let ans = "";
+                    if (q.type === "mcq") {
+                        ans = (q.options && q.options[q.correct] !== undefined) ? q.options[q.correct] : "";
+                    } else if (q.type === "tf") {
+                        ans = (q.statements || []).map(st => `${st.id}) ${st.correct === "T" ? "Đúng" : "Sai"}`).join(" • ");
+                    } else {
+                        ans = `<b>${escapeHtml(q.correct || "")}</b>`;
+                    }
+                    const prefix = q.diagramId ? "[JSXGraph] " : "";
+                    return [`Câu ${qIdx + 1}`, prefix + stripHtmlShort(q.text, 150), ans];
+                })
+            }))
+        };
+    }
+
+    function getCanonicalSummaryMap(examId) {
+        const map = {};
+        const keyData = EXAM_JSON_CACHE[examId] ? buildAnswerKeyFromExamJson(EXAM_JSON_CACHE[examId]) : ANSWER_KEYS[examId];
+        if (!keyData || !Array.isArray(keyData.parts)) return map;
+        keyData.parts.forEach((part, pIdx) => {
+            const pKey = "p" + (pIdx + 1);
+            (part.items || []).forEach((item, qIdx) => {
+                const qid = `${pKey}q${qIdx + 1}`;
+                map[qid] = {
+                    qid,
+                    label: `P${pIdx + 1} - ${item[0]}`,
+                    summary: item[1] || "",
+                    answerKey: item[2] || ""
+                };
+            });
+        });
+        return map;
+    }
+
+    function inferSubmissionGrade(sub) {
+        if (sub && sub.studentClass && /(?:^|\D)(10|11|12)(?:\D|$)/.test(String(sub.studentClass).trim())) {
+            return inferGradeFromClass(sub.studentClass, sub.studentUsername);
+        }
+        return inferExamGrade({ id: sub && sub.examId });
+    }
+
+    function onResultGradeFilterChange() {
+        renderExamList();
+        renderResults();
+    }
+
+    function getFilteredSubmissions() {
+        const subs = getSubmissions();
+        const gEl = document.getElementById("filter-grade");
+        const gFilter = gEl ? gEl.value : "all";
+        const q = (document.getElementById("search-student").value || "").trim().toLowerCase();
+        const exFilter = document.getElementById("filter-exam").value;
+        const prFilterEl = document.getElementById("filter-proctor");
+        const prFilter = prFilterEl ? prFilterEl.value : "all";
+
+        return subs.filter(s => {
+            if (gFilter !== "all" && inferSubmissionGrade(s) !== gFilter) return false;
+            if (exFilter !== "all" && s.examId !== exFilter) return false;
+            if (prFilter !== "all" && getProctorStatusInfo(s).key !== prFilter) return false;
+            if (q) {
+                const hay = `${s.studentUsername || ""} ${s.studentName || ""} ${s.studentClass || ""} ${s.examTitle || ""}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        }).sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+    }
+
+    function renderResults() {
+        const subs = getSubmissions();
+        document.getElementById("sub-count-badge").textContent = subs.length;
+        const filtered = getFilteredSubmissions();
+
+        const total = filtered.length;
+        const avg = total ? filtered.reduce((sum, s) => sum + Number(s.score || 0), 0) / total : 0;
+        const passPct = total ? Math.round((filtered.filter(s => Number(s.score || 0) >= 5).length / total) * 100) : 0;
+        const goodPct = total ? Math.round((filtered.filter(s => Number(s.score || 0) >= 8).length / total) * 100) : 0;
+        const warnCount = filtered.filter(s => getProctorStatusInfo(s).key === "warn").length;
+        const autoCount = filtered.filter(s => getProctorStatusInfo(s).key === "auto_submitted").length;
+
+        document.getElementById("kpi-grid").innerHTML = `
+            <div class="kpi-card"><div class="kpi-label">Tổng lượt nộp</div><div class="kpi-value">${total}</div></div>
+            <div class="kpi-card" style="border-left-color:#0f766e;"><div class="kpi-label">Điểm trung bình</div><div class="kpi-value">${formatScore(avg)}</div></div>
+            <div class="kpi-card" style="border-left-color:#16a34a;"><div class="kpi-label">Đạt ≥5 / Khá giỏi ≥8</div><div class="kpi-value">${passPct}% / ${goodPct}%</div></div>
+            <div class="kpi-card" style="border-left-color:${(warnCount + autoCount) > 0 ? '#dc2626' : '#0f766e'};"><div class="kpi-label">Cảnh báo / Tự thu bài</div><div class="kpi-value">${warnCount} / ${autoCount}</div></div>
+        `;
+
+        const box = document.getElementById("results-table");
+        if (filtered.length === 0) {
+            box.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted);">Chưa có bài nộp nào khớp bộ lọc. Khi học sinh làm bài và bấm <b>Nộp Bài</b>, kết quả & nhật ký giám sát sẽ hiện ngay tại đây.</div>`;
+        } else {
+            const rows = filtered.map((s, idx) => {
+                const ps = s.partScores || {};
+                const pInfo = getProctorStatusInfo(s);
+                const subGrade = inferSubmissionGrade(s);
+                const dt = s.submittedAt ? new Date(s.submittedAt).toLocaleString("vi-VN") : "—";
+                const dur = `${Math.floor((s.durationSec || 0) / 60)}p ${String((s.durationSec || 0) % 60).padStart(2, "0")}s`;
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><code>${escapeHtml(s.studentUsername || "—")}</code></td>
+                        <td><button type="button" class="stu-link-btn" onclick="openSubmissionDetail('${escapeHtml(s.id)}')" title="Bấm để xem chi tiết từng câu & nhật ký giám sát">${escapeHtml(s.studentName || "Chưa nhập tên")}</button></td>
+                        <td style="white-space:nowrap;"><span class="pill pill-k${subGrade}" style="margin-right:4px;">K${subGrade}</span>${escapeHtml(s.studentClass || "—")}</td>
+                        <td style="font-size:12.5px;">${escapeHtml(s.examTitle || s.examId)}</td>
+                        <td><span class="pill pill-score">${formatScore(s.score)}</span></td>
+                        <td style="font-size:12px; color:var(--text-muted);">P1:${formatScore(ps.p1)} • P2:${formatScore(ps.p2)} • P3:${formatScore(ps.p3)} • P4:${formatScore(ps.p4)}</td>
+                        <td><span class="pill ${pInfo.cls}">${pInfo.text}</span></td>
+                        <td>${dur}</td>
+                        <td style="font-size:12px; color:var(--text-muted);">${dt}</td>
+                        <td>
+                            <div style="display:flex; gap:5px; flex-wrap:nowrap;">
+                                <button type="button" class="btn btn-sm" onclick="openSubmissionDetail('${escapeHtml(s.id)}')" title="Xem chi tiết từng câu & nhật ký">🔍 Xem bài</button>
+                                <button type="button" class="btn btn-sm" onclick="grantRetryForStudent('${escapeHtml(s.studentUsername || "")}', '${escapeHtml(s.examId || "")}')" title="Cấp thêm 1 lượt làm lại cho học sinh này">🔄 Làm lại</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSubmission('${escapeHtml(s.id)}')" title="Xóa bản ghi">✕</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+            box.innerHTML = `
+                <table>
+                    <thead><tr><th>#</th><th>Mã HS</th><th>Họ và tên</th><th>Lớp</th><th>Đề thi</th><th>Điểm</th><th>Chi tiết phần</th><th>Giám sát</th><th>Thời gian</th><th>Nộp lúc</th><th>Thao tác</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+        }
+
+        renderItemAnalysis();
+    }
+
+    async function grantRetryForStudent(username, examId) {
+        if (!username || !examId) { showToast("Thiếu thông tin học sinh hoặc mã đề!"); return; }
+        if (!confirm(`Cấp thêm 1 lượt làm lại đề "${examId.toUpperCase()}" cho học sinh "${username}"?`)) return;
+        const cfg = getConfig();
+        if (!cfg.retryGrants) cfg.retryGrants = {};
+        const key = `${String(username).toLowerCase()}__${examId}`;
+        cfg.retryGrants[key] = (Number(cfg.retryGrants[key]) || 0) + 1;
+
+        // Xóa trạng thái lưu cũ trên cùng máy nếu đang dùng chế độ Offline
+        const ex = (cfg.exams || []).find(e => e.id === examId);
+        if (ex && ex.storageKey) {
+            try { localStorage.removeItem(ex.storageKey + "__" + String(username).toLowerCase()); } catch (e) {}
+        }
+
+        await saveConfigEverywhere(cfg);
+        showToast(`🔄 Đã cấp thêm 1 lượt làm lại (${examId.toUpperCase()}) cho ${username}!`);
+    }
+
+    async function openSubmissionDetail(subId) {
+        const sub = getSubmissions().find(s => s.id === subId);
+        if (!sub) { showToast("Không tìm thấy bài nộp này!"); return; }
+        await loadExamJsonCached(sub.examId);
+        const ps = sub.partScores || {};
+        const pr = sub.proctor || {};
+        const pInfo = getProctorStatusInfo(sub);
+        const dt = sub.submittedAt ? new Date(sub.submittedAt).toLocaleString("vi-VN") : "—";
+        const dur = `${Math.floor((sub.durationSec || 0) / 60)} phút ${String((sub.durationSec || 0) % 60).padStart(2, "0")} giây`;
+        const summaryMap = getCanonicalSummaryMap(sub.examId);
+
+        document.getElementById("detail-modal-title").textContent =
+            `Chi tiết bài làm: ${sub.studentName || sub.studentUsername} (${sub.studentUsername || "—"})`;
+
+        const logs = Array.isArray(pr.logs) ? pr.logs : [];
+        let logsHtml = "";
+        if (logs.length === 0 && (Number(pr.leaves) || 0) === 0) {
+            logsHtml = `<div style="padding:10px 12px; border-radius:8px; background:var(--success-bg); color:var(--success-text); font-size:13px; font-weight:600;">✅ Không phát hiện vi phạm hay lần rời màn hình nào trong suốt quá trình làm bài.</div>`;
+        } else {
+            logsHtml = `
+                <div style="margin-bottom:6px; font-size:13px;">
+                    <span class="pill ${pInfo.cls}">${pInfo.text}</span>
+                    ${pr.autoReason ? `<span style="margin-left:8px; color:var(--danger); font-weight:700;">Lý do: ${escapeHtml(pr.autoReason)}</span>` : ""}
+                </div>
+                <div class="log-list">
+                    ${logs.map(l => `
+                        <div class="log-item ${l.type === 'auto_submit' ? 'severe' : ''}">
+                            <code>${escapeHtml(l.at || "")}</code>
+                            <span>${escapeHtml(l.detail || l.type || "")}</span>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+        }
+
+        const details = Array.isArray(sub.details) ? sub.details : [];
+        let detailsHtml = "";
+        if (details.length === 0) {
+            detailsHtml = `<div style="padding:14px; text-align:center; color:var(--text-muted); font-size:13px;">Bài nộp này được lưu từ phiên bản cũ trước khi bật ghi chi tiết từng câu. Các bài nộp mới từ bây giờ sẽ hiện đầy đủ 22 câu tại đây.</div>`;
+        } else {
+            const dRows = details.map(d => {
+                const meta = summaryMap[d.qid] || {};
+                const stBadge = d.status === "correct"
+                    ? `<span class="pill pill-on">✓ Đúng</span>`
+                    : (d.status === "partial" ? `<span class="pill pill-warn">◐ 1 phần</span>` : `<span class="pill pill-off">✕ Sai</span>`);
+                return `
+                    <tr>
+                        <td style="white-space:nowrap;"><strong>${escapeHtml(d.label || meta.label || d.qid)}</strong></td>
+                        <td style="font-size:12.5px;">${meta.summary || "—"}</td>
+                        <td style="font-size:12.5px; font-weight:700;">${escapeHtml(d.ans || "(Bỏ trống)")}</td>
+                        <td style="font-size:12.5px; color:var(--accent);">${escapeHtml(d.correctAns || "")}</td>
+                        <td style="white-space:nowrap;">${stBadge}</td>
+                        <td style="white-space:nowrap; font-weight:700;">${formatScore(d.earned)} / ${formatScore(d.max)}</td>
+                    </tr>
+                `;
+            }).join("");
+            detailsHtml = `
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Câu</th><th>Nội dung</th><th>HS chọn / nhập</th><th>Đáp án đúng</th><th>Kết quả</th><th>Điểm</th></tr></thead>
+                        <tbody>${dRows}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        const body = document.getElementById("detail-modal-body");
+        body.innerHTML = `
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:14px;">
+                <div class="kpi-card" style="padding:11px 14px;"><div class="kpi-label">Điểm tổng</div><div class="kpi-value" style="font-size:22px;">${formatScore(sub.score)} / 10</div></div>
+                <div class="kpi-card" style="padding:11px 14px; border-left-color:var(--accent);"><div class="kpi-label">Điểm từng phần</div><div style="font-size:13px; font-weight:700; margin-top:6px;">P1: ${formatScore(ps.p1)} • P2: ${formatScore(ps.p2)}<br>P3: ${formatScore(ps.p3)} • P4: ${formatScore(ps.p4)}</div></div>
+                <div class="kpi-card" style="padding:11px 14px; border-left-color:#16a34a;"><div class="kpi-label">Thời gian & Nộp lúc</div><div style="font-size:12.5px; font-weight:600; margin-top:6px;">${dur}<br><span style="color:var(--text-muted);">${dt}</span></div></div>
+                <div class="kpi-card" style="padding:11px 14px; border-left-color:#d97706;"><div class="kpi-label">Đề & Thiết bị</div><div style="font-size:12.5px; font-weight:600; margin-top:6px;">${escapeHtml(sub.examTitle || sub.examId)}<br><code>${escapeHtml(sub.deviceId || "—")}</code></div></div>
+            </div>
+
+            <h4 style="margin:12px 0 6px; font-size:14px;">🛡️ Nhật ký giám sát</h4>
+            ${logsHtml}
+
+            <h4 style="margin:18px 0 8px; font-size:14px;">📝 Bài làm chi tiết từng câu (${details.length} câu)</h4>
+            ${detailsHtml}
+        `;
+        document.getElementById("detail-modal").classList.add("open");
+        if (window.MathJax && typeof MathJax.typesetPromise === "function") MathJax.typesetPromise([body]).catch(() => {});
+    }
+
+    function closeDetailModal() {
+        document.getElementById("detail-modal").classList.remove("open");
+    }
+
+    async function renderItemAnalysis() {
+        const body = document.getElementById("item-analysis-body");
+        const sel = document.getElementById("analysis-exam-select");
+        if (!body || !sel) return;
+        const examId = sel.value || "de1";
+        const subs = getSubmissions().filter(s => s.examId === examId && Array.isArray(s.details) && s.details.length > 0);
+        const cfg = getConfig();
+        const exObj = (cfg.exams || []).find(e => e.id === examId);
+        const exLabel = exObj ? `[Khối ${inferExamGrade(exObj)}] ${exObj.title || exObj.code}` : examId;
+
+        if (subs.length === 0) {
+            body.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:13.5px;">Chưa có bài nộp chi tiết nào cho <strong>${escapeHtml(exLabel)}</strong> để phân tích tỉ lệ đúng/sai từng câu.</div>`;
+            return;
+        }
+
+        await loadExamJsonCached(examId);
+        const summaryMap = getCanonicalSummaryMap(examId);
+        const agg = {};
+        subs.forEach(s => {
+            s.details.forEach(d => {
+                if (!agg[d.qid]) {
+                    const meta = summaryMap[d.qid] || {};
+                    agg[d.qid] = {
+                        qid: d.qid,
+                        label: d.label || meta.label || d.qid,
+                        summary: meta.summary || "",
+                        answerKey: meta.answerKey || d.correctAns || "",
+                        total: 0, correct: 0, partial: 0, wrong: 0
+                    };
+                }
+                agg[d.qid].total++;
+                if (d.status === "correct") agg[d.qid].correct++;
+                else if (d.status === "partial") agg[d.qid].partial++;
+                else agg[d.qid].wrong++;
+            });
+        });
+
+        const orderKeys = Object.keys(summaryMap);
+        const items = Object.values(agg).sort((a, b) => {
+            const ia = orderKeys.indexOf(a.qid);
+            const ib = orderKeys.indexOf(b.qid);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            return a.qid.localeCompare(b.qid);
+        });
+
+        const topWrong = [...items]
+            .map(it => Object.assign({}, it, { missCount: it.wrong + it.partial, missRate: Math.round(((it.wrong + it.partial) / it.total) * 100) }))
+            .filter(it => it.missCount > 0)
+            .sort((a, b) => b.missRate - a.missRate || b.missCount - a.missCount)
+            .slice(0, 5);
+
+        let topHtml = "";
+        if (topWrong.length > 0) {
+            topHtml = `
+                <div style="font-size:13px; font-weight:800; color:var(--danger); margin-bottom:8px;">🔥 Top ${topWrong.length} câu cả lớp hay sai / mất điểm nhiều nhất (trên ${subs.length} bài nộp):</div>
+                <div class="top-wrong-grid">
+                    ${topWrong.map(it => `
+                        <div class="wrong-card">
+                            <div class="wrong-card-head">
+                                <strong>${escapeHtml(it.label)}</strong>
+                                <span class="pill pill-off">Sai ${it.missRate}% (${it.missCount}/${it.total})</span>
+                            </div>
+                            <div class="wrong-card-topic">${it.summary || "—"}</div>
+                            <div class="rate-bar"><div class="rate-fill rate-fill-bad" style="width:${it.missRate}%;"></div></div>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+        } else {
+            topHtml = `<div style="padding:10px 14px; border-radius:9px; background:var(--success-bg); color:var(--success-text); font-weight:700; font-size:13px; margin-bottom:14px;">🎉 Tuyệt vời! Trên ${subs.length} bài nộp đã ghi nhận, chưa có câu nào bị sai!</div>`;
+        }
+
+        const rows = items.map(it => {
+            const pct = Math.round((it.correct / it.total) * 100);
+            const fillCls = pct >= 75 ? "rate-fill-good" : (pct >= 45 ? "rate-fill-mid" : "rate-fill-bad");
+            return `
+                <tr>
+                    <td style="white-space:nowrap;"><strong>${escapeHtml(it.label)}</strong></td>
+                    <td style="font-size:12.5px;">${it.summary || "—"}</td>
+                    <td><span class="pill pill-on">${it.correct}</span></td>
+                    <td>${it.partial > 0 ? `<span class="pill pill-warn">${it.partial}</span>` : "0"}</td>
+                    <td>${it.wrong > 0 ? `<span class="pill pill-off">${it.wrong}</span>` : "0"}</td>
+                    <td style="min-width:130px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <div class="rate-bar" style="flex:1;"><div class="rate-fill ${fillCls}" style="width:${pct}%;"></div></div>
+                            <strong style="font-size:12px; min-width:34px;">${pct}%</strong>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        body.innerHTML = `
+            ${topHtml}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Câu</th><th>Nội dung câu hỏi</th><th>Đúng</th><th>1 phần</th><th>Sai / Trống</th><th>Tỉ lệ đúng</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        `;
+        if (window.MathJax && typeof MathJax.typesetPromise === "function") MathJax.typesetPromise([body]).catch(() => {});
+    }
+
+    async function deleteSubmission(id) {
+        const subs = getSubmissions().filter(s => s.id !== id);
+        localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(subs));
+        renderResults();
+        if (getApiUrl()) {
+            try { await callGasPost({ action: "adminDeleteSubmission", adminPass: getSessionAdminPass(), id }); } catch (e) {}
+        }
+        showToast("Đã xóa 1 bản ghi kết quả.");
+    }
+
+    async function clearAllSubmissions() {
+        if (!confirm("Xóa toàn bộ bảng kết quả học sinh?")) return;
+        localStorage.removeItem(SUBMISSIONS_KEY);
+        renderResults();
+        if (getApiUrl()) {
+            try { await callGasPost({ action: "adminClearSubmissions", adminPass: getSessionAdminPass() }); } catch (e) {}
+        }
+        showToast("Đã xóa toàn bộ kết quả.");
+    }
+
+    function exportCsv() {
+        const subs = getFilteredSubmissions();
+        if (!subs.length) { showToast("Chưa có dữ liệu để xuất!"); return; }
+        const gEl = document.getElementById("filter-grade");
+        const gFilter = gEl ? gEl.value : "all";
+        const header = ["STT", "Khối", "Mã HS", "Họ và tên", "Lớp", "Đề thi", "Điểm tổng", "Phần 1", "Phần 2", "Phần 3", "Phần 4", "Số lần rời màn hình", "Tổng giây rời", "Trạng thái giám sát", "Lý do tự thu", "Thời gian (giây)", "Thời điểm nộp"];
+        const lines = [header.join(",")];
+        subs.forEach((s, i) => {
+            const ps = s.partScores || {};
+            const pr = s.proctor || {};
+            const pInfo = getProctorStatusInfo(s);
+            lines.push([
+                i + 1, `"Khối ${inferSubmissionGrade(s)}"`, `"${s.studentUsername || ""}"`, `"${(s.studentName || "").replace(/"/g, '""')}"`,
+                `"${(s.studentClass || "").replace(/"/g, '""')}"`, `"${(s.examTitle || s.examId || "").replace(/"/g, '""')}"`,
+                s.score ?? 0, ps.p1 ?? 0, ps.p2 ?? 0, ps.p3 ?? 0, ps.p4 ?? 0,
+                Number(pr.leaves) || 0, Number(pr.totalLeaveSec) || 0,
+                `"${pInfo.text.replace(/"/g, '""')}"`, `"${(pr.autoReason || "").replace(/"/g, '""')}"`,
+                s.durationSec ?? 0,
+                `"${s.submittedAt ? new Date(s.submittedAt).toLocaleString("vi-VN") : ""}"`
+            ].join(","));
+        });
+        downloadFile("\uFEFF" + lines.join("\n"), `ket-qua-toan-${gFilter === "all" ? "thpt" : "khoi" + gFilter}.csv`, "text/csv;charset=utf-8;");
+        showToast("Đã xuất file Excel CSV (kèm Khối & dữ liệu giám sát)!");
+    }
+
+    function exportSubmissionsJson() { downloadFile(JSON.stringify(getSubmissions(), null, 2), "ket-qua-toan-thpt.json", "application/json"); }
+    function importSubmissionsJson(ev) {
+        const file = ev.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+            try {
+                const imported = JSON.parse(r.result);
+                if (!Array.isArray(imported)) throw new Error();
+                const map = new Map(getSubmissions().map(x => [x.id, x]));
+                imported.forEach(x => { if (x && x.id) map.set(x.id, x); });
+                localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify([...map.values()]));
+                renderResults();
+                showToast(`Đã gộp ${imported.length} bản ghi kết quả!`);
+            } catch (e) { showToast("File JSON không hợp lệ!"); }
+        };
+        r.readAsText(file); ev.target.value = "";
+    }
+
+    /* ===== TAB 4: ANSWER KEYS (ĐỘNG CHO CẢ 3 KHỐI 10 • 11 • 12) ===== */
+    let activeAnswerKeyId = "de1";
+
+    function renderAnswerKeyButtons() {
+        const host = document.getElementById("ans-exam-buttons");
+        if (!host) return;
+        const cfg = getConfig();
+        const exams = (cfg.exams || []).slice().sort((a, b) => Number(inferExamGrade(a)) - Number(inferExamGrade(b)));
+        host.innerHTML = `<strong>Chọn đề xem đáp án:</strong>` + exams.map(ex => {
+            const g = inferExamGrade(ex);
+            const activeCls = ex.id === activeAnswerKeyId ? " btn-primary" : "";
+            return `<button type="button" class="btn btn-sm${activeCls}" data-ans-id="${escapeHtml(ex.id)}" onclick="showAnswerKey('${escapeHtml(ex.id)}')">[K${g}] ${escapeHtml(ex.code)}</button>`;
+        }).join("");
+    }
+
+    function jumpToAnswerKey(keyId) {
+        switchTab("answers", document.querySelectorAll(".tab-btn")[3]);
+        showAnswerKey(keyId);
+    }
+
+    async function showAnswerKey(keyId) {
+        activeAnswerKeyId = keyId;
+        renderAnswerKeyButtons();
+        const view = document.getElementById("answer-key-view");
+        view.innerHTML = `<div style="padding:18px; color:var(--text-muted);">Đang tải bảng đáp án...</div>`;
+
+        const examJson = await loadExamJsonCached(keyId);
+        const data = (examJson ? buildAnswerKeyFromExamJson(examJson) : null) || ANSWER_KEYS[keyId];
+        if (!data) {
+            view.innerHTML = `<div style="padding:20px; color:var(--text-muted);">Chưa tìm thấy dữ liệu đáp án JSON cho mã đề <code>${escapeHtml(keyId)}</code>.</div>`;
+            return;
+        }
+        let html = `<h2 style="margin-bottom:4px;">${data.title}</h2>`;
+        data.parts.forEach(part => {
+            html += `<div class="ans-part-title">${part.name}</div>`;
+            html += `<table><thead><tr><th style="width:90px;">Câu</th><th>Tóm tắt đề bài</th><th style="width:36%;">Đáp án đúng</th></tr></thead><tbody>`;
+            part.items.forEach(([q, summary, ans]) => { html += `<tr><td><strong>${q}</strong></td><td>${summary}</td><td>${ans}</td></tr>`; });
+            html += `</tbody></table>`;
+        });
+        view.innerHTML = html;
+        if (window.MathJax && typeof MathJax.typesetPromise === "function") MathJax.typesetPromise([view]).catch(() => {});
+    }
+
+    /* ===== TAB 5: GOOGLE SHEETS & SECURITY ===== */
+    async function testAndSaveOnlineUrl() {
+        const url = document.getElementById("online-api-url").value.trim();
+        if (!url) { disconnectOnline(); return; }
+        if (!url.startsWith("https://script.google.com/")) {
+            showToast("URL phải bắt đầu bằng https://script.google.com/...");
+            return;
+        }
+        try {
+            showToast("Đang kiểm tra kết nối Google Sheets...");
+            const res = await callGasPost({ action: "adminVerify", adminPass: getSessionAdminPass() }, url);
+            if (!res || !res.ok) {
+                showToast("Kết nối được nhưng báo lỗi: " + ((res && res.error) || "Sai mật khẩu quản trị trên Sheets"));
+                return;
+            }
+            localStorage.setItem(ONLINE_URL_KEY, url);
+            updateConnUI();
+            if (res.config) saveConfigLocal(res.config);
+            if (Array.isArray(res.students) && res.students.length) saveStudentsLocal(res.students);
+            if (Array.isArray(res.submissions)) localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(res.submissions));
+            loadSettingsForm(); renderExamList(); renderStudentsTable(); renderResults();
+            showToast("🟢 Kết nối Google Sheets thành công!");
+        } catch (e) {
+            showToast("Không kết nối được! Kiểm tra đã bật 'Bất kỳ ai (Anyone)' lúc Deploy chưa.");
+        }
+    }
+
+    async function pushAllToCloud() {
+        if (!getApiUrl()) { showToast("Hãy gắn và kiểm tra link Google Sheets trước!"); return; }
+        try {
+            const p = getSessionAdminPass();
+            const r1 = await callGasPost({ action: "adminSaveConfig", adminPass: p, config: getConfig() });
+            const r2 = await callGasPost({ action: "adminSaveStudents", adminPass: p, students: getStudents() });
+            if (r1.ok && r2.ok) showToast("☁️ Đã đẩy toàn bộ Cấu hình & Tài khoản học sinh lên Google Sheets!");
+            else showToast("Đồng bộ chưa trọn vẹn: " + (r1.error || r2.error || "Lỗi"));
+        } catch (e) { showToast("Lỗi mạng khi đẩy lên Google Sheets!"); }
+    }
+
+    function downloadSharedConfigJs() {
+        const url = document.getElementById("online-api-url").value.trim() || getApiUrl();
+        const content = `/* File cấu hình dùng chung cho cả lớp — tự sinh từ admin.html */\nwindow.PORTAL_ONLINE_API_URL = ${JSON.stringify(url)};\n`;
+        downloadFile(content, "shared-config.js", "application/javascript;charset=utf-8;");
+        showToast("Đã tải shared-config.js! Chép đè vào thư mục chứa các file HTML.");
+    }
+
+    function disconnectOnline() {
+        localStorage.removeItem(ONLINE_URL_KEY);
+        document.getElementById("online-api-url").value = "";
+        updateConnUI();
+        showToast("Đã chuyển về Chế độ Nội bộ (Offline).");
+    }
+
+    async function changeAdminPass() {
+        const oldP = document.getElementById("old-pass").value;
+        const newP = document.getElementById("new-pass").value;
+        const confP = document.getElementById("confirm-pass").value;
+        if (oldP !== getSessionAdminPass() && oldP !== getLocalAdminPass()) { showToast("Mật khẩu hiện tại không đúng!"); return; }
+        if (newP.length < 4) { showToast("Mật khẩu mới cần ít nhất 4 ký tự!"); return; }
+        if (newP !== confP) { showToast("Mật khẩu xác nhận không khớp!"); return; }
+        if (getApiUrl()) {
+            try {
+                const res = await callGasPost({ action: "adminChangePass", adminPass: oldP, newPass: newP });
+                if (!res || !res.ok) { showToast("Lỗi đổi mật khẩu trên Sheets: " + (res.error || "")); return; }
+            } catch (e) { showToast("Không đổi được trên Google Sheets (lỗi mạng)."); return; }
+        }
+        localStorage.setItem(PASS_KEY, newP);
+        sessionStorage.setItem(SESSION_PASS_KEY, newP);
+        ["old-pass", "new-pass", "confirm-pass"].forEach(id => document.getElementById(id).value = "");
+        showToast("Đã đổi mật khẩu quản trị thành công!");
+    }
+
+    function exportBackupJson() {
+        const pack = { config: getConfig(), students: getStudents(), submissions: getSubmissions() };
+        downloadFile(JSON.stringify(pack, null, 2), "sao-luu-hoa-thpt.json", "application/json");
+        showToast("Đã xuất bản sao lưu đầy đủ!");
+    }
+    function importBackupJson(ev) {
+        const file = ev.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+            try {
+                const p = JSON.parse(r.result);
+                if (p.config) saveConfigLocal(p.config);
+                if (Array.isArray(p.students)) saveStudentsLocal(p.students);
+                if (Array.isArray(p.submissions)) localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(p.submissions));
+                loadSettingsForm(); renderExamList(); renderStudentsTable(); renderResults();
+                showToast("Đã nạp bản sao lưu thành công!");
+            } catch (e) { showToast("File sao lưu không hợp lệ!"); }
+        };
+        r.readAsText(file); ev.target.value = "";
+    }
+    function resetDefaultConfig() {
+        if (!confirm("Khôi phục cài đặt phòng thi về mặc định?")) return;
+        localStorage.removeItem(CONFIG_KEY);
+        loadSettingsForm(); renderExamList();
+        showToast("Đã khôi phục cài đặt mặc định.");
+    }
+
+    function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function applyTheme() {
+        const t = localStorage.getItem(THEME_KEY) || "light";
+        document.documentElement.setAttribute("data-theme", t);
+        const btn = document.getElementById("theme-btn");
+        if (btn) btn.textContent = t === "dark" ? "☀️" : "🌙";
+    }
+    function toggleTheme() {
+        const cur = localStorage.getItem(THEME_KEY) || "light";
+        localStorage.setItem(THEME_KEY, cur === "dark" ? "light" : "dark");
+        applyTheme();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg; el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+        applyTheme();
+        updateConnUI();
+        if (sessionStorage.getItem(SESSION_KEY) === "1") {
+            enterAdmin();
+            if (getApiUrl()) {
+                try {
+                    const res = await callGasPost({ action: "adminVerify", adminPass: getSessionAdminPass() });
+                    if (res && res.ok) {
+                        if (res.config) saveConfigLocal(res.config);
+                        else localStorage.removeItem(CONFIG_KEY);
+                        if (Array.isArray(res.students)) saveStudentsLocal(res.students);
+                        if (Array.isArray(res.submissions)) localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(res.submissions));
+                        loadSettingsForm();
+                        renderExamList();
+                        renderStudentsTable();
+                        renderResults();
+                        setCloudSyncBanner("ok", `☁️ Đã đồng bộ dữ liệu thật từ Google Sheets lúc ${new Date().toLocaleTimeString("vi-VN")}.`);
+                    } else {
+                        await pullConfigFromSheets(true);
+                        setCloudSyncBanner("error", `⚠️ Phiên quản trị chưa khớp mật khẩu Google Sheets (${(res && res.error) || "lỗi"}). Hãy bấm "Đăng xuất" rồi đăng nhập lại để lưu thay đổi lên Sheets!`);
+                    }
+                } catch (e) {
+                    setCloudSyncBanner("error", "⚠️ Chưa kết nối được Google Sheets khi tải trang — bấm \"🔄 Đồng bộ Sheets\" để thử lại.");
+                }
+            }
+        }
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && sessionStorage.getItem(SESSION_KEY) === "1" && !_cfgSaveRunning && getApiUrl()) {
+                pullConfigFromSheets(true);
+            }
+        });
+    });
+</script>
+</body>
+</html>
